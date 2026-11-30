@@ -4,15 +4,23 @@ import hashlib
 from functools import wraps
 from flask import Flask, session, request, render_template, redirect, url_for
 
-# Define the DSN for the ODBC connection to my PostgreSQL database.
+# Define the DSN for the ODBC connection to the PostgreSQL database.
+# Each setting can be overridden with an environment variable (used by Docker and CI).
+# The defaults match the original local setup, so running without any variables still works.
+
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_PORT = os.environ.get("DB_PORT", "5432")
+DB_NAME = os.environ.get("DB_NAME", "airport")
+DB_USER = os.environ.get("DB_USER", "rorybrown")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
 
 DSN = (
     "DRIVER=PostgreSQL Unicode;"
-    "SERVER=localhost;"
-    "PORT=5432;"
-    "DATABASE=airport;"
-    "UID=rorybrown;"
-    "PWD=;"
+    f"SERVER={DB_HOST};"
+    f"PORT={DB_PORT};"
+    f"DATABASE={DB_NAME};"
+    f"UID={DB_USER};"
+    f"PWD={DB_PASSWORD};"
 )
 
 
@@ -261,16 +269,18 @@ def employee_update():
             if fields:
                 sql = f"UPDATE airport.employee SET {','.join(fields)} WHERE ssn=?"
                 cur.execute(sql, (*params, ssn))
-            # Reset specialization
-            cur.execute("DELETE FROM airport.manager WHERE ssn=?", (ssn,))
-            cur.execute("DELETE FROM airport.technician WHERE ssn=?", (ssn,))
-            cur.execute("DELETE FROM airport.atc WHERE ssn=?", (ssn,))
-            if specialization == 'Manager':
-                cur.execute("INSERT INTO airport.manager(ssn) VALUES(?)", (ssn,))
-            elif specialization == 'Technician':
-                cur.execute("INSERT INTO airport.technician(ssn) VALUES(?)", (ssn,))
-            elif specialization == 'ATC':
-                cur.execute("INSERT INTO airport.atc(ssn) VALUES(?)", (ssn,))
+                
+            # Reset specialization only when a role was chosen
+            if specialization:
+                cur.execute("DELETE FROM airport.manager WHERE ssn=?", (ssn,))
+                cur.execute("DELETE FROM airport.technician WHERE ssn=?", (ssn,))
+                cur.execute("DELETE FROM airport.atc WHERE ssn=?", (ssn,))
+                if specialization == 'Manager':
+                    cur.execute("INSERT INTO airport.manager(ssn) VALUES(?)", (ssn,))
+                elif specialization == 'Technician':
+                    cur.execute("INSERT INTO airport.technician(ssn) VALUES(?)", (ssn,))
+                elif specialization == 'ATC':
+                    cur.execute("INSERT INTO airport.atc(ssn) VALUES(?)", (ssn,))
             cnxn.commit()
         cnxn.close()
 
