@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Guided Learning</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #5f6368;
+    --line: #dcdcd6; --accent: #1a6fd6; --good: #1d7a46; --code: #eeeeea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151618; --card: #1e2023; --text: #ececec; --muted: #9aa0a6;
+      --line: #34373b; --accent: #6aa8ff; --good: #5fcf8f; --code: #2a2d31;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .bar { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5;
+         border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .track { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .stat { font-size: .85rem; color: var(--muted); margin-top: 6px;
+          display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+            padding: 18px; margin-bottom: 18px; }
+  section h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  pre, code { background: var(--code); border-radius: 6px; font-family: ui-monospace, Menlo, monospace; font-size: .88rem; }
+  code { padding: 1px 5px; }
+  pre { padding: 10px 12px; overflow-x: auto; margin: 8px 0; }
+  .try { border-left: 3px solid var(--accent); padding-left: 12px; margin: 12px 0; }
+  .prompt { font-weight: 600; margin: 14px 0 6px; }
+  textarea { width: 100%; min-height: 120px; padding: 10px; border-radius: 8px; resize: vertical;
+             border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  textarea:focus { outline: 2px solid var(--accent); }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .count { font-size: .8rem; color: var(--muted); }
+  .check { display: none; margin-top: 12px; padding: 12px; border-radius: 8px;
+           border: 1px dashed var(--good); }
+  .check.open { display: block; }
+  .check h3 { margin: 0 0 6px; font-size: .95rem; color: var(--good); }
+  .check label { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; cursor: pointer; }
+  .done-badge { color: var(--good); font-weight: 600; font-size: .85rem; display: none; }
+  section.done .done-badge { display: inline; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Docker Guided Learning</h1>
+  <p class="sub">Read the walkthrough, try each command, then explain the concept back as if teaching a friend who has never used Docker. Your answers save in this browser automatically.</p>
+
+  <div class="bar">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="stat"><span id="stat">0 of 0 complete</span>
+      <span>A module counts as complete when you have written 40+ words and ticked every key point.</span></div>
+    <div class="top-actions">
+      <button id="export" class="primary">Download my answers (.md)</button>
+      <button id="reset">Clear everything</button>
+    </div>
+  </div>
+
+  <div id="modules"></div>
+</main>
+
+<script>
+const MODULES = [
+  {
+    title: "Why Docker exists",
+    concept: "Docker solves the 'works on my machine' problem by packaging an app together with everything it needs.",
+    try: "List every manual step currently needed to run Airport-DB (Postgres, unixODBC, psqlodbc, Python, Flask, pyodbc, the schema). Count them.",
+    prompt: "Teach a friend: what problem does Docker solve? Use the Airport-DB setup as your example, and explain how a container differs from a virtual machine.",
+    points: [
+      "Same environment everywhere, so no 'works on my machine'",
+      "Setup is written down as code (repeatable) instead of in someone's head",
+      "Containers share the host kernel, so they start fast and are lightweight",
+      "A VM includes a whole guest OS; a container does not"
+    ]
+  },
+  {
+    title: "Images vs containers",
+    concept: "An image is a read-only package. A container is a running instance of it. One image can start many containers.",
+    try: "Run: docker run hello-world, then docker images and docker ps -a. Find the image and the stopped container.",
+    prompt: "Explain the difference between an image and a container using an analogy of your own (not the recipe one). What happened step by step when you ran hello-world?",
+    points: [
+      "Image = blueprint/package, read-only; container = running (or stopped) instance",
+      "Many containers can come from one image",
+      "docker run pulled the image from the registry (Docker Hub) if it wasn't local",
+      "The container ran its command and exited, but still exists until removed"
+    ]
+  },
+  {
+    title: "Installing and verifying Docker",
+    concept: "Docker Desktop on a Mac runs a small Linux VM behind the scenes; the docker CLI talks to the daemon inside it.",
+    try: "Run: docker --version, docker compose version, and then quit Docker Desktop and run docker ps to see the error.",
+    prompt: "Walk someone through installing Docker on a Mac and proving it works. What does the 'Cannot connect to the Docker daemon' error mean and how do you fix it?",
+    points: [
+      "Install Docker Desktop (brew install --cask docker or the download) and open it once",
+      "Verify with docker --version and docker run hello-world",
+      "The CLI is a client; the daemon does the work and must be running",
+      "The error means the daemon/Docker Desktop isn't running; start it"
+    ]
+  },
+  {
+    title: "Running a container: flags and ports",
+    concept: "docker run takes flags: -d (background), --name, -e (environment variables), -p HOST:CONTAINER (port mapping).",
+    try: "Start Postgres: docker run -d --name airport-pg -e POSTGRES_PASSWORD=devpass -p 5433:5432 postgres:14. Then run docker logs airport-pg and docker exec -it airport-pg psql -U postgres.",
+    prompt: "Explain every part of that docker run command to a beginner. Why 5433:5432 and which side is which? Why would two containers fail if they both claimed the same host port?",
+    points: [
+      "-d detaches/runs in the background; --name avoids random names",
+      "-e passes configuration into the container as environment variables",
+      "-p HOST:CONTAINER: left is your machine, right is inside the container",
+      "image:tag pins the version (postgres:14)",
+      "A host port can only be bound by one thing at a time"
+    ]
+  },
+  {
+    title: "Containers are disposable: volumes",
+    concept: "A container's filesystem disappears when the container is removed. Volumes store data outside the container.",
+    try: "Create the airport database, run docker rm -f airport-pg, start it again and observe the data is gone. Then repeat with -v airport-data:/var/lib/postgresql/data.",
+    prompt: "Why did the database vanish the first time but survive the second time? Explain volumes and why a database container should always have one.",
+    points: [
+      "Container filesystem layer is deleted with the container",
+      "A named volume lives outside the container and is mounted into it",
+      "The data directory (/var/lib/postgresql/data) is what must be persisted",
+      "Removing the container keeps the volume; docker volume rm or compose down -v deletes it"
+    ]
+  },
+  {
+    title: "Reading a Dockerfile and layers",
+    concept: "A Dockerfile is the build recipe for an image. Each instruction is a cached layer, so order matters.",
+    try: "Open the sample Dockerfile in the walkthrough (section 7). Identify what FROM, RUN, COPY, WORKDIR, EXPOSE and CMD each do.",
+    prompt: "Explain each instruction in the Dockerfile. Why do we COPY requirements.txt and pip install before copying the rest of the code?",
+    points: [
+      "FROM chooses the base image; RUN executes build-time commands",
+      "COPY brings files in; WORKDIR sets the working folder",
+      "CMD is what runs when a container starts (not at build time)",
+      "Layers are cached; putting rarely-changing steps first avoids re-installing dependencies on every code change",
+      "EXPOSE documents the port; it does not publish it (-p does)"
+    ]
+  },
+  {
+    title: "Compose and container networking",
+    concept: "Compose starts several containers together on a private network where each service name works as a hostname.",
+    try: "Read the compose file in the walkthrough (section 8). Find where the app learns the database host and why it is 'db'.",
+    prompt: "Why does the app use host 'db' and not 'localhost'? Explain what depends_on with a healthcheck does and what the init folder does (and when it does NOT run).",
+    points: [
+      "Inside a container, localhost means the container itself",
+      "Compose creates a network; the service name is the hostname",
+      "healthcheck + depends_on makes the app wait until Postgres is ready",
+      "Files in docker-entrypoint-initdb.d run only on first start, with an empty data volume",
+      "Config is passed through environment variables, which is why DSN had to become configurable"
+    ]
+  },
+  {
+    title: "Day-to-day commands and debugging",
+    concept: "You debug containers mainly with logs, exec, and ps, and reset state with down -v.",
+    try: "Break something on purpose (e.g. wrong DB_HOST), then find the problem using docker compose logs and docker compose exec.",
+    prompt: "A teammate says 'the app starts but shows no data after I changed the init SQL.' Walk them through diagnosing and fixing it, naming the exact commands you'd use.",
+    points: [
+      "docker compose ps / docker ps to see what is running or crashed",
+      "docker compose logs -f <service> to read errors",
+      "docker compose exec <service> ... to look inside",
+      "Init SQL only runs on a fresh volume, so use docker compose down -v then up --build",
+      "Code or Dockerfile changes need --build to take effect"
+    ]
+  },
+  {
+    title: "Teach it all back",
+    concept: "Final synthesis: you should be able to explain the whole workflow end to end.",
+    try: "Imagine a new teammate who clones Airport-DB. Decide what they need installed and which single command starts the system.",
+    prompt: "In your own words, explain to a new teammate how the Airport-DB containers work: what runs, how the pieces find each other, where data lives, and the one command to start and the one to reset everything.",
+    points: [
+      "Prerequisite is only Docker Desktop, not Postgres/ODBC/Python",
+      "docker compose up --build starts the db and app containers",
+      "App reaches the db by service name over the compose network",
+      "Data lives in a named volume; down keeps it, down -v wipes it",
+      "Browser opens the app on the mapped host port (2000)"
+    ]
+  }
+];
+
+const KEY = "docker-guided-learning-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const words = s => (s.trim().match(/\S+/g) || []).length;
+const root = document.getElementById("modules");
+
+function esc(s) { return s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+
+MODULES.forEach((m, i) => {
+  const st = state[i] = state[i] || { text: "", checks: [] };
+  const sec = document.createElement("section");
+  sec.id = "m" + i;
+  sec.innerHTML = `
+    <div class="tag">Module ${i + 1} of ${MODULES.length} <span class="done-badge">&nbsp;&middot; Complete</span></div>
+    <h2>${esc(m.title)}</h2>
+    <p>${esc(m.concept)}</p>
+    <div class="try"><strong>Try it:</strong> ${esc(m.try)}</div>
+    <div class="prompt">Explain it back: ${esc(m.prompt)}</div>
+    <textarea placeholder="Write as if you are teaching a friend. Use your own words and an example."></textarea>
+    <div class="row">
+      <span class="count"></span>
+      <button class="reveal" disabled>Check my answer</button>
+      <span class="hint">Unlocks at 40 words.</span>
+    </div>
+    <div class="check">
+      <h3>Did you cover these? Tick each one you explained. If you missed one, go back and add it.</h3>
+      ${m.points.map((p, j) => `<label><input type="checkbox" data-j="${j}"> <span>${esc(p)}</span></label>`).join("")}
+    </div>`;
+  root.appendChild(sec);
+
+  const ta = sec.querySelector("textarea");
+  const btn = sec.querySelector(".reveal");
+  const count = sec.querySelector(".count");
+  const check = sec.querySelector(".check");
+  const boxes = [...sec.querySelectorAll("input[type=checkbox]")];
+
+  ta.value = st.text || "";
+  boxes.forEach((b, j) => b.checked = !!st.checks[j]);
+  if (st.revealed) check.classList.add("open");
+
+  function refresh() {
+    const n = words(ta.value);
+    count.textContent = n + " words";
+    btn.disabled = n < 40;
+    const complete = n >= 40 && boxes.every(b => b.checked);
+    sec.classList.toggle("done", complete);
+    st.done = complete;
+    updateProgress();
+  }
+  ta.addEventListener("input", () => { st.text = ta.value; save(); refresh(); });
+  btn.addEventListener("click", () => { check.classList.add("open"); st.revealed = true; save(); });
+  boxes.forEach((b, j) => b.addEventListener("change", () => { st.checks[j] = b.checked; save(); refresh(); }));
+  refresh();
+});
+
+function updateProgress() {
+  const done = MODULES.filter((_, i) => state[i] && state[i].done).length;
+  document.getElementById("fill").style.width = (done / MODULES.length * 100) + "%";
+  document.getElementById("stat").textContent = done + " of " + MODULES.length + " complete";
+}
+updateProgress();
+
+document.getElementById("export").addEventListener("click", () => {
+  let md = "# My Docker Explanations\n\n";
+  MODULES.forEach((m, i) => {
+    md += "## " + (i + 1) + ". " + m.title + "\n\n**Prompt:** " + m.prompt + "\n\n" + (state[i].text || "_(no answer yet)_") + "\n\n";
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+  a.download = "my-docker-answers.md";
+  a.click();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Delete all of your written answers? This cannot be undone.")) {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  }
+});
+</script>
+</body>
+</html>
