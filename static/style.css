@@ -1,0 +1,167 @@
+/* Airport Management: shared stylesheet (step 1 of docs/UI_PLAN.md)
+   No classes needed yet: these rules target plain HTML tags, so every
+   page that links this file picks them up. */
+
+/* ---- Variables: change a colour here and it changes everywhere ---- */
+:root {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --border: #d1d5db;
+    --danger: #dc2626;
+}
+
+/* ---- Page ---- */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 960px;      /* keeps lines readable on wide screens */
+    margin: 0 auto;        /* auto left/right margins centre the page */
+    padding: 24px;
+    line-height: 1.5;
+}
+
+/* ---- Headings ---- */
+h2, h3 {
+    margin-top: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+}
+
+h4 {
+    margin: 20px 0 6px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+/* ---- Links ---- */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---- Dashboard lists: turn bullet lists into a row of link "chips" ---- */
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;         /* flexbox lays the items out in a row... */
+    flex-wrap: wrap;       /* ...and wraps to a new line when full */
+    gap: 8px;
+}
+
+ul li a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+}
+
+ul li a:hover {
+    border-color: var(--accent);
+    background: #eff6ff;
+    text-decoration: none;
+}
+
+/* ---- Tables ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;   /* merges the double borders into one line */
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border: none;                /* removes the old border="1" look */
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #f9fafb;         /* zebra stripes */
+}
+
+tr:hover td {
+    background: #eff6ff;
+}
+
+/* ---- Forms ---- */
+form {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    max-width: 420px;
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;      /* width includes padding and border */
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* The forms put a <br> after every field; hide them since we use margins now */
+form br {
+    display: none;
+}
+
+/* ---- Buttons ---- */
+button,
+input[type="submit"] {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background: var(--accent-dark);
+}
+
+/* ---- Login error message (the red <h4> on login.html) ---- */
+h4[style*="red"] {
+    color: var(--danger) !important;
+    text-transform: none;
+    font-size: 1rem;
+}
