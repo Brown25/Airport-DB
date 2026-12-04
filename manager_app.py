@@ -26,6 +26,9 @@ DSN = (
 
 
 app = Flask(__name__)
+
+# Pages an ATC login may open (everything else is manager-only).
+ATC_PAGES = ('atc_schedule', 'logout')
 app.config['SECRET_KEY'] = os.urandom(24)
 
 
@@ -34,6 +37,9 @@ def login_required(func):
     def wrapper(*args, **kwargs):
         if 'username' not in session:
             return redirect(url_for('login'))
+        # ATC employees can only use the runway schedule page; managers can use everything.
+        if session.get('role') == 'ATC' and request.endpoint not in ATC_PAGES:
+            return redirect(url_for('atc_schedule'))
         return func(*args, **kwargs)
     return wrapper
 
@@ -161,21 +167,26 @@ def login():
         password = request.form['password'].strip()
 
         # 1. Connect to the DB and create cursor object to execuet SQL queries
-        # 2. Select manager based on SSN and retrieve the password
+        # 2. Select the manager or ATC employee by SSN and retrieve the password and role
         # 3. Close the connection
         cnxn = pyodbc.connect(DSN)
         cursor = cnxn.cursor()
         cursor.execute('''
-            SELECT e.password
+            SELECT e.password,
+                   CASE WHEN m.ssn IS NOT NULL THEN 'Manager' ELSE 'ATC' END AS role
             FROM airport.employee e
-            JOIN airport.manager m ON e.ssn = m.ssn
-            WHERE e.ssn = ?
+            LEFT JOIN airport.manager m ON e.ssn = m.ssn
+            LEFT JOIN airport.atc a ON e.ssn = a.ssn
+            WHERE e.ssn = ? AND (m.ssn IS NOT NULL OR a.ssn IS NOT NULL)
         ''', (username,))
         user = cursor.fetchone()
         cnxn.close()
 
         if user and verify_password(password, user[0]):
             session['username'] = username
+            session['role'] = user[1]
+            if user[1] == 'ATC':
+                return redirect(url_for('atc_schedule'))
             return redirect(url_for('index'))
         else:
             return render_template('login.html', message="Authentication error!")
@@ -187,6 +198,7 @@ def login():
 @login_required
 def logout():
     session.pop('username', None)
+    session.pop('role', None)
     return redirect(url_for('login'))
 
 
@@ -555,6 +567,75 @@ def faa_test_delete():
 @login_required
 def tests():
     return render_template('tests.html', tests=get_airworthiness_tests())
+
+
+def db_error_message(error):
+    # PostgreSQL errors arrive as "... ERROR: <message> (...)"; keep just the message.
+    text = str(error)
+    if 'duplicate key' in text and 'runway' in text:
+        return 'That runway already has a movement scheduled at that time.'
+    if 'ERROR:' in text:
+        text = text.split('ERROR:', 1)[1]
+    return text.split(';\\n', 1)[0].split(';\n', 1)[0].strip()
+
+
+@app.route('/atc', methods=['GET', 'POST'])
+@login_required
+def atc_schedule():
+    message = None
+    error = None
+    is_atc = session.get('role') == 'ATC'
+
+    cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+    if request.method == 'POST':
+        action = request.form.get('action')
+        slot_id = parse_int(request.form.get('slot_id', '').strip())
+        try:
+            if action == 'cancel' and slot_id is not None:
+                cur.execute("DELETE FROM airport.runway_slot WHERE slot_id=?", (slot_id,))
+                cnxn.commit()
+                message = f"Slot {slot_id} cancelled."
+            elif not is_atc:
+                error = "Only an ATC employee can schedule takeoffs and landings."
+            else:
+                when = request.form['scheduled_time'].strip().replace('T', ' ')
+                cur.execute("SELECT airport.schedule_runway_slot(?, ?, ?, ?, ?, CAST(? AS TIMESTAMP))",
+                            (slot_id, session['username'],
+                             request.form['reg_number'].strip(),
+                             request.form['operation'],
+                             request.form['runway'].strip().upper(),
+                             when))
+                saved = cur.fetchone()[0]
+                cnxn.commit()
+                message = f"Slot {saved} {'updated' if slot_id else 'scheduled'}."
+        except pyodbc.Error as e:
+            cnxn.rollback()
+            error = db_error_message(e)
+
+    # Upcoming slots with each airplane's current airworthiness status
+    cur.execute('''
+        SELECT r.slot_id, r.scheduled_time, r.operation, r.runway, r.reg_number,
+               s.model_number, s.test_name, s.score, s.max_score, s.test_date,
+               s.cleared, e.name AS atc_name
+        FROM airport.runway_slot r
+        JOIN airport.airworthiness_status s ON s.reg_number = r.reg_number
+        JOIN airport.employee e ON e.ssn = r.atc_ssn
+        WHERE r.scheduled_time >= CURRENT_DATE
+        ORDER BY r.scheduled_time
+    ''')
+    slots = cur.fetchall()
+
+    # Airplanes for the dropdown, cleared ones first
+    cur.execute('''
+        SELECT reg_number, model_number, test_name, score, max_score, test_date, cleared
+        FROM airport.airworthiness_status
+        ORDER BY cleared DESC, reg_number
+    ''')
+    airplanes = cur.fetchall()
+    cnxn.close()
+
+    return render_template('atc.html', slots=slots, airplanes=airplanes,
+                           message=message, error=error, is_atc=is_atc)
 
 
 if __name__ == '__main__':

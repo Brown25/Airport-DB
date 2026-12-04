@@ -98,6 +98,17 @@ INSERT INTO airplane       VALUES ('N12345', 'B737');
 INSERT INTO faa_test       VALUES (1, 'Engine Inspection', 100);
 ```
 
+### 2b. Add the ATC runway schedule (optional)
+
+`atc_schedule.sql` adds the `runway_slot` table, the `airworthiness_status` view and the `schedule_runway_slot` procedure. It is safe to run on a database that already has data. `atc_sample_data.sql` adds an ATC login (`333333333` / `atc123`) and a few airplanes and tests to try it with.
+
+```bash
+PGOPTIONS="-c search_path=airport" psql -d airport -f atc_schedule.sql
+PGOPTIONS="-c search_path=airport" psql -d airport -f atc_sample_data.sql   # optional
+```
+
+ATC employees log in on the same page and land on **/atc**, where they schedule takeoffs and landings. An airplane can only be scheduled when its latest airworthiness test scored at least 70% of that test's max score. Managers can view the schedule from the dashboard.
+
 ### 3. Run the manager web app (Python)
 
 ```bash
