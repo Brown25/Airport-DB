@@ -5,7 +5,7 @@
  --The script should not populate the database with data.
 
 -- Drop tables if they exist to avoid conflicts when re-running the script
-DROP TABLE IF EXISTS test_event, faa_test, expert, airplane, airplane_model, atc, technician, manager, employee CASCADE;
+DROP TABLE IF EXISTS runway_slot, test_event, faa_test, expert, airplane, airplane_model, atc, technician, manager, employee CASCADE;
 
 -- Drop the functions too, so the script can be re-run even if their signatures changed.
 DROP FUNCTION IF EXISTS raise_salary(CHAR, NUMERIC);

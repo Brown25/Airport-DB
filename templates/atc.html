@@ -1,0 +1,138 @@
+<html>
+
+<head>
+    <title>ATC Runway Schedule</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .ok { color: #15803d; font-weight: 600; }
+        .bad { color: var(--danger); font-weight: 600; }
+        .note { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+        .note.ok { background: #dcfce7; }
+        .note.bad { background: #fee2e2; }
+        td form { background: none; box-shadow: none; padding: 0; margin: 0; display: inline; }
+        td button { padding: 4px 10px; font-size: 0.85rem; }
+        button.secondary { background: var(--muted); }
+        input[type="datetime-local"] { width: 100%; box-sizing: border-box; padding: 9px 12px;
+            margin-bottom: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; }
+    </style>
+</head>
+
+<body>
+    <h2>ATC Runway Schedule</h2>
+    <p>An airplane can be scheduled only if its latest airworthiness test passed (score at least 70% of the test's max score).</p>
+
+    {% if message %}<div class="note ok">{{ message }}</div>{% endif %}
+    {% if error %}<div class="note bad">{{ error }}</div>{% endif %}
+
+    <h4>Upcoming takeoffs and landings</h4>
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Operation</th>
+            <th>Runway</th>
+            <th>Airplane</th>
+            <th>Latest airworthiness test</th>
+            <th>Status</th>
+            <th>Scheduled by</th>
+            <th></th>
+        </tr>
+        {% for s in slots %}
+        <tr>
+            <td>{{ s.scheduled_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ s.operation }}</td>
+            <td>{{ s.runway }}</td>
+            <td>{{ s.reg_number }} ({{ s.model_number }})</td>
+            <td>{% if s.test_name %}{{ s.test_name }}: {{ s.score }}/{{ s.max_score }} on {{ s.test_date }}{% else %}No test on record{% endif %}</td>
+            <td>{% if s.cleared %}<span class="ok">Cleared</span>{% else %}<span class="bad">Not cleared</span>{% endif %}</td>
+            <td>{{ s.atc_name }}</td>
+            <td>
+                {% if is_atc %}
+                <button type="button" class="secondary"
+                    onclick="editSlot('{{ s.slot_id }}', '{{ s.reg_number }}', '{{ s.operation }}', '{{ s.runway }}', '{{ s.scheduled_time.strftime('%Y-%m-%dT%H:%M') }}')">Edit</button>
+                {% endif %}
+                <form method="POST" onsubmit="return confirm('Cancel this slot?')">
+                    <input type="hidden" name="action" value="cancel">
+                    <input type="hidden" name="slot_id" value="{{ s.slot_id }}">
+                    <button type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No upcoming takeoffs or landings.</td></tr>
+        {% endfor %}
+    </table>
+
+    {% if is_atc %}
+    <h4 id="form-title">Schedule a takeoff or landing</h4>
+    <form method="POST" id="slot-form">
+        <input type="hidden" name="action" value="save">
+        <input type="hidden" name="slot_id" id="slot_id" value="">
+        <select name="reg_number" id="reg_number" required>
+            <option value="">Select Airplane</option>
+            {% for a in airplanes %}
+            <option value="{{ a.reg_number }}">
+                {{ a.reg_number }} ({{ a.model_number }}) -
+                {% if a.test_name %}{{ a.score }}/{{ a.max_score }} {{ 'cleared' if a.cleared else 'NOT cleared' }}{% else %}no test, NOT cleared{% endif %}
+            </option>
+            {% endfor %}
+        </select>
+        <select name="operation" id="operation" required>
+            <option value="Takeoff">Takeoff</option>
+            <option value="Landing">Landing</option>
+        </select>
+        <input type="text" name="runway" id="runway" placeholder="Runway (e.g. 09L)" required>
+        <input type="datetime-local" name="scheduled_time" id="scheduled_time" required>
+        <button type="submit" id="save-button">Schedule</button>
+        <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+    </form>
+    {% endif %}
+
+    <h4>Airworthiness by airplane</h4>
+    <table>
+        <tr>
+            <th>Airplane</th>
+            <th>Latest test</th>
+            <th>Score</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        {% for a in airplanes %}
+        <tr>
+            <td>{{ a.reg_number }} ({{ a.model_number }})</td>
+            <td>{{ a.test_name or 'None' }}</td>
+            <td>{% if a.test_name %}{{ a.score }}/{{ a.max_score }}{% endif %}</td>
+            <td>{{ a.test_date or '' }}</td>
+            <td>{% if a.cleared %}<span class="ok">Cleared</span>{% else %}<span class="bad">Not cleared</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if is_atc %}
+    <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+    <a href="{{ url_for('index') }}">Back</a>
+    {% endif %}
+
+    <script>
+        // Fill the form with a slot's values so it can be changed.
+        function editSlot(id, reg, operation, runway, time) {
+            document.getElementById('slot_id').value = id;
+            document.getElementById('reg_number').value = reg;
+            document.getElementById('operation').value = operation;
+            document.getElementById('runway').value = runway;
+            document.getElementById('scheduled_time').value = time;
+            document.getElementById('form-title').textContent = 'Edit slot ' + id;
+            document.getElementById('save-button').textContent = 'Save changes';
+            document.getElementById('slot-form').scrollIntoView();
+        }
+
+        function resetForm() {
+            document.getElementById('slot-form').reset();
+            document.getElementById('slot_id').value = '';
+            document.getElementById('form-title').textContent = 'Schedule a takeoff or landing';
+            document.getElementById('save-button').textContent = 'Schedule';
+        }
+    </script>
+</body>
+
+</html>
