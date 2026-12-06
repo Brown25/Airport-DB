@@ -1,0 +1,11 @@
+# Keep the image small and free of local-only files
+.venv/
+.git/
+__pycache__/
+*.pyc
+*.class
+.DS_Store
+graphify-out/
+docs/
+postgresql-*.jar
+AirplaneTestApp.java
