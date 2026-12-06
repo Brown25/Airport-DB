@@ -13,7 +13,12 @@ DB_PORT = os.environ.get("DB_PORT", "5432")
 DB_NAME = os.environ.get("DB_NAME", "airport")
 DB_USER = os.environ.get("DB_USER", "rorybrown-bptech") # when a user install postgresql@14 Postgres creates one superuser role named after the Mac account that ran it
 DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
-APP_PORT = "5001"
+
+# Web server settings. Locally the defaults are safe (only this machine, debug on).
+# The Dockerfile sets APP_HOST=0.0.0.0 (so the published port works) and APP_DEBUG=0.
+APP_HOST = os.environ.get("APP_HOST", "127.0.0.1")
+APP_PORT = os.environ.get("APP_PORT", "5001")
+APP_DEBUG = os.environ.get("APP_DEBUG", "1") == "1"
 
 DSN = (
     "DRIVER=PostgreSQL Unicode;"
@@ -558,7 +563,7 @@ def tests():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='127.0.0.1', port=int(APP_PORT))
+    app.run(debug=APP_DEBUG, host=APP_HOST, port=int(APP_PORT))
 
 '''
 python3.10 -m venv .venv
