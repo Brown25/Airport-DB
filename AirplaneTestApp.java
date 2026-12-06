@@ -7,7 +7,7 @@ import java.security.MessageDigest;
 public class AirplaneTestApp {
     // Set the database connection URL and credentials
     private static final String DB_URL = "jdbc:postgresql://localhost:5432/airport?currentSchema=airport";
-    private static final String DB_USER = "rorybrown";
+    private static final String DB_USER = "rorybrown-bptech"; // This will change once you install postgresql@14
     private static final String DB_PASSWORD = "";
 
 

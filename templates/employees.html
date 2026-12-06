@@ -2,6 +2,7 @@
 
 <head>
     <title>Manage Employees</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -31,16 +32,16 @@
         <input type="text" name="ssn" placeholder="SSN" required><br>
 
         {% if action != 'Delete' %}
-        <input type="text" name="name" placeholder="Name (Optional)"><br>
-        <input type="password" name="password" placeholder="Password (Optional)"><br>
+        <input type="text" name="name" placeholder="Name (Required)"><br>
+        <input type="password" name="password" placeholder="Password (Required)"><br>
         <input type="text" name="address" placeholder="Address (Optional)"><br>
         <input type="text" name="phone" placeholder="Phone (Optional)"><br>
         <input type="text" name="salary" placeholder="Salary (Optional)"><br>
         <select name="specialization">
             <option value="">Role (Optional)</option>
-            <option value="manager">Manager</option>
-            <option value="technician">Technician</option>
-            <option value="atc">ATC</option>
+            <option value="Manager">Manager</option>
+            <option value="Technician">Technician</option>
+            <option value="ATC">ATC</option>
         </select><br>
         {% endif %}
 
