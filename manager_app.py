@@ -5,14 +5,15 @@ from functools import wraps
 from flask import Flask, session, request, render_template, redirect, url_for
 
 # Define the DSN for the ODBC connection to the PostgreSQL database.
-# Each setting can be overridden with an environment variable (used by Docker and CI).
+# Each setting can be overridden with an environment variable (used by Docker and CLI).
 # The defaults match the original local setup, so running without any variables still works.
 
 DB_HOST = os.environ.get("DB_HOST", "localhost")
 DB_PORT = os.environ.get("DB_PORT", "5432")
 DB_NAME = os.environ.get("DB_NAME", "airport")
-DB_USER = os.environ.get("DB_USER", "rorybrown")
+DB_USER = os.environ.get("DB_USER", "rorybrown-bptech") # when a user install postgresql@14 Postgres creates one superuser role named after the Mac account that ran it
 DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+APP_PORT = "5001"
 
 DSN = (
     "DRIVER=PostgreSQL Unicode;"
@@ -159,7 +160,7 @@ def login():
         username = request.form['username'].strip()
         password = request.form['password'].strip()
 
-        # 1. Connect to the DB
+        # 1. Connect to the DB and create cursor object to execuet SQL queries
         # 2. Select manager based on SSN and retrieve the password
         # 3. Close the connection
         cnxn = pyodbc.connect(DSN)
@@ -557,7 +558,7 @@ def tests():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='127.0.0.1', port=2000)
+    app.run(debug=True, host='127.0.0.1', port=int(APP_PORT))
 
 '''
 python3.10 -m venv .venv
