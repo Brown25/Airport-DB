@@ -8,7 +8,7 @@ The system has three modules. Two independent client applications share one Post
 
 ```mermaid
 flowchart LR
-    M([Manager]) -->|browser, HTTP :2000| W
+    M([Manager]) -->|browser, HTTP :5001| W
     T([Technician]) -->|desktop window| J
 
     subgraph Python module
@@ -28,7 +28,7 @@ flowchart LR
 | Module | Language / runtime | Entry point | Talks to the DB via |
 |---|---|---|---|
 | DB | PostgreSQL 14, PL/pgSQL | `create_database.sql` | — |
-| Python (manager web app) | Python 3.10, Flask 3 | `manager_app.py` | ODBC (`pyodbc` → unixODBC → `psqlodbcw.so`) |
+| Python (manager web app) | Python 3.10+ (tested on 3.14), Flask 3 | `manager_app.py` | ODBC (`pyodbc` → unixODBC → `psqlodbcw.so`) |
 | Java (technician test app) | Java 11+, Swing | `AirplaneTestApp.java` | JDBC (`org.postgresql` driver 42.7.5) |
 
 ## 2. Module trees
@@ -209,8 +209,8 @@ When the database is on a remote host, an SSH local port-forward maps `localhost
 | Concern | Current setup |
 |---|---|
 | Hosting | Everything runs on one developer machine |
-| Web server | Flask development server, `127.0.0.1:2000`, `debug=True` |
+| Web server | Flask development server, `127.0.0.1:5001` (`APP_PORT`), `debug=True` |
 | Desktop app | Launched straight from source: `java -cp .:postgresql-42.7.5.jar AirplaneTestApp.java` |
-| Database | Homebrew `postgresql@14` service on `localhost:5432` |
+| Database | Docker `postgres:14` container on `localhost:5433` (`docker compose up -d db`), or a Homebrew Postgres on `localhost:5432` |
 | Secrets | Connection settings are hard-coded constants in each app |
 | Dependencies | Python: `.venv` (git-ignored) with `flask` and `pyodbc`. Java: the vendored JDBC jar. |
