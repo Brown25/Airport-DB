@@ -120,7 +120,7 @@ Both apps run locally against a PostgreSQL server on `localhost:5432`.
 
 | App | Command | Access |
 |---|---|---|
-| Manager web app | `python manager_app.py` (from the activated virtualenv) | http://127.0.0.1:2000 |
+| Manager web app | `python manager_app.py` (from the activated virtualenv) | http://127.0.0.1:5001 |
 | Airplane test app | `java -cp .:postgresql-42.7.5.jar AirplaneTestApp.java` | desktop window |
 
 If the database runs on a remote host, forward the port over SSH first:
