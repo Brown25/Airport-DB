@@ -36,45 +36,54 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 **Goal:** the existing Flask pages get a shared layout, a nav bar, and styled tables and forms. Nothing changes in how they work, so it's easy to check.
 **Done so far:** `static/style.css` is linked from every template (commit `2a3fcaa`).
 
-### Story 1.1: Shared layout and nav bar
+> **Settled 2026-12-09.** Rory writes the code, and Claude reviews. Step-by-step guidance is in [guides/EPIC1_HOWTO.md](guides/EPIC1_HOWTO.md). Branches follow GitFlow: `main` → `develop` → `feature/<story>`.
+
+### Story 1.1: Shared layout and nav bar (layout A: nav + tabs)
 - **Card:** As a manager, I can move between any two areas of the app from a nav bar on every page, so that I don't have to go back to the dashboard each time.
 - **Conversation:**
-  - Add `templates/base.html` with `{% block title %}` and `{% block content %}`, the CSS link and a top nav. Every page then uses `{% extends "base.html" %}`.
-  - Nav items: Employees, Models, Airplanes, FAA Tests, Expertise, Tests and Logout.
-  - Highlight the current page by passing `request.endpoint` into the nav.
-  - The login page keeps its own simple layout, with no nav.
+  - **Design rule** (tabs vs dropdowns): tabs are for views the user repeatedly looks at, and dropdowns are for a one-off conscious choice. So Areas go in the nav bar, Add, Update and Delete go in a tab row, and the form selects (Role, Model) stay dropdowns. Mockup: [mockups/nav-options.html](mockups/nav-options.html).
+  - Add `templates/base.html` with a title block, a content block, the CSS link and the nav. Every page extends it.
+  - Nav: Home, Employees, Models, Airplanes, FAA Tests, Expertise, Salaries, Tests and Logout. Each Area link goes to its Add page.
+  - The nav shows only when someone is logged in (`session.get('username')`), so `login.html` extends the same base with no special block.
+  - Highlight the current Area with `request.endpoint` in Jinja, by prefix: `employee_*`, `model_*`, `airplane_*`, `faa_test_*`, `expertise`, `update_salaries` and `tests`. No Python change is needed.
+  - Add a shared tab row (Add | Update | Delete) as one Jinja include, shown in the four Areas that have three pages. The active tab follows the endpoint. Delete is styled as a danger tab.
+  - The Back links stay for now.
 - **Confirmation:**
-  - Every page except login shows the same nav.
-  - The current page's nav item is highlighted.
-  - No template still has its own `<head>` with the CSS link, except `login.html` and `base.html`.
-  - All existing forms still submit and behave as before.
+  - Every page except login shows the same nav, and the current Area is highlighted.
+  - The login page shows no nav.
+  - Employees, Models, Airplanes and FAA Tests show the tab row, with the active tab highlighted. The other pages don't.
+  - No template has its own `<head>` except `base.html`.
+  - Every existing form still submits and behaves as before. Back links still work.
 - **Estimate:** 3. **Priority:** Must.
-- **INVEST:** Independent. It touches only templates. Small and Testable by clicking through each page.
+- **INVEST:** Independent. It touches only templates (no Flask change). Small and Testable by clicking through each page.
 
 ### Story 1.2: Consistent tables, forms and buttons
 - **Card:** As a manager, I can read tables and fill in forms that all look and behave the same way, so that I make fewer mistakes when entering data.
 - **Conversation:**
   - Give every input a `<label>`, not just a placeholder. That's better for accessibility and stays visible while typing.
-  - Mark required fields with `required` and a visible `*`.
-  - Add button styles: primary (Add, Save) and danger (Delete).
+  - Required fields: `required` plus a visible `*`. On the employee form, **Name and Password are required on Add only**. In Update they stay optional (a blank password keeps the old one), and Delete shows just the SSN.
+  - Button styles: primary (Add, Save) and danger (Delete). One shared rule covers every Delete form.
   - Remove the `<br>` tags from the forms and use CSS spacing instead.
-  - Fix the known bug where `airplanes.html` in Delete mode can't be submitted, because its `model_number` select is required but empty.
+  - **Fix M-3 (confirmed in the code):** `airplane_delete` never passes `models`, but `airplanes.html` always renders a `required` model dropdown, so the Delete form can't be submitted. Show the dropdown only when `action != 'Delete'`, as `employees.html` already does. This is a template-only fix.
 - **Confirmation:**
   - Every form field has a visible label.
+  - Add Employee blocks an empty Name or Password. Update Employee accepts them empty.
   - Delete buttons are red, and Add and Save buttons are blue.
   - The airplane Delete form submits and deletes the airplane.
   - The browser blocks submitting a form with a required field left empty.
 - **Estimate:** 3. **Priority:** Must.
-- **INVEST:** Depends on 1.1 only for convenience. It can be done before it. Testable per form.
+- **INVEST:** Independent of 1.1 and can be built in either order, but it is easier after 1.1, because the shared layout means the form markup changes happen in fewer places. Testable per form.
 
 ### Story 1.3: Dashboard cards and phone layout
 - **Card:** As a manager, I can see the app's areas as cards and use the app on my phone, so that I can check things away from my desk.
 - **Conversation:**
-  - Replace the link lists on `index.html` with one card per area, using CSS grid.
-  - Add a media query for screens under 700px: the nav collapses to a wrapped row and tables scroll sideways inside their container.
-  - Test with the browser's device toolbar at 375px wide.
+  - The nav already links to every Area, so the dashboard cards are a second way in and a landing page after login.
+  - Replace the link lists on `index.html` with one card per Area (short description plus its links), using CSS grid.
+  - Add a media query for screens under 700px: the nav wraps and tables scroll sideways inside their container.
+  - Test with the browser's device toolbar at 375px wide. The mockup's phone-width button is a quick reference.
+  - No live counts. They need a Flask change, which belongs to Epic 2.
 - **Confirmation:**
-  - The dashboard shows one card per area, with its links.
+  - The dashboard shows one card per Area, with its links.
   - At 375px wide there is no horizontal page scroll, only inside the tables.
   - Every page is usable at 375px: you can reach the nav, submit forms and read tables.
 - **Estimate:** 2. **Priority:** Should.
