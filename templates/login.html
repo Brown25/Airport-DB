@@ -1,11 +1,8 @@
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Login{% endblock %}
 
-<body>
+{% block content %}
     <h3>Airport Management Login</h3>
     <form method="POST">
         <input type="text" name="username" placeholder="SSN" required>
@@ -13,6 +10,4 @@
         <button type="submit">Login</button>
     </form>
     <h4 style="color: red">{{message}}</h4>
-</body>
-
-</html>
+{% endblock %}

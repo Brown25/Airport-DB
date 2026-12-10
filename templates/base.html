@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Airport{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    {% if session.get('username') %}
+    <nav>
+        {% set ep = request.endpoint or '' %}
+        <a href="{{ url_for('index') }}" class="{{ 'active' if ep == 'index' else '' }}">Home</a>
+        <a href="{{ url_for('employee_add') }}" class="{{ 'active' if ep.startswith('employee_') else '' }}">Employees</a>
+        <a href="{{ url_for('model_add') }}" class="{{ 'active' if ep.startswith('model_') else '' }}">Models</a>
+        <a href="{{ url_for('airplane_add') }}" class="{{ 'active' if ep.startswith('airplane_') else '' }}">Airplanes</a>
+        <a href="{{ url_for('faa_test_add') }}" class="{{ 'active' if ep.startswith('faa_test_') else '' }}">FAA Tests</a>
+        <a href="{{ url_for('expertise') }}" class="{{ 'active' if ep == 'expertise' else '' }}">Expertise</a>
+        <a href="{{ url_for('update_salaries') }}" class="{{ 'active' if ep == 'update_salaries' else '' }}">Salaries</a>
+        <a href="{{ url_for('tests') }}" class="{{ 'active' if ep == 'tests' else '' }}">Tests</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+
+</html>

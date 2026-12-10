@@ -1,11 +1,8 @@
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Airworthiness Tests</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Airworthiness Tests{% endblock %}
 
-<body>
+{% block content %}
     <h2>Airworthiness Tests</h2>
     <table border="1">
         <tr>
@@ -29,6 +26,4 @@
     </table>
 
     <a href="{{ url_for('index') }}">Back</a>
-</body>
-
-</html>
+{% endblock %}
