@@ -1,11 +1,9 @@
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Manage Airplanes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Manage Airplanes{% endblock %}
 
-<body>
+{% block content %}
+    {% include '_tabs.html' %}
     <h2>Airplanes</h2>
     <table border="1">
         <tr>
@@ -32,6 +30,4 @@
     </form>
 
     <a href="{{ url_for('index') }}">Back</a>
-</body>
-
-</html>
+{% endblock %}
