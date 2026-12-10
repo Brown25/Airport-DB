@@ -27,7 +27,7 @@ During Epics 1 and 2 the Flask app stays at the root with `templates/` and `stat
 Read all configuration from environment variables (12-factor). Local: `.env` (git-ignored) with an `.env.example` committed. On EC2: an environment file readable only by the service user, loaded by each systemd unit. Settings include the DB URL and password, the JWT signing key and the side service URL. Remove `password.py` and the hard-coded DB user from source, and rotate any credential that was ever committed.
 
 ## 4.4 Version control workflow
-- Trunk-based with short-lived branches: `feature/<ticket>-<slug>`, `fix/...`, `chore/...`. One branch per epic step is a good size.
+- GitFlow (see [ADR-0011](../adr/0011-gitflow-branching-strategy.md)): `main` (releases), `develop`, `feature/<story>`, `release/x.y.z`, `hotfix/*`. One feature branch per story.
 - `main` is protected: pull request required, CI green, one review (self-review checklist for a solo project).
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 - Squash merge. Tag a release at the end of each epic (`v0.1.0` after Epic 1, and so on).
