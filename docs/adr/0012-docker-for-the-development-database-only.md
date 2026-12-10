@@ -22,4 +22,4 @@ Run PostgreSQL 14 in a container on host port 5433 (so it never clashes with Hom
 - **Follow-ups:** the unused `Dockerfile` and `.dockerignore` stay for now.
 
 ## Links
-[docker-compose.yml](../../docker-compose.yml), [ADR-0006](0006-single-ec2-instance-hosting.md)
+[guides/LOCAL_DATABASES.md](../guides/LOCAL_DATABASES.md) (day-to-day use and interview answers), [docker-compose.yml](../../docker-compose.yml), [ADR-0006](0006-single-ec2-instance-hosting.md)
