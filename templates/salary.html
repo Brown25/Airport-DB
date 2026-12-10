@@ -1,17 +1,12 @@
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Update Salaries</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Update Salaries{% endblock %}
 
-<body>
+{% block content %}
     <h2>Annual Salary Adjustment</h2>
     <form method="POST">
         <input type="number" step="0.01" name="percentage" placeholder="Increase %" required>
         <button type="submit">Apply Increase</button>
     </form>
     <a href="/">Back</a>
-</body>
-
-</html>
+{% endblock %}
