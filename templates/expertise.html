@@ -1,11 +1,8 @@
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Manage Expertise</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Manage Expertise{% endblock %}
 
-<body>
+{% block content %}
     <h2>Technician Expertise</h2>
     <table border="1">
         <tr>
@@ -40,6 +37,4 @@
 
     <br>
     <a href="{{ url_for('index') }}">Back</a>
-</body>
-
-</html>
+{% endblock %}
