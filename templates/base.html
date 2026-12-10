@@ -9,6 +9,18 @@
 </head>
 
 <body>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('employee_add') }}">Employees</a>
+        <a href="{{ url_for('model_add') }}">Models</a>
+        <a href="{{ url_for('airplane_add') }}">Airplanes</a>
+        <a href="{{ url_for('faa_test_add') }}">FAA Tests</a>
+        <a href="{{ url_for('expertise') }}">Expertise</a>
+        <a href="{{ url_for('update_salaries') }}">Salaries</a>
+        <a href="{{ url_for('tests') }}">Tests</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
     {% block content %}{% endblock %}
 </body>
 
