@@ -11,6 +11,8 @@ docker compose up -d db
 DB_HOST=localhost DB_PORT=5433 DB_USER=postgres DB_PASSWORD=devpass python manager_app.py
 ```
 
+Which database that uses, and how to reset it: [LOCAL_DATABASES.md](LOCAL_DATABASES.md).
+
 Open http://127.0.0.1:5001 and log in as `111111111` / `manager123`. Flask's debug mode reloads Python and templates when you save. For CSS, hard-refresh the browser (`Cmd+Shift+R`).
 
 ## Git (GitFlow)
