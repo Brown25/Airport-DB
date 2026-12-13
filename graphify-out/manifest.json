@@ -1,0 +1,206 @@
+{
+  "AirplaneTestApp.java": {
+    "mtime": 1796531578.2873423,
+    "seen": 1796797733.955194,
+    "ast_hash": "9626d0f405fa7144364a1ea59cf72c3b",
+    "semantic_hash": ""
+  },
+  "manager_app.py": {
+    "mtime": 1796531892.7159686,
+    "seen": 1796797733.9551969,
+    "ast_hash": "4eeb3e4be5dc7d46e66cc6b8e814ac7d",
+    "semantic_hash": ""
+  },
+  "password.py": {
+    "mtime": 1795937830.4134367,
+    "seen": 1796363268.578026,
+    "ast_hash": "cca36d9c9f479925a30c91b385aaccd4",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796358581.3151474,
+    "seen": 1796363268.578027,
+    "ast_hash": "7e4302a2d0f20df64dbdb3e0a0ed6476",
+    "semantic_hash": ""
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1795937830.4119446,
+    "seen": 1796363268.578028,
+    "ast_hash": "28636a712aebe607583c302cd9a60415",
+    "semantic_hash": ""
+  },
+  "docs/Design.txt": {
+    "mtime": 1795937830.4120932,
+    "seen": 1796363268.5780292,
+    "ast_hash": "e0731ece953505bca7fe358e4dc4a9b5",
+    "semantic_hash": ""
+  },
+  "docs/PROJECT_OVERVIEW.md": {
+    "mtime": 1795937830.4121833,
+    "seen": 1796363268.5780292,
+    "ast_hash": "ca9467f556bd874f70e499b1308f25b2",
+    "semantic_hash": ""
+  },
+  "docs/SYSTEM_DESIGN.md": {
+    "mtime": 1795937830.412282,
+    "seen": 1796363268.57803,
+    "ast_hash": "266a933e062a281582c8bc1ce69c7992",
+    "semantic_hash": ""
+  },
+  "templates/airplanes.html": {
+    "mtime": 1796531578.2891002,
+    "seen": 1796797733.955311,
+    "ast_hash": "dfe904d01fde0feb08cb7a27eeffdd32",
+    "semantic_hash": ""
+  },
+  "templates/employees.html": {
+    "mtime": 1796531578.2894442,
+    "seen": 1796797733.955312,
+    "ast_hash": "5e65f8b8822cf901deb82b41c0b43fd0",
+    "semantic_hash": ""
+  },
+  "templates/expertise.html": {
+    "mtime": 1796531578.2895772,
+    "seen": 1796797733.955313,
+    "ast_hash": "699c61de4a96a09618a8a328e6d6d842",
+    "semantic_hash": ""
+  },
+  "templates/faa_tests.html": {
+    "mtime": 1796531578.2897737,
+    "seen": 1796797733.955314,
+    "ast_hash": "37dd6b392955894312c61f2bec6fd3ae",
+    "semantic_hash": ""
+  },
+  "templates/index.html": {
+    "mtime": 1796531578.2899005,
+    "seen": 1796797733.9553149,
+    "ast_hash": "ba166abc657ab0f99fb22a8acf81dc29",
+    "semantic_hash": ""
+  },
+  "templates/login.html": {
+    "mtime": 1796531578.2900255,
+    "seen": 1796797733.955316,
+    "ast_hash": "bc92a4422635de25279b16d85d29ed2f",
+    "semantic_hash": ""
+  },
+  "templates/models.html": {
+    "mtime": 1796531578.2901452,
+    "seen": 1796797733.955316,
+    "ast_hash": "ab76515d8876db61ca1219a3a6919847",
+    "semantic_hash": ""
+  },
+  "templates/salary.html": {
+    "mtime": 1796531578.290273,
+    "seen": 1796797733.955317,
+    "ast_hash": "f36f85e5f258045b01ad4f312bcc81f5",
+    "semantic_hash": ""
+  },
+  "templates/tests.html": {
+    "mtime": 1796531578.2903821,
+    "seen": 1796797733.955318,
+    "ast_hash": "736ace08f83de61d63419e6d063c1b2b",
+    "semantic_hash": ""
+  },
+  "docs/relational_model.png": {
+    "mtime": 1795937830.4132576,
+    "seen": 1796363268.578037,
+    "ast_hash": "4e3dabbebd5a646b702bfe0e9600e5e5",
+    "semantic_hash": ""
+  },
+  "static/style.css": {
+    "mtime": 1796531578.2887747,
+    "seen": 1796797733.955231,
+    "ast_hash": "addbbda25c4b733d515ce9723c2f9bfd",
+    "semantic_hash": ""
+  },
+  "compare/1-downloaded-tech-stack-and-epics.md": {
+    "mtime": 1796714903.9236531,
+    "seen": 1796797733.955246,
+    "ast_hash": "2aa9e0d3f8006af5fcf550c746cf3c90",
+    "semantic_hash": ""
+  },
+  "compare/2-new-ROADMAP_EPICS.md": {
+    "mtime": 1796714903.9253676,
+    "seen": 1796797733.9552472,
+    "ast_hash": "98a19f8dbc75cca02cfa5539b39a690c",
+    "semantic_hash": ""
+  },
+  "compare/3-EPICS_AND_ROADMAP_PLAN.md": {
+    "mtime": 1796714903.9272377,
+    "seen": 1796797733.955248,
+    "ast_hash": "eb31f764313243619cfdc7d5f49372c9",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/01-requirements.md": {
+    "mtime": 1796797361.460158,
+    "seen": 1796797733.9552488,
+    "ast_hash": "9efd05816de70c79b6952d9bf1379544",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/02-architecture.md": {
+    "mtime": 1796797361.6835082,
+    "seen": 1796797733.95525,
+    "ast_hash": "247b1f676457aa45305b308e3d0a5192",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/03-design.md": {
+    "mtime": 1796797361.8983166,
+    "seen": 1796797733.955251,
+    "ast_hash": "18ccd64f2788c9d89103e635be8e3918",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/04-construction.md": {
+    "mtime": 1796797362.0981095,
+    "seen": 1796797733.955251,
+    "ast_hash": "63f01346fdebbe547d3ed27d75a2b2b5",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/05-testing.md": {
+    "mtime": 1796797362.3123064,
+    "seen": 1796797733.955252,
+    "ast_hash": "4dc01a838a3dfd9f93555bd2ca47d304",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/06-operations.md": {
+    "mtime": 1796797362.5938625,
+    "seen": 1796797733.955253,
+    "ast_hash": "b0ae68b08ce2a3cf3700b2a5b9f69b64",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/07-maintenance.md": {
+    "mtime": 1796797362.839549,
+    "seen": 1796797733.955254,
+    "ast_hash": "263efe9053723f6f70ca6c17244224e5",
+    "semantic_hash": ""
+  },
+  "design/airport-db-swebok/README.md": {
+    "mtime": 1796797363.0686214,
+    "seen": 1796797733.955254,
+    "ast_hash": "738aec6202292b51022cd4e241fb16fa",
+    "semantic_hash": ""
+  },
+  "design/airport-plan/tech-stack-and-epics.md": {
+    "mtime": 1796797361.235426,
+    "seen": 1796797733.955255,
+    "ast_hash": "2aa9e0d3f8006af5fcf550c746cf3c90",
+    "semantic_hash": ""
+  },
+  "docs/EPICS_AND_ROADMAP_PLAN.md": {
+    "mtime": 1796714818.5083308,
+    "seen": 1796797733.9552839,
+    "ast_hash": "eb31f764313243619cfdc7d5f49372c9",
+    "semantic_hash": ""
+  },
+  "docs/ROADMAP_EPICS.md": {
+    "mtime": 1796714816.5261927,
+    "seen": 1796797733.955297,
+    "ast_hash": "98a19f8dbc75cca02cfa5539b39a690c",
+    "semantic_hash": ""
+  },
+  "docs/UI_PLAN.md": {
+    "mtime": 1796531578.287647,
+    "seen": 1796797733.95531,
+    "ast_hash": "cbe0785ac8661d3a64565831f4320d1a",
+    "semantic_hash": ""
+  }
+}
