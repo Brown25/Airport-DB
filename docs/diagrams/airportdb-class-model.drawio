@@ -1,0 +1,1051 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="generated" version="24.0.0">
+  <diagram id="cur" name="1 Current (today)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1372" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="curL-1" value="Frontend (browser + desktop)" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="50" width="280" height="1242" as="geometry" />
+        </mxCell>
+        <mxCell id="curL-2" value="Flask routes (server-rendered, no JSON API)" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="50" width="280" height="1242" as="geometry" />
+        </mxCell>
+        <mxCell id="curL-3" value="Backend (manager_app.py)" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="50" width="280" height="1242" as="geometry" />
+        </mxCell>
+        <mxCell id="curL-4" value="Database: PostgreSQL schema airport" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="940" y="50" width="540" height="1242" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-1" value="&lt;b&gt;AirportDB class model: current (Flask + Jinja pages, Swing app, PostgreSQL)&lt;/b&gt;" style="text;html=1;align=left;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-LoginPage" value="LoginPage (login.html)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-2" value="form: SSN, password&lt;br&gt;shows auth error" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-LoginPage">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-LoginPage">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-4" value="submit()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-LoginPage">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-Dash" value="DashboardPage (index.html)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="40" y="184" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-5" value="links grouped by Area&lt;br&gt;Logout link" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Dash">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-6" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-Dash">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-7" value="navigate()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Dash">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-EmpPages" value="EmployeePages" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="40" y="308" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-8" value="employees.html, salary.html&lt;br&gt;table: SSN, name, role, salary&lt;br&gt;form: add / update / delete&lt;br&gt;form: salary % raise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-EmpPages">
+          <mxGeometry x="0" y="26" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-9" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-EmpPages">
+          <mxGeometry x="0" y="98" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-10" value="submit()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-EmpPages">
+          <mxGeometry x="0" y="106" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-ExpPage" value="ExpertisePage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="464" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-11" value="expertise.html&lt;br&gt;table: technician, models&lt;br&gt;form: SSN, model, add | remove" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-ExpPage">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-12" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-ExpPage">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-13" value="submit()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-ExpPage">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-ModelPages" value="ModelPages" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="604" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-14" value="models.html&lt;br&gt;table: model, capacity, weight&lt;br&gt;form: add / update / delete" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-ModelPages">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-15" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-ModelPages">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-16" value="submit()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-ModelPages">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-AirPages" value="AirplanePages" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="744" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-17" value="airplanes.html&lt;br&gt;table: reg number, model&lt;br&gt;form + model dropdown" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-AirPages">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-18" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-AirPages">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-19" value="submit()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-AirPages">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-FaaPages" value="FaaTestPages" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="40" y="884" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-20" value="faa_tests.html&lt;br&gt;table: number, name, max score&lt;br&gt;form: add / update / delete" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-FaaPages">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-21" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-FaaPages">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-22" value="submit()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-FaaPages">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-TestsPage" value="TestsPage (tests.html)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1024" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-23" value="read-only table of test events" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-TestsPage">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-24" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-TestsPage">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-25" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-TestsPage">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-Swing" value="SwingTestApp (AirplaneTestApp.java)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1132" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-26" value="technician login&lt;br&gt;form: test, airplane, duration, score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Swing">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-27" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-Swing">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-28" value="login()&lt;br&gt;recordTest()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Swing">
+          <mxGeometry x="0" y="74" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-AuthRoutes" value="AuthRoutes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="230" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-29" value="GET /&lt;br&gt;GET, POST /login&lt;br&gt;GET /logout" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-AuthRoutes">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-30" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-AuthRoutes">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-31" value="index()&lt;br&gt;login()&lt;br&gt;logout()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-AuthRoutes">
+          <mxGeometry x="0" y="90" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-EmpRoutes" value="EmployeeRoutes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="340" y="232" width="230" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-32" value="/employee/add&lt;br&gt;/employee/update&lt;br&gt;/employee/delete&lt;br&gt;/update_salaries" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-EmpRoutes">
+          <mxGeometry x="0" y="26" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-33" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-EmpRoutes">
+          <mxGeometry x="0" y="98" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-34" value="employee_add() ...&lt;br&gt;update_salaries()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-EmpRoutes">
+          <mxGeometry x="0" y="106" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-FleetRoutes" value="FleetRoutes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="340" y="404" width="230" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-35" value="/models/add | update | delete&lt;br&gt;/airplanes/add | update | delete&lt;br&gt;/expertise" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-FleetRoutes">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-FleetRoutes">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-37" value="model_*()&lt;br&gt;airplane_*()&lt;br&gt;expertise()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-FleetRoutes">
+          <mxGeometry x="0" y="90" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-TestRoutes" value="TestRoutes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="340" y="576" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-38" value="/faa_tests/add | update | delete&lt;br&gt;/tests" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-TestRoutes">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-39" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-TestRoutes">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-40" value="faa_test_*()&lt;br&gt;tests()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-TestRoutes">
+          <mxGeometry x="0" y="74" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-Config" value="Config" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="640" y="60" width="230" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-41" value="DB_HOST, DB_PORT, DB_NAME&lt;br&gt;DB_USER, DB_PASSWORD&lt;br&gt;APP_HOST, APP_PORT, APP_DEBUG&lt;br&gt;DSN&lt;br&gt;SECRET_KEY (random per start)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Config">
+          <mxGeometry x="0" y="26" width="230" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-42" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-Config">
+          <mxGeometry x="0" y="114" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-43" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Config">
+          <mxGeometry x="0" y="122" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-AuthHelpers" value="AuthHelpers" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="640" y="232" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-44" value="manager login only" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-AuthHelpers">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-45" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-AuthHelpers">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-46" value="hash_password()  unsalted SHA-256&lt;br&gt;verify_password()&lt;br&gt;login_required()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-AuthHelpers">
+          <mxGeometry x="0" y="58" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-DataAccess" value="DataAccess" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="640" y="372" width="230" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-47" value="pyodbc, new connection per call" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-DataAccess">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-48" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-DataAccess">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-49" value="get_employees()&lt;br&gt;get_airplane_models()&lt;br&gt;get_airplanes()&lt;br&gt;get_faa_tests()&lt;br&gt;get_airworthiness_tests()&lt;br&gt;parse_float()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-DataAccess">
+          <mxGeometry x="0" y="58" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-employee" value="employee" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="960" y="60" width="230" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-50" value="ssn CHAR(9) PK&lt;br&gt;name&lt;br&gt;password&lt;br&gt;address&lt;br&gt;phone&lt;br&gt;salary" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-employee">
+          <mxGeometry x="0" y="26" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-51" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-employee">
+          <mxGeometry x="0" y="130" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-52" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-employee">
+          <mxGeometry x="0" y="138" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-manager" value="manager" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="960" y="248" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-53" value="ssn PK, FK -&gt; employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-manager">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-54" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-manager">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-55" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-manager">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-technician" value="technician" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="960" y="356" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-56" value="ssn PK, FK -&gt; employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-technician">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-57" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-technician">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-58" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-technician">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-atc" value="atc" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="960" y="464" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-59" value="ssn PK, FK -&gt; employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-atc">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-60" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-atc">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-61" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-atc">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-airplane_model" value="airplane_model" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="960" y="572" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-62" value="model_number PK&lt;br&gt;capacity&lt;br&gt;weight" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-airplane_model">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-63" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-airplane_model">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-64" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-airplane_model">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-airplane" value="airplane" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="60" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-65" value="reg_number PK&lt;br&gt;model_number FK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-airplane">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-66" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-airplane">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-67" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-airplane">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-expert" value="expert" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="184" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-68" value="ssn PK, FK&lt;br&gt;model_number PK, FK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-expert">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-69" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-expert">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-70" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-expert">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-faa_test" value="faa_test" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="308" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-71" value="test_number PK&lt;br&gt;name&lt;br&gt;max_score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-faa_test">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-72" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-faa_test">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-73" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-faa_test">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-test_event" value="test_event" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="448" width="230" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-74" value="test_number PK, FK&lt;br&gt;ssn PK, FK&lt;br&gt;reg_number PK, FK&lt;br&gt;date PK&lt;br&gt;duration&lt;br&gt;score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-test_event">
+          <mxGeometry x="0" y="26" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-75" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-test_event">
+          <mxGeometry x="0" y="130" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-76" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-test_event">
+          <mxGeometry x="0" y="138" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-Funcs" value="StoredFunctions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="636" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-77" value="web app does not call these" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Funcs">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-78" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="cur-Funcs">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-79" value="raise_salary()&lt;br&gt;add_new_airplane()&lt;br&gt;record_test_event()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="cur-Funcs">
+          <mxGeometry x="0" y="58" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-80" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="50" width="330" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-81" value="&lt;b&gt;Key&lt;/b&gt;" style="text;html=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="60" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-82" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe14d;strokeColor=#a68a00;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="90" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-83" value="Testing and ATC" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1575" y="90" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-84" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#9a9aff;strokeColor=#4040a0;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="125" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-85" value="Fleet management" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1575" y="125" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-86" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#66cc66;strokeColor=#2d7a2d;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="160" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-87" value="User management" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1575" y="160" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-88" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="195" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-89" value="Shared / infrastructure" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1575" y="195" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e90" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-LoginPage" target="cur-AuthRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e91" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-Dash" target="cur-AuthRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e92" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-EmpPages" target="cur-EmpRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e93" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-ExpPage" target="cur-FleetRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e94" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-ModelPages" target="cur-FleetRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e95" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-AirPages" target="cur-FleetRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e96" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-FaaPages" target="cur-TestRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e97" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-TestsPage" target="cur-TestRoutes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e98" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-AuthRoutes" target="cur-AuthHelpers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e99" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-EmpRoutes" target="cur-DataAccess">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e100" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-FleetRoutes" target="cur-DataAccess">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e101" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-TestRoutes" target="cur-DataAccess">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e102" value="DSN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1" source="cur-DataAccess" target="cur-Config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e103" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-DataAccess" target="cur-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e104" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-DataAccess" target="cur-airplane_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e105" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-DataAccess" target="cur-airplane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e106" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-DataAccess" target="cur-faa_test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e107" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-DataAccess" target="cur-test_event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e108" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-DataAccess" target="cur-expert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e109" value="JDBC, bypasses record_test_event()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1" source="cur-Swing" target="cur-test_event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e110" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cur-manager" target="cur-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e111" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cur-technician" target="cur-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e112" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;" edge="1" parent="1" source="cur-atc" target="cur-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e113" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-expert" target="cur-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e114" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-expert" target="cur-airplane_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e115" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-airplane" target="cur-airplane_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e116" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-test_event" target="cur-faa_test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e117" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-test_event" target="cur-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cur-e118" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="cur-test_event" target="cur-airplane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tgt" name="2 Target (after Epic 5)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2800" pageHeight="1064" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tgtL-1" value="Frontend (React + Vite + MUI)" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="50" width="540" height="934" as="geometry" />
+        </mxCell>
+        <mxCell id="tgtL-2" value="API contract (/api, JSON)" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="50" width="300" height="934" as="geometry" />
+        </mxCell>
+        <mxCell id="tgtL-3" value="Backend (Spring Boot + Java 21, plus Flask side service)" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="50" width="680" height="934" as="geometry" />
+        </mxCell>
+        <mxCell id="tgtL-4" value="Database: PostgreSQL" style="swimlane;fontStyle=0;startSize=24;fillColor=none;strokeColor=#888888;html=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="50" width="540" height="934" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-1" value="&lt;b&gt;AirportDB class model: target (React + Spring Boot + Flask side service + PostgreSQL on one EC2)&lt;/b&gt;" style="text;html=1;align=left;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Shell" value="AppShell" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-2" value="MUI AppBar + Drawer&lt;br&gt;menu items by role (from JWT)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Shell">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Shell">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-4" value="logout()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Shell">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Client" value="ApiClient (api/client.js)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="40" y="184" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-5" value="fetch wrapper, API_BASE setting&lt;br&gt;adds Authorization: Bearer&lt;br&gt;on 401 go to login" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Client">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-6" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Client">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-7" value="request()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Client">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Login" value="LoginPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="40" y="324" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-8" value="SSN, password" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Login">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-9" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Login">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-10" value="login()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Login">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Emps" value="EmployeesPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="40" y="432" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-11" value="MUI table, click row fills form&lt;br&gt;Role select, confirm dialog" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Emps">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-12" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Emps">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-13" value="add()&lt;br&gt;save()&lt;br&gt;remove()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Emps">
+          <mxGeometry x="0" y="74" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Exp" value="ExpertisePage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="588" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-14" value="technician + model select" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Exp">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-15" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Exp">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-16" value="add()&lt;br&gt;remove()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Exp">
+          <mxGeometry x="0" y="58" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Models" value="ModelsPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-17" value="MUI table + form" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Models">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-18" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Models">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-19" value="add()&lt;br&gt;save()&lt;br&gt;remove()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Models">
+          <mxGeometry x="0" y="58" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Planes" value="AirplanesPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="290" y="60" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-20" value="MUI table + model select" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Planes">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-21" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Planes">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-22" value="add()&lt;br&gt;save()&lt;br&gt;remove()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Planes">
+          <mxGeometry x="0" y="58" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Faa" value="FaaTestsPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="290" y="200" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-23" value="MUI table + form" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Faa">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-24" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Faa">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-25" value="add()&lt;br&gt;save()&lt;br&gt;remove()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Faa">
+          <mxGeometry x="0" y="58" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Tech" value="TechnicianPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="290" y="340" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-26" value="airplane, test, duration, score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Tech">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-27" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Tech">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-28" value="recordTest()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Tech">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Atc" value="AtcPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="290" y="448" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-29" value="airworthy airplanes only&lt;br&gt;runway, time, operation" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Atc">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-30" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Atc">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-31" value="schedule()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Atc">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Reports" value="ReportsPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="290" y="572" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-32" value="pass rate per model&lt;br&gt;technician activity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Reports">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-33" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Reports">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-34" value="load()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Reports">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Results" value="TestResultsPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="290" y="696" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-35" value="read-only table of test events" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Results">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Results">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-37" value="load()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Results">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-AuthApi" value="AuthApi" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="580" y="60" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-38" value="POST /auth/login&lt;br&gt;GET /health" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-AuthApi">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-39" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-AuthApi">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-40" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-AuthApi">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-EmpApi" value="EmployeesApi" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="580" y="184" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-41" value="GET, POST /employees&lt;br&gt;GET, PUT, DELETE /employees/{ssn}&lt;br&gt;POST /employees/raise&lt;br&gt;PUT, DELETE /employees/{ssn}/expertise/{model}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-EmpApi">
+          <mxGeometry x="0" y="26" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-42" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-EmpApi">
+          <mxGeometry x="0" y="98" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-43" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-EmpApi">
+          <mxGeometry x="0" y="106" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-FleetApi" value="FleetApi" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="580" y="340" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-44" value="CRUD /models&lt;br&gt;CRUD /airplanes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-FleetApi">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-45" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-FleetApi">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-46" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-FleetApi">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-TestApi" value="TestingApi" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="580" y="464" width="230" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-47" value="CRUD /faa-tests&lt;br&gt;GET /test-events&lt;br&gt;POST /test-events  (TECHNICIAN)&lt;br&gt;GET, POST, PUT /atc/slots&lt;br&gt;GET /atc/airworthy&lt;br&gt;GET /reports/pass-rates&lt;br&gt;GET /reports/technicians" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-TestApi">
+          <mxGeometry x="0" y="26" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-48" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-TestApi">
+          <mxGeometry x="0" y="146" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-49" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-TestApi">
+          <mxGeometry x="0" y="154" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Sec" value="SecurityConfig + JwtFilter" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="900" y="60" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-50" value="checks the token on every /api call&lt;br&gt;roles: MANAGER, TECHNICIAN, ATC&lt;br&gt;BCrypt (re-hash from SHA-256)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Sec">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-51" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Sec">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-52" value="authenticate()&lt;br&gt;issueToken()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Sec">
+          <mxGeometry x="0" y="90" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-EmpSvc" value="EmployeeService" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="900" y="216" width="230" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-53" value="EmployeeRepository (Spring Data JPA)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-EmpSvc">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-54" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-EmpSvc">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-55" value="list()&lt;br&gt;create()&lt;br&gt;update()&lt;br&gt;delete()&lt;br&gt;raise()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-EmpSvc">
+          <mxGeometry x="0" y="58" width="230" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-FleetSvc" value="FleetService" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="900" y="388" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-56" value="Model, Airplane, Expert repositories" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-FleetSvc">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-57" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-FleetSvc">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-58" value="CRUD per resource&lt;br&gt;addExpertise()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-FleetSvc">
+          <mxGeometry x="0" y="58" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-TestSvc" value="TestEventService" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="900" y="512" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-59" value="FaaTest, TestEvent repositories" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-TestSvc">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-60" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-TestSvc">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-61" value="record()  calls record_test_event()&lt;br&gt;listEvents()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-TestSvc">
+          <mxGeometry x="0" y="58" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-PyClient" value="PyServiceClient" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="900" y="636" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-62" value="RestClient to localhost only" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-PyClient">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-63" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-PyClient">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-64" value="slots()&lt;br&gt;airworthy()&lt;br&gt;reports()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-PyClient">
+          <mxGeometry x="0" y="58" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-ErrH" value="GlobalExceptionHandler" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="900" y="776" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-65" value="maps errors to 400, 401, 403, 404, 409&lt;br&gt;body: RFC 7807 problem JSON" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-ErrH">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-66" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-ErrH">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-67" value="handle()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-ErrH">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-AtcSched" value="AtcScheduler (Flask, pyservice/)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="60" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-68" value="listens on 127.0.0.1 only&lt;br&gt;no login of its own" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-AtcSched">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-69" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-AtcSched">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-70" value="schedule_runway_slot()&lt;br&gt;listSlots()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-AtcSched">
+          <mxGeometry x="0" y="74" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Rep" value="ReportsService (Flask)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="200" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-71" value="read-only queries" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Rep">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-72" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Rep">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-73" value="passRates()&lt;br&gt;technicianActivity()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Rep">
+          <mxGeometry x="0" y="58" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-employee" value="employee" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="60" width="230" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-74" value="ssn CHAR(9) PK&lt;br&gt;name&lt;br&gt;password&lt;br&gt;address&lt;br&gt;phone&lt;br&gt;salary" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-employee">
+          <mxGeometry x="0" y="26" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-75" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-employee">
+          <mxGeometry x="0" y="130" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-76" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-employee">
+          <mxGeometry x="0" y="138" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-manager" value="manager" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="248" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-77" value="ssn PK, FK -&gt; employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-manager">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-78" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-manager">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-79" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-manager">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-technician" value="technician" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="356" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-80" value="ssn PK, FK -&gt; employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-technician">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-81" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-technician">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-82" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-technician">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-atc" value="atc" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#66cc66;strokeColor=#2d7a2d;swimlaneFillColor=#66cc66;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="464" width="230" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-83" value="ssn PK, FK -&gt; employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-atc">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-84" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-atc">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-85" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-atc">
+          <mxGeometry x="0" y="58" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-airplane_model" value="airplane_model" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="572" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-86" value="model_number PK&lt;br&gt;capacity&lt;br&gt;weight" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-airplane_model">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-87" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-airplane_model">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-88" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-airplane_model">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-airplane" value="airplane" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="712" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-89" value="reg_number PK&lt;br&gt;model_number FK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-airplane">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-90" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-airplane">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-91" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-airplane">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-expert" value="expert" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#9a9aff;strokeColor=#4040a0;swimlaneFillColor=#9a9aff;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="60" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-92" value="ssn PK, FK&lt;br&gt;model_number PK, FK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-expert">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-93" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-expert">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-94" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-expert">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-faa_test" value="faa_test" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="184" width="230" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-95" value="test_number PK&lt;br&gt;name&lt;br&gt;max_score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-faa_test">
+          <mxGeometry x="0" y="26" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-96" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-faa_test">
+          <mxGeometry x="0" y="82" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-97" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-faa_test">
+          <mxGeometry x="0" y="90" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-test_event" value="test_event" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="324" width="230" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-98" value="test_number PK, FK&lt;br&gt;ssn PK, FK&lt;br&gt;reg_number PK, FK&lt;br&gt;date PK&lt;br&gt;duration&lt;br&gt;score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-test_event">
+          <mxGeometry x="0" y="26" width="230" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-99" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-test_event">
+          <mxGeometry x="0" y="130" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-100" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-test_event">
+          <mxGeometry x="0" y="138" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-runway_slot" value="runway_slot" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="512" width="230" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-101" value="slot_id PK&lt;br&gt;reg_number FK&lt;br&gt;operation  Takeoff | Landing&lt;br&gt;runway, scheduled_time&lt;br&gt;atc_ssn FK" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-runway_slot">
+          <mxGeometry x="0" y="26" width="230" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-102" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-runway_slot">
+          <mxGeometry x="0" y="114" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-103" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-runway_slot">
+          <mxGeometry x="0" y="122" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-view" value="airworthiness_status (view)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#ffe14d;strokeColor=#a68a00;swimlaneFillColor=#ffe14d;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="684" width="230" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-104" value="latest test per airplane&lt;br&gt;cleared = score &gt;= 70% of max" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-view">
+          <mxGeometry x="0" y="26" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-105" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-view">
+          <mxGeometry x="0" y="66" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-106" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-view">
+          <mxGeometry x="0" y="74" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-Funcs" value="StoredFunctions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=26;html=1;collapsible=0;fillColor=#eeeeee;strokeColor=#666666;swimlaneFillColor=#eeeeee;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="808" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-107" value="schema versioned with Flyway" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Funcs">
+          <mxGeometry x="0" y="26" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-108" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="tgt-Funcs">
+          <mxGeometry x="0" y="50" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-109" value="raise_salary()&lt;br&gt;add_new_airplane()&lt;br&gt;record_test_event()&lt;br&gt;schedule_runway_slot()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;" vertex="1" parent="tgt-Funcs">
+          <mxGeometry x="0" y="58" width="230" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-110" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="2160" y="50" width="330" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-111" value="&lt;b&gt;Key&lt;/b&gt;" style="text;html=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="2180" y="60" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-112" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe14d;strokeColor=#a68a00;" vertex="1" parent="1">
+          <mxGeometry x="2180" y="90" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-113" value="Testing and ATC" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2215" y="90" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-114" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#9a9aff;strokeColor=#4040a0;" vertex="1" parent="1">
+          <mxGeometry x="2180" y="125" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-115" value="Fleet management" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2215" y="125" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-116" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#66cc66;strokeColor=#2d7a2d;" vertex="1" parent="1">
+          <mxGeometry x="2180" y="160" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-117" value="User management" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2215" y="160" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-118" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="2180" y="195" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-119" value="Shared / infrastructure" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2215" y="195" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e120" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Login" target="tgt-AuthApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e121" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Emps" target="tgt-EmpApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e122" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Exp" target="tgt-EmpApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e123" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Models" target="tgt-FleetApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e124" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Planes" target="tgt-FleetApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e125" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Faa" target="tgt-TestApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e126" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Tech" target="tgt-TestApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e127" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Atc" target="tgt-TestApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e128" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Reports" target="tgt-TestApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e129" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Results" target="tgt-TestApi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e130" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Shell" target="tgt-Client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e131" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-AuthApi" target="tgt-Sec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e132" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-EmpApi" target="tgt-EmpSvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e133" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-FleetApi" target="tgt-FleetSvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e134" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-TestApi" target="tgt-TestSvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e135" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-TestApi" target="tgt-PyClient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e136" value="REST, localhost" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1" source="tgt-PyClient" target="tgt-AtcSched">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e137" value="REST, localhost" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1" source="tgt-PyClient" target="tgt-Rep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e138" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-EmpSvc" target="tgt-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e139" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-FleetSvc" target="tgt-airplane_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e140" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-FleetSvc" target="tgt-airplane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e141" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-TestSvc" target="tgt-test_event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e142" value="record_test_event()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1" source="tgt-TestSvc" target="tgt-Funcs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e143" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-AtcSched" target="tgt-runway_slot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e144" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-AtcSched" target="tgt-view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e145" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-Rep" target="tgt-test_event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e146" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-runway_slot" target="tgt-airplane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e147" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-runway_slot" target="tgt-atc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e148" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;" edge="1" parent="1" source="tgt-manager" target="tgt-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e149" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;" edge="1" parent="1" source="tgt-technician" target="tgt-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e150" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;" edge="1" parent="1" source="tgt-atc" target="tgt-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e151" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-expert" target="tgt-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e152" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-expert" target="tgt-airplane_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e153" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-airplane" target="tgt-airplane_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e154" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-test_event" target="tgt-faa_test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e155" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-test_event" target="tgt-employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tgt-e156" value="*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="tgt-test_event" target="tgt-airplane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
