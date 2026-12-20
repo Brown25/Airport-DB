@@ -75,42 +75,95 @@ Explain in three sentences how `extends`, `block` and `include` differ. *(Interv
 
 ## Story 1.2: Consistent tables, forms and buttons
 
-**Idea to learn: labels, `required`, and CSS specificity.** Placeholders disappear when you type and aren't read reliably by screen readers. A `<label for="x">` tied to `<input id="x">` stays visible and makes the text click-to-focus.
+Issues: bugs [#6](https://github.com/Brown25/Airport-DB/issues/6) (short SSN), [#7](https://github.com/Brown25/Airport-DB/issues/7) (duplicate SSN ignored) and [#8](https://github.com/Brown25/Airport-DB/issues/8) (blank Name or Password crashes). Branch: `feature/1.2-forms-tables-buttons`.
 
-### Steps
-1. **Labels.** For each input, write the label and give the input a matching `id`:
-   ```html
-   <label for="ssn">SSN <span class="req">*</span></label>
-   <input type="text" id="ssn" name="ssn" required>
-   ```
-   Then style `label { display: block; margin-bottom: 4px; }` and `.req { color: #dc2626; }`.
-2. **Remove the `<br>` tags** in the forms. Your stylesheet already hides `form br`, so removing them is cleanup. Spacing comes from `margin-bottom` on inputs.
-3. **Employee form: required on Add only.** Same template, three modes, so use Jinja:
-   ```jinja
-   <input type="text" id="name" name="name" {% if action == 'Add' %}required{% endif %}>
-   ```
-   Do it for Name and Password, and add the `*` only in Add mode too. Update keeps them optional (a blank password keeps the old one) and Delete shows just the SSN. Change the placeholders to match what the browser enforces.
-4. **Danger button.** The submit buttons are different markup in different files (`<input type="submit" value="{{ action }}">` in some, `<button>` in others). Add a class when the action is Delete:
+**Ideas to learn:** labels, server-side validation, flash messages, and CSS specificity. Placeholders disappear when you type, so use a real `<label for="x">` tied to `<input id="x">`. And the browser can never be trusted to enforce rules, because anyone can send a request without your form. So the server decides what is valid.
+
+### Decision: server validates, the browser does not use `required` on the employee form
+Rules, chosen for Story 1.2:
+
+| Field | Rule | Message |
+|---|---|---|
+| SSN (Add) | exactly 9 digits, not already in use | "SSN must be 9 digits" / "An employee with that SSN already exists" |
+| Name (Add) | 2 to 100 characters after trimming | "Name must be 2 to 100 characters" |
+| Password (Add) | at least 8 characters with a letter and a number | "Password must be at least 8 characters and include a letter and a number" |
+| Update | same rules, but a blank Name or Password means keep the old value | |
+
+Why the SSN rule exists: the column is `CHAR(9)`, so Postgres pads a short value with spaces and stores a record nobody can log in with. Why the other rules exist: `name` and `password` are `NOT NULL`, so a blank used to crash the INSERT inside the database. Name's 100 limit is our own choice, since the column is `TEXT`.
+
+### Flow of the request (Add Employee)
+```
+POST /employee/add
+        |
+        v
+validate_employee(form, 'Add')  -> list of messages
+        |
+   errors? ---- yes ----> do NOT touch the database
+        |                 re-render the form (no redirect):
+        | no              keep what the user typed,
+        v                 show every message
+SSN already in use? -- yes --> same as above, message #7
+        |
+        no
+        v
+INSERT employee (+ role)
+        |
+        v
+flash("Employee 123456789 added") and redirect
+```
+A redirect throws away what the user typed and cannot carry an error on its own, so failures re-render and only success redirects.
+
+### Question to answer before you start (Update)
+On the **Update** page, should the SSN check be the opposite of Add's duplicate check? Think it through:
+
+1. On Add the SSN must be **new**. What must be true of the SSN on Update?
+2. What should happen when it isn't?
+3. What would the message be?
+
+Today `employee_update` and `employee_delete` have the same silent failure as Add: an unknown SSN does nothing and redirects as if it worked. *(Open the answer only after you've written yours.)*
+
+<details>
+<summary>Answer</summary>
+
+Yes, it is the opposite. On Update the SSN must **already exist**. If it doesn't, write nothing, re-render with the typed values, and show: "No employee with that SSN". Delete has the same rule and the same message. So one lookup helper (`employee_exists(ssn)`) serves Add (must not exist), Update (must exist) and Delete (must exist).
+
+</details>
+
+### Steps (one commit each)
+1. **Groundwork.** In `manager_app.py`, write `validate_employee(form, action)` returning a list of message strings, starting with only the SSN rule. In `base.html`, above `{% block content %}`, loop over `get_flashed_messages()` and print each. Import `flash` and `get_flashed_messages` from Flask. Test by calling the function from the Python shell.
+2. **Bug #6 (short SSN).** In `employee_add`, call the function first. If it returns errors, `return render_template('employees.html', employees=employees, action='Add', errors=errors, form=request.form)` and stop. Show `errors` in the template and fill each input with `value="{{ form.get('name', '') }}"`. Test: 3 digits, 10 digits and letters are rejected, and no row is inserted.
+3. **Bug #8 (blank Name or Password).** Add the Name and Password rules to the same function. Remove `(Required)` from the placeholders. Test: blank name, short password and a password without a number all show a message.
+4. **Bug #7 (duplicate SSN).** Write one helper, `employee_exists(ssn)`, that runs the `SELECT 1 FROM airport.employee WHERE ssn=?` lookup and returns True or False (it replaces the lookup inline in the routes, and Update and Delete reuse it in step 5). In `employee_add`, after validation, if `employee_exists(ssn)` is True, record "An employee with that SSN already exists" and re-render. On success, `flash(...)` and redirect. Test: add the same SSN twice.
+5. **Update and Delete.** Use the same validation function in `employee_update` (blank means keep, a value must follow the rules). Call `employee_exists(ssn)` in Update and Delete too, with the opposite rule: if it is False, show "No employee with that SSN" and write nothing.
+6. **Labels.** Every employee input gets `<label for="x">` and a matching `id`. Use "Name", not "Username" (login uses the SSN as the username). Then `label { display: block; margin-bottom: 4px; }`.
+7. **Remove the `<br>` tags** in the forms. Your stylesheet already hides `form br`, so this is cleanup. Spacing comes from `margin-bottom` on inputs.
+8. **Danger button.** The submit buttons differ between files (`<input type="submit" value="{{ action }}">` in some, `<button>` in others). Add a class when the action is Delete:
    ```jinja
    class="{{ 'btn-danger' if action == 'Delete' else '' }}"
    ```
-   In the CSS, write `button.btn-danger, input[type="submit"].btn-danger { background: var(--danger); }` **after** the base button rule. Specificity is why: a rule with a class beats one with only a tag, and if two rules tie, the later one wins. Try it without the `.btn-danger` selector's extra part and see which colour wins.
-5. **Fix M-3 (airplane Delete).** In `airplanes.html`, wrap the model `<select>` in `{% if action != 'Delete' %}...{% endif %}`. `employees.html` already does the same for its extra fields. Reproduce the bug first: open Airplanes, go to the Delete page, try to submit, and confirm the browser refuses.
-6. **Tables.** Remove `border="1"` from the `<table>` tags (the stylesheet replaces it) and check each table has `<th>` headers.
+   In the CSS, write `button.btn-danger, input[type="submit"].btn-danger { background: var(--danger); }` **after** the base button rule. Specificity is why: a rule with a class beats one with only a tag, and if two rules tie, the later one wins.
+9. **Fix M-3 (airplane Delete).** In `airplanes.html`, wrap the model `<select>` in `{% if action != 'Delete' %}...{% endif %}`. Reproduce the bug first: open Airplanes, go to the Delete page, try to submit, and confirm the browser refuses.
+10. **Tables.** Remove `border="1"` from the `<table>` tags and check each table has `<th>` headers.
 
 ### Check yourself (Confirmation)
 - Every input has a visible label, and clicking the label focuses the input.
-- Add Employee won't submit with an empty Name or Password. Update Employee will.
-- Delete buttons are red on every Delete page, Add and Save are blue.
+- Add Employee with a short SSN, blank Name or weak Password shows messages and inserts nothing, and the form keeps what you typed.
+- Adding an existing SSN shows a message. Updating or deleting an unknown SSN shows a message.
+- Update Employee with a blank Name and Password still works.
+- Delete buttons are red on every Delete page. Add and Save are blue.
 - Delete an airplane from the Delete page. It works now.
 
 ### Pitfalls
 - A label's `for` must match the input's `id` exactly. A mismatch fails silently.
 - Don't use the same `id` twice on a page.
-- Jinja `{% if %}` goes *inside* the tag as an attribute, with no quotes around it.
+- `flash()` needs `app.secret_key`. Your app already sets one for sessions.
+- After a failed POST, `render_template` returns status 200. That's fine for now, and you can return 400 later.
+- Strip the SSN (`.strip()`) before checking length, or a trailing space counts as a character.
 
 ### Teach it back
-Explain why `required` in the browser is not enough, and what the server must still check. *(Hint: anyone can send a request without your form.)*
+1. Why is a browser `required` attribute not enough, and what must the server still do?
+2. Why does a failed form re-render while a successful one redirects?
+3. Why is Update's SSN rule the opposite of Add's?
 
 ---
 

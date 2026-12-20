@@ -58,6 +58,13 @@ def parse_float(value):
 def parse_int(value):
     return int(value) if value.isdigit() else None
 
+def validate_employee(form, action):
+    errors = []
+    # your checks here, appending a message string for each problem
+    ssn = form.get('ssn', '').strip()
+    if not ssn.isdigit() or len(ssn) != 9:
+        errors.append("SSN must be exactly 9 digits")
+    return errors
 
 def get_employees():
     # 1. Connect to the database using pyodbc and DSN.
@@ -207,11 +214,13 @@ def employee_add():
         address = request.form['address'].strip() or None
         phone = request.form['phone'].strip() or None
         salary = request.form['salary'].strip()
-        specialization = request.form.get('specialization')
-
-        salary = parse_float(salary)
         password_hashed = hash_password(password) if password else None
-
+        specialization = request.form.get('specialization')
+        salary = parse_float(salary)
+       
+        errors =  validate_employee(request.form,'Add')
+        if errors:
+            return render_template('employees.html', employees=employees, action='Add', errors=errors)
         # 1. Connect to DB
         # 2. Check if this SSN already exists
         # 3. If not, insert into employee and handle specialization

@@ -227,3 +227,13 @@ nav a.active {
 .tab.danger.active {
     border-bottom-color: var(--danger);
 }
+
+
+.errors {
+    display: block;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    background: #fee2e2;
+    color: var(--danger);
+    border-radius: 6px;
+}
