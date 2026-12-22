@@ -1,6 +1,7 @@
 import os
 import pyodbc
 import hashlib
+import re
 from functools import wraps
 from flask import Flask, session, request, render_template, redirect, url_for
 
@@ -62,8 +63,28 @@ def validate_employee(form, action):
     errors = []
     # your checks here, appending a message string for each problem
     ssn = form.get('ssn', '').strip()
+    name = form.get('name','').strip()
+    password = form.get('password','').strip()
+
     if not ssn.isdigit() or len(ssn) != 9:
         errors.append("SSN must be exactly 9 digits")
+
+    if not name:
+        if action == 'Add':
+            errors.append('Name is required')
+    elif len(name) < 2 or len(name) > 100:
+        errors.append("Name must be 2 to 100 character")
+    elif not re.fullmatch(r"[A-Za-zÀ-ÿ\s'-]+", name):
+        errors.append("Name may only contain letters, spaces, hyphens and apostrophes")
+
+    if not password:
+        if action == 'Add':
+            errors.append("Password is required")
+    elif len(password) < 8 or len(password) > 16:
+         errors.append("Password must at least 8 to 16 characters")
+    elif not re.search(r"^(?=.*[a-zA-Z])(?=.*\d)", password):
+         errors.append("Password must contain at least one letter and number")
+         
     return errors
 
 def get_employees():
