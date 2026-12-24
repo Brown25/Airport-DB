@@ -1,13 +1,11 @@
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Manage Airplanes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Manage Airplanes{% endblock %}
 
-<body>
+{% block content %}
+    {% include '_tabs.html' %}
     <h2>Airplanes</h2>
-    <table border="1">
+    <table>
         <tr>
             <th>Registration Number</th>
             <th>Model Number</th>
@@ -18,20 +16,22 @@
             <td>{{ airplane[1] }}</td>
         </tr>
         {% endfor %}
-    </table><br>
+    </table>
 
     <form method="POST">
-        <input type="text" name="reg_number" placeholder="Registration Number" required><br>
-        <select name="model_number" required>
+        <label for="reg_number">Registration Number *</label>
+        <input type="text" id="reg_number" name="reg_number" required>
+        {% if action != 'Delete' %}
+        <label for="model_number">Model *</label>
+        <select id="model_number" name="model_number" required>
             <option value="">Select Model</option>
             {% for model in models %}
             <option value="{{ model[0] }}">{{ model[0] }}</option>
             {% endfor %}
-        </select><br>
-        <button type="submit">Save Airplane</button>
+        </select>
+    {% endif %}
+        <input type="submit" value="{{ action }}" class="{{ 'btn-danger' if action == 'Delete' else '' }}">
     </form>
 
     <a href="{{ url_for('index') }}">Back</a>
-</body>
-
-</html>
+{% endblock %}

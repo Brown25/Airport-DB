@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story 1.1: nav options A, B and C</title>
+<style>
+:root { --bg:#f3f5f9; --card:#fff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-dark:#1d4ed8; --border:#d1d5db; --good:#047857; --bad:#b91c1c; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 1.4rem; }
+.lead { color: var(--muted); margin: 0 0 16px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.controls button { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: 0.95rem; }
+.controls button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.option { margin-bottom: 36px; }
+.option h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; background: #d1fae5; color: var(--good); margin-left: 8px; vertical-align: middle; }
+.frame-box { width: 100%; transition: width .2s; }
+body.phone .frame-box { width: 375px; }
+.frame { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: visible; }
+nav.top { background: #1e3a8a; padding: 0 8px; display: flex; flex-wrap: wrap; align-items: stretch; }
+nav.top a, nav.top .dd > a { display: block; color: #dbeafe; text-decoration: none; padding: 10px 12px; font-size: 0.9rem; }
+nav.top a:hover { background: #1d4ed8; color: #fff; }
+nav.top a.active { background: var(--accent); color: #fff; }
+nav.top .spacer { flex: 1; }
+.dd { position: relative; }
+.menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--border); border-radius: 0 0 6px 6px; min-width: 130px; z-index: 5; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.menu a { color: var(--text) !important; padding: 8px 12px !important; }
+.menu a:hover { background: #eff6ff !important; color: var(--accent) !important; }
+.dd:hover .menu, body.open .dd.demo .menu { display: block; }
+.tabs { display: flex; gap: 4px; padding: 12px 16px 0; border-bottom: 1px solid var(--border); }
+.tabs a { padding: 8px 16px; border: 1px solid var(--border); border-bottom: none; border-radius: 6px 6px 0 0; color: var(--accent); text-decoration: none; background: #fff; font-size: 0.9rem; }
+.tabs a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.page { padding: 16px; }
+.page h3 { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font-size: 1.05rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.85rem; margin-bottom: 12px; }
+th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--accent); color: #fff; }
+.formstub { background: #fff; border-radius: 8px; padding: 12px; max-width: 280px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.formstub div { border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; }
+.formstub span { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 0.85rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; font-size: 0.9rem; }
+.facts div { background: var(--card); border-radius: 8px; padding: 10px 14px; border: 1px solid var(--border); }
+.facts b.g { color: var(--good); } .facts b.r { color: var(--bad); }
+.facts ul { margin: 6px 0 0; padding-left: 18px; }
+@media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Story 1.1: how should the nav handle Add, Update and Delete?</h1>
+  <p class="lead">The same Employees page under three nav layouts. Switch to the phone width, and open the dropdown, to see where each one breaks.</p>
+
+  <div class="controls">
+    <button id="bDesk" class="on" onclick="setW(false)">Desktop width</button>
+    <button id="bPhone" onclick="setW(true)">Phone width (375px)</button>
+    <button id="bOpen" onclick="toggleOpen()">Show dropdown open (B)</button>
+  </div>
+
+  <div class="option">
+    <h2>A. Nav + tabs<span class="tag">recommended</span></h2>
+    <div class="frame-box"><div class="frame">
+      <nav class="top">
+        <a href="#">Home</a><a href="#" class="active">Employees</a><a href="#">Models</a><a href="#">Airplanes</a><a href="#">FAA Tests</a><a href="#">Expertise</a><a href="#">Salaries</a><a href="#">Tests</a><span class="spacer"></span><a href="#">Logout</a>
+      </nav>
+      <div class="tabs"><a href="#" class="active">Add</a><a href="#">Update</a><a href="#">Delete</a></div>
+      <div class="page">
+        <h3>Employee List</h3>
+        <table><tr><th>SSN</th><th>Name</th><th>Role</th></tr><tr><td>111111111</td><td>Alice Manager</td><td>Manager</td></tr><tr><td>222222222</td><td>Tom Tech</td><td>Technician</td></tr></table>
+        <div class="formstub"><div>SSN</div><div>Name (Required)</div><span>Add</span></div>
+      </div>
+    </div></div>
+    <div class="facts">
+      <div><b class="g">Good</b><ul><li>9 short nav items, fits a phone</li><li>The Area is in the nav, the Page is in the tabs</li><li>Epic 2 just deletes the tab row</li></ul></div>
+      <div><b class="r">Cost</b><ul><li>One small shared tab include to write</li><li>The tab row only appears in 4 Areas</li></ul></div>
+    </div>
+  </div>
+
+  <div class="option">
+    <h2>B. Dropdown menus</h2>
+    <div class="frame-box"><div class="frame">
+      <nav class="top">
+        <a href="#">Home</a>
+        <div class="dd demo"><a href="#" class="active">Employees &#9662;</a><div class="menu"><a href="#">Add</a><a href="#">Update</a><a href="#">Delete</a></div></div>
+        <div class="dd"><a href="#">Models &#9662;</a><div class="menu"><a href="#">Add</a><a href="#">Update</a><a href="#">Delete</a></div></div>
+        <div class="dd"><a href="#">Airplanes &#9662;</a><div class="menu"><a href="#">Add</a><a href="#">Update</a><a href="#">Delete</a></div></div>
+        <div class="dd"><a href="#">FAA Tests &#9662;</a><div class="menu"><a href="#">Add</a><a href="#">Update</a><a href="#">Delete</a></div></div>
+        <a href="#">Expertise</a><a href="#">Salaries</a><a href="#">Tests</a><span class="spacer"></span><a href="#">Logout</a>
+      </nav>
+      <div class="page" style="min-height:150px">
+        <h3>Employee List</h3>
+        <table><tr><th>SSN</th><th>Name</th><th>Role</th></tr><tr><td>111111111</td><td>Alice Manager</td><td>Manager</td></tr><tr><td>222222222</td><td>Tom Tech</td><td>Technician</td></tr></table>
+        <div class="formstub"><div>SSN</div><div>Name (Required)</div><span>Add</span></div>
+      </div>
+    </div></div>
+    <div class="facts">
+      <div><b class="g">Good</b><ul><li>Everything reachable from the top bar</li><li>No tab row on the page</li></ul></div>
+      <div><b class="r">Cost</b><ul><li>Hover menus don't work on touch screens</li><li>More CSS (and a click-to-open script) that Epic 2 throws away</li><li>You can't tell the Add, Update or Delete page you're on at a glance</li></ul></div>
+    </div>
+  </div>
+
+  <div class="option">
+    <h2>C. Flat nav</h2>
+    <div class="frame-box"><div class="frame">
+      <nav class="top">
+        <a href="#">Home</a><a href="#" class="active">Add Employee</a><a href="#">Update Employee</a><a href="#">Delete Employee</a><a href="#">Expertise</a><a href="#">Salaries</a><a href="#">Add Model</a><a href="#">Update Model</a><a href="#">Delete Model</a><a href="#">Add Airplane</a><a href="#">Update Airplane</a><a href="#">Delete Airplane</a><a href="#">Add FAA Test</a><a href="#">Update FAA Test</a><a href="#">Delete FAA Test</a><a href="#">Tests</a><span class="spacer"></span><a href="#">Logout</a>
+      </nav>
+      <div class="page">
+        <h3>Employee List</h3>
+        <table><tr><th>SSN</th><th>Name</th><th>Role</th></tr><tr><td>111111111</td><td>Alice Manager</td><td>Manager</td></tr><tr><td>222222222</td><td>Tom Tech</td><td>Technician</td></tr></table>
+        <div class="formstub"><div>SSN</div><div>Name (Required)</div><span>Add</span></div>
+      </div>
+    </div></div>
+    <div class="facts">
+      <div><b class="g">Good</b><ul><li>Simplest code: one loop of links</li><li>Every Page is one click away</li></ul></div>
+      <div><b class="r">Cost</b><ul><li>17 links, wraps to 3 rows on a laptop</li><li>Hard to scan, and worse on a phone</li><li>Epic 2 rewrites the whole nav</li></ul></div>
+    </div>
+  </div>
+</div>
+<script>
+function setW(phone){document.body.classList.toggle('phone',phone);document.getElementById('bPhone').classList.toggle('on',phone);document.getElementById('bDesk').classList.toggle('on',!phone);}
+function toggleOpen(){var on=document.body.classList.toggle('open');document.getElementById('bOpen').classList.toggle('on',on);}
+</script>
+</body>
+</html>

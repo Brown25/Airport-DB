@@ -1,0 +1,7 @@
+{% set parts = request.endpoint.rsplit('_', 1) %}
+<div class="tabs">
+    {% for act in ['add', 'update', 'delete'] %}
+    <a class="tab{{ ' active' if parts[1] == act else '' }}{{ ' danger' if act == 'delete' else '' }}"
+        href="{{ url_for(parts[0] ~ '_' ~ act) }}">{{ act | capitalize }}</a>
+    {% endfor %}
+</div>
