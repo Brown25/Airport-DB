@@ -5,7 +5,7 @@ A database-driven airport management system. One PostgreSQL database is shared b
 | Module | Stack | Users | Purpose |
 |---|---|---|---|
 | **Database** | PostgreSQL 14, PL/pgSQL | — | Schema, constraints, and stored procedures for employees, airplanes, and FAA tests |
-| **Manager web app** | Python 3.10, Flask, pyodbc (ODBC) | Managers | Manage employees, salaries, technician expertise, airplane models, airplanes, and FAA tests; view recorded tests |
+| **Manager web app** | Python 3.10+ (tested on 3.14), Flask, pyodbc (ODBC) | Managers | Manage employees, salaries, technician expertise, airplane models, airplanes, and FAA tests; view recorded tests |
 | **Airplane test app** | Java 11+, Swing, JDBC | Technicians | Log in and record airworthiness test events |
 
 More detail:
@@ -46,11 +46,12 @@ More detail:
 ## Prerequisites (macOS / Homebrew)
 
 ```bash
-brew install postgresql@14 unixodbc psqlodbc
-brew services start postgresql@14
+brew install unixodbc psqlodbc
 ```
 
-- Python 3.10 or newer, with `flask` and `pyodbc` installed.
+- **Docker Desktop** runs the database (recommended). Alternatively, install Postgres yourself: `brew install postgresql@14` and `brew services start postgresql@14`.
+
+- Python 3.10 or newer (3.14 works), with `flask` and `pyodbc` installed.
 - Java 11 or newer. The app is launched as a single source file, so there's no separate compile step.
 - The PostgreSQL ODBC driver must be registered in `/opt/homebrew/etc/odbcinst.ini`:
 
@@ -70,7 +71,15 @@ All commands run from the repository root.
 
 ### 1. Create the database
 
-Both apps query `airport.<table>`, so the tables must live in a schema named `airport`.
+**Option A: Docker (recommended).** Postgres 14 runs in a container on port **5433**. The first start creates the `airport` schema, loads `create_database.sql` and inserts sample data (manager `111111111` / `manager123`, so you can skip step 2).
+
+```bash
+docker compose up -d db
+```
+
+Reset to a clean database with `docker compose down -v && docker compose up -d db`.
+
+**Option B: your own Postgres.** Both apps query `airport.<table>`, so the tables must live in a schema named `airport`.
 
 ```bash
 createdb airport
@@ -101,13 +110,19 @@ INSERT INTO faa_test       VALUES (1, 'Engine Inspection', 100);
 ### 3. Run the manager web app (Python)
 
 ```bash
-python3.10 -m venv .venv          # first time only
+python3 -m venv .venv             # first time only
 source .venv/bin/activate
 pip install flask pyodbc          # first time only
 python manager_app.py
 ```
 
-Open **http://127.0.0.1:2000** and log in as `111111111` / `manager123`.
+If the database is the Docker one (Option A), pass its connection settings:
+
+```bash
+DB_HOST=localhost DB_PORT=5433 DB_USER=postgres DB_PASSWORD=devpass python manager_app.py
+```
+
+Open **http://127.0.0.1:5001** and log in as `111111111` / `manager123`.
 
 ### 4. Run the airplane test app (Java)
 
@@ -125,7 +140,7 @@ Connection settings are constants at the top of each app:
 
 | App | Location | Default |
 |---|---|---|
-| Python | `DSN` in [manager_app.py](manager_app.py) | `DRIVER=PostgreSQL Unicode;SERVER=localhost;PORT=5432;DATABASE=airport;UID=rorybrown;PWD=` |
+| Python | Environment variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` (read at the top of [manager_app.py](manager_app.py)) | `localhost`, `5432`, `airport`, your Mac username, empty password. Web server: `APP_HOST` (`127.0.0.1`), `APP_PORT` (`5001`), `APP_DEBUG` (`1`) |
 | Java | `DB_URL`, `DB_USER`, `DB_PASSWORD` in [AirplaneTestApp.java](AirplaneTestApp.java) | `jdbc:postgresql://localhost:5432/airport?currentSchema=airport`, `rorybrown`, empty password |
 
 To use a remote PostgreSQL server instead, open an SSH tunnel first with `ssh -N -L 5432:localhost:5432 <user>@<db-host>`. Then point both apps at `localhost:5432` with that server's database name and credentials.

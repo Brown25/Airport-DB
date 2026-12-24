@@ -137,9 +137,9 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-/* The forms put a <br> after every field; hide them since we use margins now */
-form br {
-    display: none;
+label {
+    display: block;            /* puts each label on its own line above its box */
+    margin-bottom: 4px;
 }
 
 /* ---- Buttons ---- */
@@ -164,4 +164,80 @@ h4[style*="red"] {
     color: var(--danger) !important;
     text-transform: none;
     font-size: 1rem;
+}
+
+/* ---- Navigation bar (base.html) ---- */
+nav {
+    display: flex;
+    flex-wrap: wrap;       /* wraps onto a second row on narrow screens */
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+nav a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+nav a:hover {
+    background: var(--bg);
+    text-decoration: none;
+}
+
+nav a.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---- Add | Update | Delete tab row (_tabs.html) ---- */
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+}
+
+.tab {
+    padding: 8px 16px;
+    margin-bottom: -2px;   /* sits on top of the row's bottom border */
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+}
+
+.tab:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+.tab.danger {
+    color: var(--danger);
+}
+
+.tab.danger.active {
+    border-bottom-color: var(--danger);
+}
+
+
+.errors {
+    display: block;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    background: #fee2e2;
+    color: var(--danger);
+    border-radius: 6px;
+}
+
+input[type="submit"].btn-danger {
+    background: var(--danger);
 }

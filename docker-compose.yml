@@ -1,0 +1,27 @@
+# Database only. Flask runs on your Mac and connects to this container:
+#
+#   docker compose up -d db
+#   DB_HOST=localhost DB_PORT=5433 DB_USER=postgres DB_PASSWORD=devpass python manager_app.py
+#
+# The init scripts run only when the volume is empty. Start fresh with:
+#   docker compose down -v && docker compose up -d db
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: airport
+    ports:
+      - "5433:5432"          # host 5433 so it never clashes with Homebrew Postgres on 5432
+    volumes:
+      - airport-data:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro   # runs only when the volume is empty
+      - ./create_database.sql:/sql/create_database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d airport"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  airport-data:

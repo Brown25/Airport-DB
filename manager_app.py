@@ -1,6 +1,7 @@
 import os
 import pyodbc
 import hashlib
+import re
 from functools import wraps
 from flask import Flask, session, request, render_template, redirect, url_for
 
@@ -13,7 +14,12 @@ DB_PORT = os.environ.get("DB_PORT", "5432")
 DB_NAME = os.environ.get("DB_NAME", "airport")
 DB_USER = os.environ.get("DB_USER", "rorybrown-bptech") # when a user install postgresql@14 Postgres creates one superuser role named after the Mac account that ran it
 DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
-APP_PORT = "5001"
+
+# Web server settings. Locally the defaults are safe (only this machine, debug on).
+# The Dockerfile sets APP_HOST=0.0.0.0 (so the published port works) and APP_DEBUG=0.
+APP_HOST = os.environ.get("APP_HOST", "127.0.0.1")
+APP_PORT = os.environ.get("APP_PORT", "5001")
+APP_DEBUG = os.environ.get("APP_DEBUG", "1") == "1"
 
 DSN = (
     "DRIVER=PostgreSQL Unicode;"
@@ -37,7 +43,7 @@ def login_required(func):
         return func(*args, **kwargs)
     return wrapper
 
-
+# helper functions
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
@@ -53,6 +59,51 @@ def parse_float(value):
 def parse_int(value):
     return int(value) if value.isdigit() else None
 
+
+def validate_employee(form, action):
+    errors = []
+    # 1. Read the submitted values
+    ssn = form.get('ssn', '').strip()
+    name = form.get('name','').strip()
+    password = form.get('password','').strip()
+
+    # 2. SSN: exactly 9 digits
+    if not ssn.isdigit() or len(ssn) != 9:
+        errors.append("SSN must be exactly 9 digits")
+
+    # 3. Name: required on Add; if typed, check length and characters
+    if not name:
+        if action == 'Add':
+            errors.append('Name is required')
+    elif len(name) < 2 or len(name) > 100:
+        errors.append("Name must be 2 to 100 characters")
+    elif not re.fullmatch(r"[A-Za-zÀ-ÿ\s'-]+", name):
+        errors.append("Name may only contain letters, spaces, hyphens and apostrophes")
+
+    # 4. Password: required on Add; if typed, check length and content
+    if not password:
+        if action == 'Add':
+            errors.append("Password is required")
+    elif len(password) < 8 or len(password) > 16:
+         errors.append("Password must be 8 to 16 characters")
+    elif not re.search(r"^(?=.*[a-zA-Z])(?=.*\d)", password):
+         errors.append("Password must contain at least one letter and number")
+
+    # 5. Return the messages (an empty list means valid)
+    return errors
+
+def employee_exists(ssn):
+    # 1. Open a connection
+    cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+    # 2. Look for the SSN
+    cur.execute("SELECT 1 FROM airport.employee WHERE ssn=?", (ssn,))
+    row = cur.fetchone()
+    row_returned = bool(row)
+    # 3. Close the connection
+    cur.close()
+    cnxn.close()
+    # 4. Return True or False
+    return row_returned
 
 def get_employees():
     # 1. Connect to the database using pyodbc and DSN.
@@ -196,41 +247,42 @@ def employee_add():
     employees = get_employees()
 
     if request.method == 'POST':
+        # 1. Read the form values
         ssn = request.form['ssn'].strip()
         name = request.form['name'].strip() or None
         password = request.form['password'].strip() or None
         address = request.form['address'].strip() or None
         phone = request.form['phone'].strip() or None
         salary = request.form['salary'].strip()
-        specialization = request.form.get('specialization')
-
-        salary = parse_float(salary)
         password_hashed = hash_password(password) if password else None
+        specialization = request.form.get('specialization')
+        salary = parse_float(salary)
+       
+        # 2. Check the format rules
+        errors =  validate_employee(request.form,'Add')
+        if errors:
+            return render_template('employees.html', employees=employees, action='Add', errors=errors)
+        # 3. Reject a duplicate SSN
+        if employee_exists(ssn):
+            return render_template('employees.html', employees=employees, action='Add', errors=["An employee with that SSN already exists"])
 
-        # 1. Connect to DB
-        # 2. Check if this SSN already exists
-        # 3. If not, insert into employee and handle specialization
-        # 4. Close connection
-
-        # … parse form …
+        # 4. Connect to the database
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-        # 1. Check for existing SSN
-        cur.execute("SELECT 1 FROM airport.employee WHERE ssn=?", (ssn,))
-        if not cur.fetchone():
-            # 2. Insert new employee
-            cur.execute('''
-                INSERT INTO airport.employee
-                  (ssn,name,password,address,phone,salary)
-                VALUES (?, ?, ?, ?, ?, ?)
-            ''', (ssn, name, password_hashed, address, phone, salary))
-            # 3. Assign specialization
-            if specialization == 'Manager':
-                cur.execute("INSERT INTO airport.manager(ssn) VALUES(?)", (ssn,))
-            elif specialization == 'Technician':
-                cur.execute("INSERT INTO airport.technician(ssn) VALUES(?)", (ssn,))
-            elif specialization == 'ATC':
-                cur.execute("INSERT INTO airport.atc(ssn) VALUES(?)", (ssn,))
-            cnxn.commit()
+        # 5. Insert the new employee
+        cur.execute('''
+            INSERT INTO airport.employee
+              (ssn,name,password,address,phone,salary)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', (ssn, name, password_hashed, address, phone, salary))
+        # 6. Assign the specialization
+        if specialization == 'Manager':
+            cur.execute("INSERT INTO airport.manager(ssn) VALUES(?)", (ssn,))
+        elif specialization == 'Technician':
+            cur.execute("INSERT INTO airport.technician(ssn) VALUES(?)", (ssn,))
+        elif specialization == 'ATC':
+            cur.execute("INSERT INTO airport.atc(ssn) VALUES(?)", (ssn,))
+        # 7. Save, close and redirect
+        cnxn.commit()
         cnxn.close()
         return redirect(url_for('employee_add'))
 
@@ -252,37 +304,48 @@ def employee_update():
         specialization = request.form.get('specialization')
         password_hashed = hash_password(password) if password else None
 
+          # 1. Check the format rules
+        errors = validate_employee(request.form, 'Update')
+        if errors:
+            return render_template('employees.html', employees=employees, action='Update', errors=errors)
+
+        # 2. Reject an SSN that doesn't exist
+        if not employee_exists(ssn):
+            return render_template('employees.html', employees=employees, action='Update', errors=["No employee with that SSN"])
+
+        # 3. Connect to the database
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-        cur.execute("SELECT 1 FROM airport.employee WHERE ssn=?", (ssn,))
-        if cur.fetchone():
-            # Update only non-empty fields
-            fields, params = [], []
-            if name:
-                fields.append("name=?");    params.append(name)
-            if password_hashed:
-                fields.append("password=?"); params.append(password_hashed)
-            if address:
-                fields.append("address=?"); params.append(address)
-            if phone:
-                fields.append("phone=?");    params.append(phone)
-            if salary is not None:
-                fields.append("salary=?");  params.append(salary)
-            if fields:
-                sql = f"UPDATE airport.employee SET {','.join(fields)} WHERE ssn=?"
-                cur.execute(sql, (*params, ssn))
-                
-            # Reset specialization only when a role was chosen
-            if specialization:
-                cur.execute("DELETE FROM airport.manager WHERE ssn=?", (ssn,))
-                cur.execute("DELETE FROM airport.technician WHERE ssn=?", (ssn,))
-                cur.execute("DELETE FROM airport.atc WHERE ssn=?", (ssn,))
-                if specialization == 'Manager':
-                    cur.execute("INSERT INTO airport.manager(ssn) VALUES(?)", (ssn,))
-                elif specialization == 'Technician':
-                    cur.execute("INSERT INTO airport.technician(ssn) VALUES(?)", (ssn,))
-                elif specialization == 'ATC':
-                    cur.execute("INSERT INTO airport.atc(ssn) VALUES(?)", (ssn,))
-            cnxn.commit()
+
+        # 4. Update only the non-empty fields
+        fields, params = [], []
+        if name:
+            fields.append("name=?");     params.append(name)
+        if password_hashed:
+            fields.append("password=?"); params.append(password_hashed)
+        if address:
+            fields.append("address=?");  params.append(address)
+        if phone:
+            fields.append("phone=?");    params.append(phone)
+        if salary is not None:
+            fields.append("salary=?");   params.append(salary)
+        if fields:
+            sql = f"UPDATE airport.employee SET {','.join(fields)} WHERE ssn=?"
+            cur.execute(sql, (*params, ssn))
+
+        # 5. Reset the specialization only when a role was chosen
+        if specialization:
+            cur.execute("DELETE FROM airport.manager WHERE ssn=?", (ssn,))
+            cur.execute("DELETE FROM airport.technician WHERE ssn=?", (ssn,))
+            cur.execute("DELETE FROM airport.atc WHERE ssn=?", (ssn,))
+            if specialization == 'Manager':
+                cur.execute("INSERT INTO airport.manager(ssn) VALUES(?)", (ssn,))
+            elif specialization == 'Technician':
+                cur.execute("INSERT INTO airport.technician(ssn) VALUES(?)", (ssn,))
+            elif specialization == 'ATC':
+                cur.execute("INSERT INTO airport.atc(ssn) VALUES(?)", (ssn,))
+
+        # 6. Save, close and redirect
+        cnxn.commit()
         cnxn.close()
 
         return redirect(url_for('employee_update'))
@@ -297,7 +360,12 @@ def employee_delete():
 
     if request.method == 'POST':
         ssn = request.form['ssn'].strip()
-
+        errors = validate_employee(request.form, 'Delete')
+        if errors:
+            return render_template('employees.html', employees=employees, action='Delete', errors=errors)
+        
+        if not employee_exists(ssn):
+            return render_template('employees.html', employees=employees, action='Delete', errors=["No employee with that SSN"])
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         # Delete specializations first
         cur.execute("DELETE FROM airport.manager WHERE ssn=?", (ssn,))
@@ -558,7 +626,7 @@ def tests():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='127.0.0.1', port=int(APP_PORT))
+    app.run(debug=APP_DEBUG, host=APP_HOST, port=int(APP_PORT))
 
 '''
 python3.10 -m venv .venv
