@@ -76,7 +76,7 @@ def validate_employee(form, action):
         if action == 'Add':
             errors.append('Name is required')
     elif len(name) < 2 or len(name) > 100:
-        errors.append("Name must be 2 to 100 character")
+        errors.append("Name must be 2 to 100 characters")
     elif not re.fullmatch(r"[A-Za-zÀ-ÿ\s'-]+", name):
         errors.append("Name may only contain letters, spaces, hyphens and apostrophes")
 
@@ -85,7 +85,7 @@ def validate_employee(form, action):
         if action == 'Add':
             errors.append("Password is required")
     elif len(password) < 8 or len(password) > 16:
-         errors.append("Password must at least 8 to 16 characters")
+         errors.append("Password must be 8 to 16 characters")
     elif not re.search(r"^(?=.*[a-zA-Z])(?=.*\d)", password):
          errors.append("Password must contain at least one letter and number")
 

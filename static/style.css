@@ -137,9 +137,9 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-/* The forms put a <br> after every field; hide them since we use margins now */
-form br {
-    display: none;
+label {
+    display: block;            /* puts each label on its own line above its box */
+    margin-bottom: 4px;
 }
 
 /* ---- Buttons ---- */
