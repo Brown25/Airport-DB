@@ -5,7 +5,7 @@
 {% block content %}
     {% include '_tabs.html' %}
     <h2>FAA Test List</h2>
-    <table border="1">
+    <table>
         <tr>
             <th>Test Number</th>
             <th>Name</th>
@@ -18,16 +18,19 @@
             <td>{{ test[2] }}</td>
         </tr>
         {% endfor %}
-    </table><br>
+    </table>
 
     <form method="POST">
-        <input type="text" name="test_number" placeholder="Test Number" required><br>
+        <label for="test_number">Test Number *</label>
+        <input type="text" id="test_number" name="test_number" required>
         {% if action != 'Delete' %}
-        <input type="text" name="name" placeholder="Name (Optional)"><br>
-        <input type="text" name="max_score" placeholder="Max Score (Optional)"><br>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name">
+        <label for="max_score">Max Score</label>
+        <input type="text" id="max_score" name="max_score">
         {% endif %}
 
-        <br><input type="submit" value="{{ action }}">
+        <input type="submit" value="{{ action }}" class="{{ 'btn-danger' if action == 'Delete' else '' }}">
     </form>
 
     <a href="{{ url_for('index') }}">Back</a>
