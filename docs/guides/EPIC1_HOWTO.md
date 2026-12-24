@@ -84,9 +84,9 @@ Rules, chosen for Story 1.2:
 
 | Field | Rule | Message |
 |---|---|---|
-| SSN (Add) | exactly 9 digits, not already in use | "SSN must be 9 digits" / "An employee with that SSN already exists" |
+| SSN (Add) | exactly 9 digits, not already in use | "SSN must be exactly 9 digits" / "An employee with that SSN already exists" |
 | Name (Add) | 2 to 100 characters after trimming | "Name must be 2 to 100 characters" |
-| Password (Add) | at least 8 characters with a letter and a number | "Password must be at least 8 characters and include a letter and a number" |
+| Password (Add) | 8 to 16 characters with a letter and a number | "Password must be 8 to 16 characters" / "Password must contain at least one letter and number" |
 | Update | same rules, but a blank Name or Password means keep the old value | |
 
 Why the SSN rule exists: the column is `CHAR(9)`, so Postgres pads a short value with spaces and stores a record nobody can log in with. Why the other rules exist: `name` and `password` are `NOT NULL`, so a blank used to crash the INSERT inside the database. Name's 100 limit is our own choice, since the column is `TEXT`.
