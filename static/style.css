@@ -237,3 +237,7 @@ nav a.active {
     color: var(--danger);
     border-radius: 6px;
 }
+
+input[type="submit"].btn-danger {
+    background: var(--danger);
+}
