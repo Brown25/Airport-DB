@@ -137,9 +137,9 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-/* The forms put a <br> after every field; hide them since we use margins now */
-form br {
-    display: none;
+label {
+    display: block;            /* puts each label on its own line above its box */
+    margin-bottom: 4px;
 }
 
 /* ---- Buttons ---- */
@@ -226,4 +226,18 @@ nav a.active {
 
 .tab.danger.active {
     border-bottom-color: var(--danger);
+}
+
+
+.errors {
+    display: block;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    background: #fee2e2;
+    color: var(--danger);
+    border-radius: 6px;
+}
+
+input[type="submit"].btn-danger {
+    background: var(--danger);
 }

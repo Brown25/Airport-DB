@@ -5,7 +5,7 @@
 {% block content %}
     {% include '_tabs.html' %}
     <h2>Current Airplane Models</h2>
-    <table border="1">
+    <table>
         <tr>
             <th>Model Number</th>
             <th>Capacity</th>
@@ -22,12 +22,15 @@
 
     <h2>{{ action }} Airplane Model</h2>
     <form method="POST">
-        <input type="text" name="model_number" placeholder="Model Number" required><br>
+        <label for="model_number">Model Number *</label>
+        <input type="text" id="model_number" name="model_number" required>
         {% if action != "Delete" %}
-            <input type="number" name="capacity" placeholder="Capacity (Optional)"><br>
-            <input type="number" name="weight" placeholder="Weight (Optional)"><br>
+            <label for="capacity">Capacity</label>
+            <input type="number" id="capacity" name="capacity">
+            <label for="weight">Weight</label>
+            <input type="number" id="weight" name="weight">
         {% endif %}
-        <br><button type="submit">{{ action }}</button>
+        <input type="submit" value="{{ action }}" class="{{ 'btn-danger' if action == 'Delete' else '' }}">
     </form>
 
     <a href="{{ url_for('index') }}">Back</a>

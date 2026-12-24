@@ -61,7 +61,7 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 - **Card:** As a manager, I can read tables and fill in forms that all look and behave the same way, so that I make fewer mistakes when entering data.
 - **Conversation:**
   - Give every input a `<label>`, not just a placeholder. That's better for accessibility and stays visible while typing.
-  - Required fields: `required` plus a visible `*`. On the employee form, **Name and Password are required on Add only**. In Update they stay optional (a blank password keeps the old one), and Delete shows just the SSN.
+  - Required fields: a visible `*`, plus `required` except for Name and Password on the employee form, which the server checks. There, **Name and Password are required on Add only**. In Update they stay optional (a blank password keeps the old one), and Delete shows just the SSN.
   - Button styles: primary (Add, Save) and danger (Delete). One shared rule covers every Delete form.
   - Remove the `<br>` tags from the forms and use CSS spacing instead.
   - **Fix M-3 (confirmed in the code):** `airplane_delete` never passes `models`, but `airplanes.html` always renders a `required` model dropdown, so the Delete form can't be submitted. Show the dropdown only when `action != 'Delete'`, as `employees.html` already does. This is a template-only fix.
@@ -70,7 +70,7 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
   - Add Employee blocks an empty Name or Password. Update Employee accepts them empty.
   - Delete buttons are red, and Add and Save buttons are blue.
   - The airplane Delete form submits and deletes the airplane.
-  - The browser blocks submitting a form with a required field left empty.
+  - The browser blocks submitting a form with a `required` field left empty.
 - **Estimate:** 3. **Priority:** Must.
 - **INVEST:** Independent of 1.1 and can be built in either order, but it is easier after 1.1, because the shared layout means the form markup changes happen in fewer places. Testable per form.
 
