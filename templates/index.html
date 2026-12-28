@@ -5,14 +5,19 @@
 {% block content %}
     <h3>Airport Management Dashboard</h3>
 
-    <h4>Employees</h4>
-    <ul>
-        <li><a href="{{ url_for('employee_add') }}">Add Employee</a></li>
-        <li><a href="{{ url_for('employee_update') }}">Update Employee</a></li>
-        <li><a href="{{ url_for('employee_delete') }}">Delete Employee</a></li>
-        <li><a href="{{ url_for('expertise') }}">Manage Expertise</a></li>
-        <li><a href="{{ url_for('update_salaries') }}">Update Salaries</a></li>
-    </ul>
+    <div class="cards">
+        <div class="card">
+            <h4>Employees</h4>
+            <p>Manage staff records, expertise and salaries.</p>
+            <ul>
+                <li><a href="{{ url_for('employee_add') }}">Add Employee</a></li>
+                <li><a href="{{ url_for('employee_update') }}">Update Employee</a></li>
+                <li><a href="{{ url_for('employee_delete') }}">Delete Employee</a></li>
+                <li><a href="{{ url_for('expertise') }}">Manage Expertise</a></li>
+                <li><a href="{{ url_for('update_salaries') }}">Update Salaries</a></li>
+            </ul>
+        </div>
+    </div>
 
     <h4>Airplane Models</h4>
     <ul>
