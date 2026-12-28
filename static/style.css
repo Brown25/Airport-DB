@@ -194,6 +194,10 @@ nav a.active {
     color: #fff;
 }
 
+nav a.logout {
+    margin-left: auto;     /* takes the spare space, pushing Logout right */
+}
+
 /* ---- Add | Update | Delete tab row (_tabs.html) ---- */
 .tabs {
     display: flex;

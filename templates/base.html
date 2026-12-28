@@ -20,7 +20,7 @@
         <a href="{{ url_for('expertise') }}" class="{{ 'active' if ep == 'expertise' else '' }}">Expertise</a>
         <a href="{{ url_for('update_salaries') }}" class="{{ 'active' if ep == 'update_salaries' else '' }}">Salaries</a>
         <a href="{{ url_for('tests') }}" class="{{ 'active' if ep == 'tests' else '' }}">Tests</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
     </nav>
     {% endif %}
 
