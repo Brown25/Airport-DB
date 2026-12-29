@@ -245,3 +245,36 @@ nav a.logout {
 input[type="submit"].btn-danger {
     background: var(--danger);
 }
+
+/* ---- Dashboard cards (index.html) ---- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.card h4 {
+    margin-top: 0;
+}
+
+/* plain list inside a card, instead of the chips from the global ul rules */
+.card ul {
+    display: block;
+}
+
+.card ul li a {
+    background: none;
+    border: none;
+    padding: 4px 0;
+}
+
+.card ul li a:hover {
+    text-decoration: underline;
+}
