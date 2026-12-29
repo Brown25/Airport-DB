@@ -5,20 +5,22 @@
 {% block content %}
     {% include '_tabs.html' %}
     <h2>Current Airplane Models</h2>
-    <table>
-        <tr>
-            <th>Model Number</th>
-            <th>Capacity</th>
-            <th>Weight</th>
-        </tr>
-        {% for model in models %}
-        <tr>
-            <td>{{ model[0] }}</td>
-            <td>{{ model[1] }}</td>
-            <td>{{ model[2] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Model Number</th>
+                <th>Capacity</th>
+                <th>Weight</th>
+            </tr>
+            {% for model in models %}
+            <tr>
+                <td>{{ model[0] }}</td>
+                <td>{{ model[1] }}</td>
+                <td>{{ model[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 
     <h2>{{ action }} Airplane Model</h2>
     <form method="POST">

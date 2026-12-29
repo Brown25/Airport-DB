@@ -278,3 +278,8 @@ input[type="submit"].btn-danger {
 .card ul li a:hover {
     text-decoration: underline;
 }
+
+/* a wide table scrolls inside this box instead of stretching the page */
+.table-wrap {
+    overflow-x: auto;
+}
