@@ -1,4 +1,4 @@
-# AirportDB roadmap: 5 epics, 3 stories each
+# AirportDB roadmap: 10 epics
 
 We build towards this stack in layers, adding one new technology at a time on top of a working app:
 
@@ -6,6 +6,7 @@ We build towards this stack in layers, adding one new technology at a time on to
 
 - **During [UI_PLAN.md](UI_PLAN.md):** Epics 1 and 2, on Flask.
 - **After UI_PLAN.md:** Epics 3 to 5.
+- **After the stack is in place:** Epics 6 to 10, mission planning and fleet readiness.
 
 Design background (requirements, architecture and ADRs, design, testing, operations, maintenance backlog) is in [swebok/README.md](swebok/README.md). This file is the backlog.
 
@@ -152,7 +153,7 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 ### Story 3.1: Spring Boot project and the employees API
 - **Card:** As a manager, I can use the employees page backed by Spring Boot with no visible change, so that the backend moves to Java without breaking anything.
 - **Conversation:**
-  - Create `backend/` from Spring Initializr: Java 21 and Spring Boot with Web, Data JPA, PostgreSQL, Validation and Actuator.
+  - Create `backend/` from Spring Initializr: Java 17 and Spring Boot with Web, Data JPA, PostgreSQL, Validation and Actuator.
   - Connect to the existing `airport` database. Set `ddl-auto=validate` so Spring never changes the schema.
   - `GET /actuator/health` confirms it's up. This is the first piece of observability.
   - Add an `Employee` entity, a repository and a controller with the same URLs and JSON as `docs/API.md`.
@@ -290,7 +291,7 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 ### Story 5.3: Deploy to EC2 with HTTPS, monitoring and backups
 - **Card:** As a recruiter or user, I can open the app at a real HTTPS address, so that the project is live and demonstrable.
 - **Conversation:**
-  - One Amazon Linux EC2 instance with Java 21 (Corretto), Python 3 and Postgres.
+  - One Amazon Linux EC2 instance with Java 17 (Corretto), Python 3 and Postgres.
   - Spring Boot and Flask (under gunicorn) each run as a systemd service.
   - nginx in front with a Let's Encrypt certificate. Only ports 80 and 443 are open, and Flask stays on localhost.
   - Secrets (DB password, JWT key) come from environment variables, never the repo.
@@ -311,6 +312,229 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 
 ---
 
+## Epics 6 to 10: mission planning and fleet readiness
+**Goal:** turn AirportDB from a records app into a system that answers "Can this mission go, and who approved it?" These come after Epics 1 to 5 and use Spring Boot and React. Mockups: [mockups/epics-overview.html](mockups/epics-overview.html).
+
+- **Build order:** 6, then 10.1 (audit log), then 7, 8, 9 and the rest of 10. That way the later epics record their changes from the start.
+- **If time is short:** build simple versions of 6, 8 and 9. They carry most of the demo.
+- **Out of scope:** live telemetry, C++ and satellite signals. Those belong to the separate OrbitalWatch project.
+- **Demo:** a plane fails a test, it is grounded, its mission loses approval, the planner swaps in another plane, and the mission is re-approved.
+
+---
+
+## Epic 6: Fleet readiness
+**Goal:** one board that shows whether each plane can fly, and why.
+
+### Story 6.1: Readiness rule
+- **Card:** As a manager, I can see each plane's status, so that I never plan around a grounded one.
+- **Conversation:**
+  - Statuses: Ready, At risk and Grounded. Each comes with a reason.
+  - A plane passes at 70% or more of the test's max score. Start from the `airworthiness_status` view on `atc-feature`.
+  - Open question: does the latest test decide, or must a plane pass every type of FAA test?
+- **Confirmation:**
+  - 70 out of 100 is Ready, and 69 is Grounded.
+  - A plane with no test on record is Grounded.
+- **Estimate:** 3. **Priority:** Must.
+- **INVEST:** Small. Testable at the boundary scores.
+
+### Story 6.2: Readiness board
+- **Card:** As a manager, I can filter planes by status and model, so that I find problems fast.
+- **Conversation:**
+  - A React page on `GET /api/readiness`, with filters for status and model.
+  - Show the status as text, not only as a color.
+- **Confirmation:**
+  - Every plane shows a status and a reason.
+  - The filters work together, and clearing them shows every plane.
+- **Estimate:** 3. **Priority:** Must.
+- **INVEST:** Depends on 6.1.
+
+### Story 6.3: Tests due soon
+- **Card:** As a manager, I can see which tests are due soon, so that planes aren't grounded by surprise.
+- **Conversation:**
+  - `faa_test` needs a new column for how often the test repeats, added as a Flyway migration.
+  - Due within 7 days means At risk. Overdue means Grounded.
+- **Confirmation:**
+  - A test due in 7 days shows At risk, and one due in 8 days doesn't.
+  - An overdue plane is Grounded.
+- **Estimate:** 3. **Priority:** Should.
+- **INVEST:** Depends on 6.1. Small.
+
+---
+
+## Epic 7: Maintenance work orders
+**Goal:** a failed test becomes a tracked repair that a second person inspects.
+
+### Story 7.1: Open a work order when a plane fails
+- **Card:** As a manager, I get a work order when a plane fails a test, so that no failure is missed.
+- **Conversation:**
+  - Save the test result and the work order in one transaction, so there is never one without the other.
+- **Confirmation:**
+  - A failed test creates exactly one work order. A passed test creates none.
+  - If creating the work order fails, the test result isn't saved either.
+- **Estimate:** 5. **Priority:** Should.
+- **INVEST:** Valuable on its own, even before the later steps exist.
+
+### Story 7.2: Assign a qualified technician
+- **Card:** As a manager, I can only assign technicians who are experts on that model, so that repairs are done by qualified people.
+- **Conversation:**
+  - Use the existing `expert` table. The server checks it, not only the dropdown.
+- **Confirmation:**
+  - Assigning a technician without that expertise is rejected with a clear message.
+- **Estimate:** 3. **Priority:** Should.
+- **INVEST:** Depends on 7.1. Small.
+
+### Story 7.3: Repair, inspect and close
+- **Card:** As an inspector, I can approve someone else's repair, so that mistakes are caught.
+- **Conversation:**
+  - Steps: Open, Assigned, Repaired, Awaiting inspection, Closed.
+  - Closing the work order doesn't make the plane Ready. It still has to pass a new test.
+- **Confirmation:**
+  - Steps can't be skipped, such as Open straight to Closed.
+  - Inspecting your own repair is rejected.
+  - The plane stays Grounded until it passes a new test.
+- **Estimate:** 5. **Priority:** Should.
+- **INVEST:** Depends on 7.2. Testable for each allowed and blocked step.
+
+---
+
+## Epic 8: Mission planner (flagship)
+**Goal:** schedule planes, crews and runways. The server checks every change and explains what's wrong.
+
+### Story 8.1: Create a mission
+- **Card:** As a planner, I can create a mission with a plane, crew, route and times, so that everyone works from one plan.
+- **Conversation:**
+  - New tables for missions, airports, crew and crew qualifications.
+  - Add a Planner role. Store times in UTC.
+- **Confirmation:**
+  - A mission saves and reloads with the same details.
+  - An end time before the start time is rejected.
+- **Estimate:** 5. **Priority:** Must.
+- **INVEST:** Sets up the data for the rest of the epic.
+
+### Story 8.2: Conflict checks
+- **Card:** As a planner, I can see every problem with a mission at once, so that I can fix them together.
+- **Conversation:**
+  - Check for overlapping planes, crews and runways, unqualified crew and grounded planes.
+  - `runway_slot` on `atc-feature` only blocks the exact same time. This needs time ranges that overlap.
+  - Enforce overlaps in PostgreSQL too, so two requests at the same moment can't both succeed.
+- **Confirmation:**
+  - Overlapping bookings are rejected, and back-to-back ones are allowed.
+  - A mission with three problems returns all three.
+  - Two overlapping requests sent together leave only one mission saved.
+- **Estimate:** 8. **Priority:** Must.
+- **INVEST:** Could split by type of check. Highly Testable.
+
+### Story 8.3: Timeline
+- **Card:** As a planner, I can drag a mission to a new time, so that I can see whether it still works.
+- **Conversation:**
+  - One row each for planes, crews and runways.
+  - Also allow typing the new time, for keyboard users.
+- **Confirmation:**
+  - A move with a conflict goes back to its old time and shows the reason.
+- **Estimate:** 8. **Priority:** Should.
+- **INVEST:** Could split into a read-only timeline, then dragging.
+
+### Story 8.4: Safe editing
+- **Card:** As a planner, I'm warned if someone changed a mission while I was editing it, so that I don't overwrite their work.
+- **Conversation:**
+  - Optimistic locking: a version number on each mission, using `@Version` in JPA.
+- **Confirmation:**
+  - When two people save the same version, the second gets a 409 and a clear message.
+- **Estimate:** 3. **Priority:** Must.
+- **INVEST:** Small. Testable with two requests.
+
+### Story 8.5: Map of the schedule
+- **Card:** As a planner, I can move a slider through the day, so that I can see where each plane should be.
+- **Conversation:**
+  - Work out the position from the planned route and the time. No live tracking.
+  - Label it as planned positions.
+- **Confirmation:**
+  - A plane is at its start before takeoff, halfway at the middle time, and at its destination after landing.
+- **Estimate:** 5. **Priority:** Could.
+- **INVEST:** Independent of 8.3 and 8.4.
+
+---
+
+## Epic 9: Go/no-go approval
+**Goal:** a mission launches only when three roles agree, based on the plane's current status.
+
+### Story 9.1: Sign off by role
+- **Card:** As an approver, I can mark go or no-go for my own role, so that responsibility is clear.
+- **Conversation:**
+  - Roles: Maintenance, Operations and Mission commander. A no-go needs a comment.
+- **Confirmation:**
+  - Two approvals out of three is still no-go.
+  - One person can't sign for two roles.
+- **Estimate:** 5. **Priority:** Must.
+- **INVEST:** Depends on 3.3 for roles and 8.1 for missions.
+
+### Story 9.2: Cancel approval automatically
+- **Card:** As a mission commander, I know an approval always reflects the plane's current status, so that I never launch on old information.
+- **Conversation:**
+  - Grounding a plane, or changing the mission's plane, crew or time, cancels its approvals.
+- **Confirmation:**
+  - Grounding a plane cancels approval on all of its future missions, and not on past ones.
+  - All three roles must sign again.
+- **Estimate:** 5. **Priority:** Must.
+- **INVEST:** Depends on 6.1 and 9.1.
+
+### Story 9.3: Launch check
+- **Card:** As operations, I can only launch a fully approved mission, so that the process can't be skipped.
+- **Conversation:**
+  - Check approvals and readiness again at launch, on the server.
+- **Confirmation:**
+  - Launching without all three approvals returns 409 with the reason.
+- **Estimate:** 2. **Priority:** Must.
+- **INVEST:** Depends on 9.1. Small.
+
+---
+
+## Epic 10: Audit and access control
+**Goal:** every change leaves a record, and each role can do only what it should.
+
+### Story 10.1: Audit log
+- **Card:** As a manager, I can see who changed a record, when, and what it was before, so that every change can be traced.
+- **Conversation:**
+  - Build this straight after Epic 6.
+  - Save the audit row in the same transaction as the change. Never log passwords.
+- **Confirmation:**
+  - Every create, update and delete adds one audit row with the old and new values.
+  - The app's database user can't update or delete audit rows.
+- **Estimate:** 5. **Priority:** Must.
+- **INVEST:** Independent of Epics 7 to 9.
+
+### Story 10.2: Permissions for the new roles
+- **Card:** As an admin, I can trust the server to limit each role, so that hiding a button isn't the only protection.
+- **Conversation:**
+  - Extends Story 3.3 to the planner, inspector and approver roles.
+  - Write a table of roles and routes, and test every combination.
+- **Confirmation:**
+  - The wrong role gets 403 on every protected route.
+- **Estimate:** 3. **Priority:** Must.
+- **INVEST:** Testable from the table.
+
+### Story 10.3: Employee ID instead of SSN
+- **Card:** As an employee, I log in with an employee ID, so that my Social Security number isn't used or shown.
+- **Conversation:**
+  - SSN is the primary key of `employee` and is used by five other tables, so this is a careful migration.
+  - Open question: do this earlier, before Epic 2 puts `ssn` in the API contract? Changing it later means changing the API and every page.
+- **Confirmation:**
+  - No page, URL or API response contains an SSN.
+  - Existing employees keep their roles, expertise and test history.
+- **Estimate:** 8. **Priority:** Should.
+- **INVEST:** Could split into the database, then the API and pages.
+
+### Story 10.4: Security checks in CI
+- **Card:** As a developer, I can see vulnerable libraries on every pull request, so that I fix them before merging.
+- **Conversation:**
+  - Add dependency scanning to the GitHub Actions pipeline from Story 5.2.
+- **Confirmation:**
+  - A pull request that adds a library with a known serious vulnerability fails the check.
+- **Estimate:** 2. **Priority:** Should.
+- **INVEST:** Depends on 5.2. Small.
+
+---
+
 ## Summary
 
 | Epic | Stories | Points |
@@ -320,6 +544,12 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 | 3. Spring Boot | 3.1 project and employees (8), 3.2 other resources and Flask side service (13), 3.3 JWT and roles (8) | 29 |
 | 4. React and MUI | 4.1 app, layout and login (5), 4.2 manager pages (13), 4.3 technician, ATC and retire Swing (8) | 26 |
 | 5. Ship it | 5.1 tests and migrations (8), 5.2 CI/CD (5), 5.3 EC2, HTTPS and monitoring (8) | 21 |
+| 6. Fleet readiness | 6.1 readiness rule (3), 6.2 board (3), 6.3 tests due soon (3) | 9 |
+| 7. Maintenance work orders | 7.1 open on failure (5), 7.2 assign (3), 7.3 repair, inspect and close (5) | 13 |
+| 8. Mission planner | 8.1 create a mission (5), 8.2 conflict checks (8), 8.3 timeline (8), 8.4 safe editing (3), 8.5 map (5) | 29 |
+| 9. Go/no-go approval | 9.1 sign off (5), 9.2 cancel automatically (5), 9.3 launch check (2) | 12 |
+| 10. Audit and access control | 10.1 audit log (5), 10.2 permissions (3), 10.3 employee ID (8), 10.4 security checks (2) | 18 |
+| **Total** | | **191** |
 
 ## Open questions
 - Should the app go live on EC2 earlier, for example after Epic 2, so there's something to show sooner? That means redeploying after each epic.
