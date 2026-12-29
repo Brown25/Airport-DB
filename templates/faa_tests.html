@@ -5,20 +5,22 @@
 {% block content %}
     {% include '_tabs.html' %}
     <h2>FAA Test List</h2>
-    <table>
-        <tr>
-            <th>Test Number</th>
-            <th>Name</th>
-            <th>Max Score</th>
-        </tr>
-        {% for test in faa_tests %}
-        <tr>
-            <td>{{ test[0] }}</td>
-            <td>{{ test[1] }}</td>
-            <td>{{ test[2] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Test Number</th>
+                <th>Name</th>
+                <th>Max Score</th>
+            </tr>
+            {% for test in faa_tests %}
+            <tr>
+                <td>{{ test[0] }}</td>
+                <td>{{ test[1] }}</td>
+                <td>{{ test[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 
     <form method="POST">
         <label for="test_number">Test Number *</label>

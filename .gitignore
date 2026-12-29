@@ -3,4 +3,4 @@ __pycache__/
 *.class
 .DS_Store
 graphify-out/
-
+docs/

@@ -4,20 +4,22 @@
 
 {% block content %}
     <h2>Technician Expertise</h2>
-    <table>
-        <tr>
-            <th>Technician SSN</th>
-            <th>Name</th>
-            <th>Expertise (Models)</th>
-        </tr>
-        {% for tech in technicians %}
-        <tr>
-            <td>{{ tech[0] }}</td>
-            <td>{{ tech[1] }}</td>
-            <td>{{ tech[2] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Technician SSN</th>
+                <th>Name</th>
+                <th>Expertise (Models)</th>
+            </tr>
+            {% for tech in technicians %}
+            <tr>
+                <td>{{ tech[0] }}</td>
+                <td>{{ tech[1] }}</td>
+                <td>{{ tech[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 
     <form method="POST">
         <label for="ssn">Technician SSN *</label>
