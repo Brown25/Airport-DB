@@ -3,4 +3,6 @@ __pycache__/
 *.class
 .DS_Store
 graphify-out/
-
+docs/learning/
+docs/guides/
+docs/RESUME_MAP.md

@@ -5,26 +5,28 @@
 {% block content %}
     {% include '_tabs.html' %}
     <h2>Employee List</h2>
-    <table>
-        <tr>
-            <th>SSN</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th>Phone</th>
-            <th>Salary</th>
-            <th>Role</th>
-        </tr>
-        {% for emp in employees %}
-        <tr>
-            <td>{{ emp[0] }}</td>
-            <td>{{ emp[1] }}</td>
-            <td>{{ emp[2] }}</td>
-            <td>{{ emp[3] }}</td>
-            <td>{{ emp[4] }}</td>
-            <td>{{ emp[5] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>SSN</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>Role</th>
+            </tr>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp[0] }}</td>
+                <td>{{ emp[1] }}</td>
+                <td>{{ emp[2] }}</td>
+                <td>{{ emp[3] }}</td>
+                <td>{{ emp[4] }}</td>
+                <td>{{ emp[5] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
     {% if errors %}
     <ul class="errors">
         {% for e in errors %}<li>{{ e }}</li>{% endfor %}
