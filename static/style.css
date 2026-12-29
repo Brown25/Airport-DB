@@ -283,3 +283,14 @@ input[type="submit"].btn-danger {
 .table-wrap {
     overflow-x: auto;
 }
+
+/* ---- Phones ---- */
+@media (max-width: 700px) {
+    body {
+        padding: 12px;         /* less edge space on a small screen */
+    }
+
+    form {
+        max-width: none;       /* forms use the full width */
+    }
+}
