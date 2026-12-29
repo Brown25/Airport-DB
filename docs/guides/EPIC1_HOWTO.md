@@ -171,23 +171,46 @@ Yes, it is the opposite. On Update the SSN must **already exist**. If it doesn't
 
 ## Story 1.3: Dashboard cards and phone layout
 
+Tracked in [#22](https://github.com/Brown25/Airport-DB/issues/22). Branch: `feature/1.3-dashboard-phone`. Each step below is one ticket.
+
 **Idea to learn: CSS grid, and media queries.** `auto-fit` plus `minmax` makes a grid that adds columns when there's room, with no breakpoints.
 
+### Decisions
+- **5 cards:** Employees (with Expertise and Salaries), Airplane Models, Airplanes, FAA Tests and Airworthiness Tests.
+- **Links in a card:** a plain list, not chips.
+- **Logout:** in the nav only, pushed to the right.
+
 ### Steps
-1. **Cards.** In `index.html`, replace each `<h4>` plus `<ul>` with a `<div class="card">` inside one `<div class="cards">`. Each card has a title, a one-line description and its links. Keep the `url_for` links as they are.
+1. **Move Logout** ([#13](https://github.com/Brown25/Airport-DB/issues/13)). Delete the Logout link in `index.html`. Give the nav's Logout link a `logout` class in `base.html`. In `style.css`, push it right with `margin-left: auto`. In a flex row, an auto margin takes up the spare space on that side.
+2. **Build the Employees card** ([#14](https://github.com/Brown25/Airport-DB/issues/14)). In `index.html`, replace the Employees `<h4>` plus `<ul>` with a `<div class="card">` inside one `<div class="cards">`. It has a title, a one-line description and all 5 links. Keep the `url_for` links as they are.
+3. **Style the cards** ([#15](https://github.com/Brown25/Airport-DB/issues/15)).
    ```css
    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
    .card  { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
    ```
-   Watch out for your existing `ul` rule, which uses `display: flex`. If your cards still contain `<ul>`, decide whether to keep the chips or restyle them inside `.card`.
-2. **Tables on a phone.** Wrap each `<table>` in `<div class="table-wrap">` and give it `overflow-x: auto;`. A wide table then scrolls inside its box instead of stretching the whole page. (Don't set `display: block` on `table` itself, which breaks column widths.)
-3. **Media query.** At `@media (max-width: 700px)`: reduce `body` padding, let the nav wrap, and make the forms full width (`form { max-width: none; }`).
-4. **Test.** Open the browser's device toolbar (Chrome or Edge: `Cmd+Option+I`, then `Cmd+Shift+M`), choose 375px, and visit every page. The mockup in [mockups/nav-options.html](../mockups/nav-options.html) shows what "wrapping" looks like.
+   Your global `ul` rule uses `display: flex`, and `ul li a` draws the chips. Override both inside `.card` to get a plain list.
+4. **Add the other four cards** ([#16](https://github.com/Brown25/Airport-DB/issues/16)): Airplane Models, Airplanes, FAA Tests and Airworthiness Tests.
+5. **Tables on a phone** ([#17](https://github.com/Brown25/Airport-DB/issues/17)). Wrap all 6 `<table>`s in `<div class="table-wrap">` and give it `overflow-x: auto;`. A wide table then scrolls inside its box instead of stretching the whole page. (Don't set `display: block` on `table` itself, which breaks column widths.)
+6. **Media query** ([#18](https://github.com/Brown25/Airport-DB/issues/18)). At `@media (max-width: 700px)`: reduce `body` padding, let the nav wrap, and make the forms full width (`form { max-width: none; }`).
+7. **Test** ([#19](https://github.com/Brown25/Airport-DB/issues/19)). Open the browser's device toolbar (Chrome or Edge: `Cmd+Option+I`, then `Cmd+Shift+M`), choose 375px, and visit every page. The mockup in [mockups/nav-options.html](../mockups/nav-options.html) shows what "wrapping" looks like. Also finish the two checks left from Story 1.2: look over every page in a browser, and add then delete a test airplane on the real database.
 
 ### Check yourself (Confirmation)
-- One card per Area on the dashboard, and its links work.
+- Five cards on the dashboard, and every link works.
+- Logout appears only in the nav, at the right of its row.
 - At 375px there is no sideways scroll on the page itself, only inside tables.
 - You can reach the nav, submit a form and read a table on every page.
+
+### Acceptance criteria
+Written as Given / When / Then. All passed in Rory's testing before the merge.
+
+- [x] **AC1, cards:** Given a logged-in manager, when the dashboard loads, then it shows five cards (Employees, Airplane Models, Airplanes, FAA Tests, Airworthiness Tests), each with a title, a description and its links.
+- [x] **AC2, links:** Given the dashboard, when any of the 15 card links is clicked, then the matching page opens.
+- [x] **AC3, logout:** Given a logged-in manager on any page, then Logout appears only in the nav, at the right of its row, and clicking it returns to the login page.
+- [x] **AC4, no page scroll:** Given a screen 375px wide, when any page loads, then the page does not scroll sideways.
+- [x] **AC5, tables:** Given a screen 375px wide, when a table is wider than the screen, then it scrolls sideways inside its own box.
+- [x] **AC6, phone layout:** Given a screen 700px wide or less, then the body padding is 12px, forms use the full width and the nav wraps.
+- [x] **AC7, desktop:** Given a screen wider than 700px, then the body padding is 24px and forms keep their 420px maximum width.
+- [x] **AC8, data (left from 1.2):** Given the real database, when a test airplane is added and then deleted, then it appears in the table and is then gone.
 
 ### Pitfalls
 - No viewport meta tag (added in 1.1) means the media query never triggers on a real phone.
