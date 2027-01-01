@@ -23,3 +23,6 @@ Build in layers: HTML + CSS (Epic 1), plain JavaScript with AJAX (Epic 2), React
 
 ## Links
 [ROADMAP_EPICS.md](../ROADMAP_EPICS.md), [guides/EPIC1_HOWTO.md](../guides/EPIC1_HOWTO.md)
+
+## Update, 2026-12-31
+The layers stay the same, but the Spring Boot API now comes before plain JavaScript. Both frontends call Spring Boot. See the sprint table in [ROADMAP_EPICS.md](../ROADMAP_EPICS.md).
