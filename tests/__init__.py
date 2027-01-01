@@ -8,7 +8,8 @@ import pyodbc
 
 import manager_app
 from manager_app import (hash_password, parse_float, validate_airplane,
-                         validate_employee, verify_password)
+                         validate_employee, validate_model,
+                         verify_password)
 
 __all__ = [
     "DatabaseTestCase",
@@ -17,6 +18,7 @@ __all__ = [
     "parse_float",
     "validate_airplane",
     "validate_employee",
+    "validate_model",
     "verify_password",
 ]
 
