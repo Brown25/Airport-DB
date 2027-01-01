@@ -1,12 +1,21 @@
 # AirportDB roadmap: 10 epics
 
-We build towards this stack in layers, adding one new technology at a time on top of a working app:
+The goal is backend and full-stack work for defense and space roles, so Java comes first. Epics keep their numbers, because the tickets use them. **Sprints set the order.**
 
-**HTML + CSS → plain JavaScript + AJAX (Flask) → Java Spring Boot REST API → React + Material UI → EC2**
+| Sprint | Work | Stories |
+|---|---|---|
+| Now | Finish form validation | 1.4 |
+| 1 | Core business logic in Java, with JUnit, JaCoCo and GitHub Actions | 3.0, first part of 5.2 |
+| 2 | API contract and Spring Boot endpoints, JWT, Postman | 3.1, 3.2, 3.3 |
+| 3 | JavaScript and AJAX pages on the Spring Boot API | 2.1, 2.2, 2.3 |
+| 4 | React and Material UI | 4.1, 4.2, 4.3 |
+| 5 | Ship it: packaging, AWS, HTTPS | rest of 5.2, 5.3 |
+| 6 | Fleet readiness and audit log | 6, 10.1 |
+| 7 | Maintenance work orders | 7 |
+| 8 | Mission planner | 8 |
+| 9 | Go/no-go approval and access control | 9, 10.2 to 10.4 |
 
-- **During [UI_PLAN.md](UI_PLAN.md):** Epics 1 and 2, on Flask.
-- **After UI_PLAN.md:** Epics 3 to 5.
-- **After the stack is in place:** Epics 6 to 10, mission planning and fleet readiness.
+Plan pages: [Sprint 1](mockups/sprint1-plan.html) and [Sprint 2](mockups/sprint2-api-plan.html).
 
 Design background (requirements, architecture and ADRs, design, testing, operations, maintenance backlog) is in [swebok/README.md](swebok/README.md). This file is the backlog.
 
@@ -29,7 +38,7 @@ The format comes from the course note `[[03-requirements-engineering]]`:
 Nothing moves to the next layer until the current one works.
 
 ## The API contract
-The JSON routes built in Flask in Epic 2 are the contract for everything after. Spring Boot in Epic 3 copies the same URLs and JSON shapes, so the JS pages switch backends without a rewrite. React in Epic 4 reuses the same API. PostgreSQL and the `airport` schema stay the whole way.
+The contract (`docs/API.md`) is written at the start of Sprint 2, before any endpoint. Spring Boot implements it, the JavaScript pages in Epic 2 use it, and React in Epic 4 reuses it. PostgreSQL and the `airport` schema stay the whole way. See [ADR-0009](adr/0009-stable-json-url-contract.md).
 
 ---
 
@@ -90,10 +99,24 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 - **Estimate:** 2. **Priority:** Should.
 - **INVEST:** Valuable on its own. Small.
 
+### Story 1.4: Input validation for every form
+- **Card:** As a manager, I get a clear message when I enter bad data, so that nothing crashes, fails silently or saves a blank record.
+- **Conversation:**
+  - Employees already have this (Story 1.2). Airplanes, models, FAA tests, salaries and expertise don't.
+  - The rules are in the tickets, [#24](https://github.com/Brown25/Airport-DB/issues/24) to [#31](https://github.com/Brown25/Airport-DB/issues/31).
+  - Sprint 1 rewrites the same rules in Java.
+- **Confirmation:**
+  - No form returns a server error on bad input.
+  - Every rejected input shows a message and keeps what was typed.
+  - A delete that would remove related records is blocked, with the reason.
+- **Estimate:** not set. **Priority:** Must.
+
 ---
 
-## Epic 2: JavaScript and AJAX (still Flask)
-**Goal:** start small with delete confirmations, then search and sort, then AJAX. Flask gets JSON routes, and pages save with `fetch()` instead of reloading. Those JSON routes become the API contract for everything after.
+## Epic 2: JavaScript and AJAX
+**Goal:** start small with delete confirmations, then search and sort, then AJAX: pages that save with `fetch()` instead of reloading, calling the Spring Boot API.
+
+> **Sprint 3.** The API already exists from Sprint 2, so Stories 2.2 and 2.3 are the pages only. Their estimates were made for the routes and the pages together.
 
 ### Story 2.1: First JavaScript (confirm, search, sort)
 - **Card:** As a manager, I can confirm before deleting, search a table and sort by any column, so that I find records quickly and don't delete by accident.
@@ -112,15 +135,14 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 - **Estimate:** 5. **Priority:** Must.
 - **INVEST:** Could split into confirm+flash and search+sort if it runs long. Testable in the browser.
 
-### Story 2.2: Employees JSON API and a no-reload employees page
+### Story 2.2: A no-reload employees page
 - **Card:** As a manager, I can add, edit and delete employees on one page without the page reloading, so that the app feels fast and I keep my place in the table.
 - **Conversation:**
-  - Define the contract: `GET /api/employees`, `POST /api/employees`, `PUT /api/employees/<ssn>` and `DELETE /api/employees/<ssn>`.
+  - Use the Sprint 2 contract: `GET /api/employees`, `POST /api/employees`, `PUT /api/employees/<ssn>` and `DELETE /api/employees/<ssn>`.
   - JSON fields: `ssn`, `name`, `address`, `phone`, `salary` and `role`. Never return the password.
   - Errors: 400 for invalid input, 404 for an unknown SSN and 409 for a duplicate SSN, each with `{"error": "..."}`. Today a duplicate SSN is ignored silently.
-  - Add `static/api.js` with one `request(method, path, body)` function, a single `API_BASE` setting and error handling in one place. Changing `API_BASE` is how Epic 3 switches backends.
+  - Add `static/api.js` with one `request(method, path, body)` function, a single `API_BASE` setting and error handling in one place. `API_BASE` points at Spring Boot, which must allow requests from the Flask pages (CORS).
   - Clicking a table row fills the form. Add, Save and Delete then use `fetch()`.
-  - Write the contract into `docs/API.md`.
 - **Confirmation:**
   - `curl` checks of each route return the right status codes, including 409 for a duplicate SSN and 404 for an unknown one.
   - The employees page adds, edits and deletes with no full page reload. You can see this in the browser's Network tab, which shows only `fetch` requests.
@@ -129,10 +151,10 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 - **Estimate:** 8. **Priority:** Must.
 - **INVEST:** The largest story. It is the template for 2.3, so it is kept whole to set the pattern once.
 
-### Story 2.3: JSON API and fetch pages for every other resource
+### Story 2.3: Fetch pages for every other resource
 - **Card:** As a manager, I can manage models, airplanes, FAA tests and expertise, raise salaries and view airworthiness tests without page reloads, so that the whole app works the same way.
 - **Conversation:**
-  - Same pattern and error codes as 2.2, recorded in `docs/API.md`.
+  - Same pattern as 2.2, using the routes in `docs/API.md`.
   - Routes: `/api/models`, `/api/airplanes`, `/api/faa-tests`, `/api/expertise`, `POST /api/salaries/raise` and `GET /api/airworthiness-tests` (read only).
   - Date and duration values are sent as ISO strings.
   - Remove each old HTML route once its fetch page works.
@@ -148,21 +170,33 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 ---
 
 ## Epic 3: Java Spring Boot REST API
-**Goal:** rebuild the same JSON routes in Spring Boot, one resource at a time, starting with employees. When a route is ready, point the JS pages at it. Flask keeps working the whole time and ends up as the ATC and reports service. JWT login comes in here.
+**Goal:** write the rules in Java, then expose them as a JSON API with login and roles. Flask keeps running the whole time and ends up as the ATC and reports service.
 
-### Story 3.1: Spring Boot project and the employees API
+### Story 3.0: Core business rules in Java (Sprint 1)
+- **Card:** As a developer, I have the app's rules in tested Java classes, so that the API can rely on them.
+- **Conversation:**
+  - Create `backend/` with Spring Initializr: Java 17 and Maven.
+  - Service classes hold the rules, and repository interfaces are faked in tests. Nothing depends on HTTP or a running database.
+  - JUnit for unit tests, and JaCoCo for coverage.
+  - GitHub Actions builds and tests every pull request (the first part of Story 5.2).
+- **Confirmation:**
+  - Each rule has tests for a valid value, an invalid value and the boundaries.
+  - `./mvnw verify` passes locally and in GitHub Actions, and writes a coverage report.
+- **Estimate:** not set. **Priority:** Must.
+
+### Story 3.1: The API contract and the employees API
 - **Card:** As a manager, I can use the employees page backed by Spring Boot with no visible change, so that the backend moves to Java without breaking anything.
 - **Conversation:**
-  - Create `backend/` from Spring Initializr: Java 17 and Spring Boot with Web, Data JPA, PostgreSQL, Validation and Actuator.
+  - Write the contract for every route in `docs/API.md` first.
+  - Add Web, Data JPA, PostgreSQL, Validation and Actuator to the `backend/` project from Story 3.0.
   - Connect to the existing `airport` database. Set `ddl-auto=validate` so Spring never changes the schema.
   - `GET /actuator/health` confirms it's up. This is the first piece of observability.
   - Add an `Employee` entity, a repository and a controller with the same URLs and JSON as `docs/API.md`.
   - Bean Validation (SSN must be 9 digits) and a `@RestControllerAdvice` that returns the same `{"error": ...}` shape and status codes.
-  - Point only the employees page's `API_BASE` at Spring Boot. Every other page stays on Flask.
+  - Postman collection for every route, kept in `backend/postman/`. No page uses the API until Epic 2.
 - **Confirmation:**
   - `/actuator/health` returns `UP`, including the database status.
-  - The same `curl` checks from Story 2.2 pass against Spring Boot.
-  - The employees page works with no visible change, and the other pages still use Flask.
+  - `curl` and Postman checks return the status codes in the contract.
   - Flask still runs and still serves everything else.
 - **Estimate:** 8. **Priority:** Must.
 - **INVEST:** Independent of the other resources. It sets the pattern for 3.2.
@@ -172,12 +206,10 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 - **Conversation:**
   - Port models, airplanes, FAA tests, expertise, salary raise and airworthiness tests, one resource per branch, like 2.3.
   - Call the stored procedures (`raise_salary`, `add_new_airplane`, `record_test_event`) from Spring rather than rewriting their rules in Java, so business rules stay in one place.
-  - After each port, delete that resource's Flask JSON route.
   - What's left of Flask moves to `pyservice/` and keeps only the ATC runway scheduler and reports. It listens on localhost only.
   - Spring Boot calls it with a `RestClient` under `/api/atc/...` and `/api/reports/...`, so the browser only ever talks to Spring Boot.
 - **Confirmation:**
-  - All the Story 2.3 `curl` checks pass against Spring Boot.
-  - Flask has no employee, model, airplane or FAA-test routes left.
+  - Every route in `docs/API.md` passes its Postman checks.
   - The ATC schedule works through Spring Boot at `/api/atc/...`, which proxies to Flask.
   - Stopping Flask breaks only the ATC and reports pages, with a clear 503 message. Everything else keeps working.
 - **Estimate:** 13 (split per resource). **Priority:** Must.
@@ -190,7 +222,7 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
   - A filter checks the token on every `/api/**` call. Roles map from the `manager`, `technician` and `atc` tables.
   - Move passwords from unsalted SHA-256 to BCrypt. When a user logs in with the old hash, check it and then re-hash with BCrypt, so nobody has to reset.
   - The JWT signing key comes from an environment variable and is never committed.
-  - `api.js` stores the token and sends `Authorization: Bearer ...`. A 401 sends you to the login page.
+  - In Sprint 3, `api.js` stores the token and sends `Authorization: Bearer ...`. A 401 sends you to the login page.
 - **Confirmation:**
   - Calling `/api/employees` without a token returns 401.
   - A technician token gets 403 on `/api/employees` but can record a test.
@@ -254,6 +286,8 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 **Goal:** add tests, then deploy to EC2 with HTTPS. This epic is where integration testing, CI/CD and observability come together.
 
 ### Story 5.1: Automated tests and versioned migrations
+> **Replaced for now.** JUnit, JaCoCo and Postman arrive in Sprints 1 and 2. The other test tools and Flyway below are not planned.
+
 - **Card:** As a developer, I can run one command that tests the whole app against a real database, so that I can change code without fear.
 - **Conversation:**
   - Move `create_database.sql` (and `atc_schedule.sql`) into Flyway migrations (`V1__schema.sql`, `V2__atc.sql`), so the schema is versioned.
@@ -274,6 +308,8 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 - **INVEST:** Independent of deployment. Testable by deliberately breaking code.
 
 ### Story 5.2: CI/CD pipeline
+> Building and testing every pull request starts in Sprint 1. Packaging and deployment stay in Sprint 5.
+
 - **Card:** As a developer, I can see every pull request built and tested automatically, and `main` packaged ready to deploy, so that broken code never reaches production.
 - **Conversation:**
   - GitHub Actions on every pull request: build, run the unit and integration tests (Testcontainers works on GitHub's runners), run the frontend tests and lint.
@@ -539,9 +575,9 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 
 | Epic | Stories | Points |
 |---|---|---|
-| 1. HTML and CSS | 1.1 layout and nav (3), 1.2 tables and forms (3), 1.3 dashboard and phone (2) | 8 |
-| 2. JavaScript and AJAX | 2.1 confirm, search, sort (5), 2.2 employees API (8), 2.3 other resources (13) | 26 |
-| 3. Spring Boot | 3.1 project and employees (8), 3.2 other resources and Flask side service (13), 3.3 JWT and roles (8) | 29 |
+| 1. HTML and CSS | 1.1 layout and nav (3), 1.2 tables and forms (3), 1.3 dashboard and phone (2), 1.4 validation (not set) | 8 |
+| 2. JavaScript and AJAX | 2.1 confirm, search, sort (5), 2.2 employees page (8), 2.3 other resources (13) | 26 |
+| 3. Spring Boot | 3.0 business rules (not set), 3.1 project and employees (8), 3.2 other resources and Flask side service (13), 3.3 JWT and roles (8) | 29 |
 | 4. React and MUI | 4.1 app, layout and login (5), 4.2 manager pages (13), 4.3 technician, ATC and retire Swing (8) | 26 |
 | 5. Ship it | 5.1 tests and migrations (8), 5.2 CI/CD (5), 5.3 EC2, HTTPS and monitoring (8) | 21 |
 | 6. Fleet readiness | 6.1 readiness rule (3), 6.2 board (3), 6.3 tests due soon (3) | 9 |
@@ -549,8 +585,8 @@ The JSON routes built in Flask in Epic 2 are the contract for everything after. 
 | 8. Mission planner | 8.1 create a mission (5), 8.2 conflict checks (8), 8.3 timeline (8), 8.4 safe editing (3), 8.5 map (5) | 29 |
 | 9. Go/no-go approval | 9.1 sign off (5), 9.2 cancel automatically (5), 9.3 launch check (2) | 12 |
 | 10. Audit and access control | 10.1 audit log (5), 10.2 permissions (3), 10.3 employee ID (8), 10.4 security checks (2) | 18 |
-| **Total** | | **191** |
+| **Total** | Not counting 1.4 and 3.0 | **191** |
 
 ## Open questions
-- Should the app go live on EC2 earlier, for example after Epic 2, so there's something to show sooner? That means redeploying after each epic.
+- Should the app go live on EC2 earlier, for example after Sprint 2, so there's something to show sooner? That means redeploying after each epic.
 - Should TypeScript come in with React in Epic 4, or stay on JavaScript?
