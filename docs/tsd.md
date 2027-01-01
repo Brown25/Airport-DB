@@ -3,14 +3,16 @@
 The developer's execution view: stack, components, endpoints, schemas, testing and deployment. It links to [swebok/](swebok/README.md) for the detail already written there instead of copying it. Product intent is in [prd.md](prd.md). Decisions and their trade-offs are in [adr/](adr/README.md). The class diagram is [diagrams/airportdb-class-model.drawio](diagrams/airportdb-class-model.drawio) (page 1 today, page 2 target).
 
 ## 1. Stack by epic
+Build order follows the sprint table in [ROADMAP_EPICS.md](ROADMAP_EPICS.md): Epic 3 comes before Epic 2.
+
 | Layer | Epics 1 and 2 | Epic 3 | Epic 4 | Epic 5 |
 |---|---|---|---|---|
 | Frontend | Jinja + CSS, then plain JS (`fetch`) | same | React, Vite, Yarn, MUI | same |
-| API | Flask pages, then Flask JSON routes | Spring Boot (Java 21, Maven) | same | same |
+| API | Flask pages | Spring Boot (Java 17, Maven) | same | same |
 | Side service | none | Flask, localhost only (ATC, reports) | same | gunicorn + systemd |
 | Database | PostgreSQL 14, schema `airport`, in Docker for dev (ADR-0012) | same | same | PostgreSQL on the EC2 host |
 | Auth | Flask session (managers) | JWT + BCrypt (ADR-0005) | same | same |
-| Tests | manual | JUnit, MockMvc | Vitest | pytest, Testcontainers, CI |
+| Tests | manual | JUnit, JaCoCo, Postman, CI | same | same |
 
 ## 2. Components
 See the class diagram for every class, endpoint and table. Responsibilities:
@@ -23,7 +25,7 @@ See the class diagram for every class, endpoint and table. Responsibilities:
 Schema, constraints and the planned changes (RESTRICT, `active` flag, separate login id) are in [swebok/03-design.md](swebok/03-design.md#31-database-design-current). Tables: `employee`, `manager`, `technician`, `atc`, `airplane_model`, `airplane`, `expert`, `faa_test`, `test_event`, plus `runway_slot` and the view `airworthiness_status` for ATC. From Epic 5 the schema is managed by Flyway migrations (`V1__baseline.sql`, `V2__restrict_history.sql`, and so on). Dev data: `docker/init/02-sample-data.sql`.
 
 ## 4. API
-Base path `/api`, JSON, `Authorization: Bearer <jwt>`. The endpoint table is in [swebok/03-design.md](swebok/03-design.md#32-api-contract-planned) and is the single source. The contract is frozen at the end of Epic 2 and kept by Spring Boot (ADR-0009). Rules that apply to all endpoints:
+Base path `/api`, JSON, `Authorization: Bearer <jwt>`. The endpoint table is in [swebok/03-design.md](swebok/03-design.md#32-api-contract-planned) and is the single source. The contract is written at the start of Sprint 2, before the endpoints (ADR-0009). Rules that apply to all endpoints:
 
 | Topic | Rule |
 |---|---|
@@ -56,16 +58,14 @@ The full plan and the priority tests (T1 to T8) are in [swebok/05-testing.md](sw
 | Level | Tool | Covers |
 |---|---|---|
 | Manual acceptance | browser + each story's Confirmation list | Epics 1 and 2 |
-| API contract | `curl` scripts, then MockMvc | Every endpoint, status codes |
-| Service unit | JUnit, pytest | Validation, role rules, raise calculation |
-| Integration | Testcontainers (PostgreSQL) | Stored procedures, RESTRICT, ATC view |
-| Frontend | Vitest | Forms, API client, role-based menu |
+| API contract | `curl` by hand, Postman with Newman | Every endpoint, status codes |
+| Service unit | JUnit, with JaCoCo coverage | Validation, role rules, raise calculation |
 | CI gate | GitHub Actions | All of the above on every PR, coverage at least 70% on services |
 
 ## 8. Build, run and deploy
 - **Local dev (Epics 1 and 2):** `docker compose up -d db`, then Flask with the `DB_*` variables, see [guides/EPIC1_HOWTO.md](guides/EPIC1_HOWTO.md).
 - **Branching and release:** GitFlow (ADR-0011). A feature branch merges to `develop` with `--no-ff`. Each epic ends with `release/x.y.z`, merged to `main` and tagged.
-- **CI/CD (Epic 5):** GitHub Actions builds, tests and packages on every PR. A merge to `main` deploys.
+- **CI/CD:** GitHub Actions builds and tests every PR from Sprint 1. Packaging comes in Sprint 5. A merge to `main` deploys.
 - **Production (ADR-0006):** one EC2 instance. nginx (HTTPS, Let's Encrypt) in front of Spring Boot (systemd) and the React build; Flask under gunicorn and systemd on `127.0.0.1`; PostgreSQL on localhost. Details: [swebok/06-operations.md](swebok/06-operations.md).
 - **Backup and restore:** nightly `pg_dump`, target RPO 24 hours, restore rehearsed once.
 - **Observability:** journald logs, `GET /api/health`, Spring Actuator.
