@@ -23,14 +23,19 @@
     </div>
 
     <h2>{{ action }} Airplane Model</h2>
+    {% if errors %}
+    <ul class="errors">
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+    {% endif %}
     <form method="POST">
         <label for="model_number">Model Number *</label>
-        <input type="text" id="model_number" name="model_number" required>
+        <input type="text" id="model_number" name="model_number" required value="{{ request.form.get('model_number', '') }}">
         {% if action != "Delete" %}
             <label for="capacity">Capacity</label>
-            <input type="number" id="capacity" name="capacity">
+            <input type="number" id="capacity" name="capacity" value="{{ request.form.get('capacity', '') }}">
             <label for="weight">Weight</label>
-            <input type="number" id="weight" name="weight">
+            <input type="number" id="weight" name="weight" value="{{ request.form.get('weight', '') }}">
         {% endif %}
         <input type="submit" value="{{ action }}" class="{{ 'btn-danger' if action == 'Delete' else '' }}">
     </form>
