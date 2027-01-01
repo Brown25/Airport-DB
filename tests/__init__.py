@@ -10,7 +10,8 @@ import manager_app
 from manager_app import (hash_password, parse_float, validate_airplane,
                          validate_employee, validate_model,
                          verify_password,
-                         validate_faa_test)
+                         validate_faa_test,
+                         validate_salary_raise)
 
 __all__ = [
     "DatabaseTestCase",
@@ -22,6 +23,7 @@ __all__ = [
     "validate_model",
     "verify_password",
     "validate_faa_test",
+    "validate_salary_raise",
 ]
 
 SCHEMA_FILE = Path(__file__).resolve().parents[1] / "create_database.sql"
