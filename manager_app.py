@@ -3,7 +3,7 @@ import pyodbc
 import hashlib
 import re
 from functools import wraps
-from flask import Flask, session, request, render_template, redirect, url_for
+from flask import Flask, session, request, render_template, redirect, url_for, flash
 
 # Define the DSN for the ODBC connection to the PostgreSQL database.
 # Each setting can be overridden with an environment variable (used by Docker and CLI).
@@ -208,6 +208,19 @@ def faa_test_exists(test_number):
 
 def count_faa_results(test_number):
     return count_rows("SELECT COUNT(*) FROM airport.test_event WHERE test_number=?", (test_number,))
+
+
+MAX_RAISE_PERCENT = 25
+
+
+def validate_salary_raise(form):
+    value = form.get('percentage', '').strip()
+    # Digits with an optional decimal point: rejects blank, negative, text, "nan" and "1e3"
+    if not re.fullmatch(r"\d+(\.\d*)?|\.\d+", value) or round(float(value), 2) <= 0:
+        return ["Percentage must be a number above 0"]
+    if float(value) > MAX_RAISE_PERCENT:
+        return [f"Percentage cannot be more than {MAX_RAISE_PERCENT}"]
+    return []
 
 
 def get_employees():
@@ -528,17 +541,25 @@ def expertise():
 @login_required
 def update_salaries():
     if request.method == 'POST':
-        percentage = parse_float(request.form['percentage'].strip())
-        if percentage is not None:
-            percentage = round(percentage, 2) / 100
-            cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-            # CAST: the ODBC driver sends the float as text, and PostgreSQL otherwise
-            # infers "integer" from "1 + ?" and rejects values like 0.1.
-            cur.execute("UPDATE airport.employee SET salary = salary * (1 + CAST(? AS NUMERIC))",
-                        (percentage,))
-            cnxn.commit()
-            cnxn.close()
-        return redirect(url_for('index'))
+        errors = validate_salary_raise(request.form)
+        if errors:
+            return render_template('salary.html', errors=errors)
+
+        percentage = round(float(request.form['percentage'].strip()), 2)
+        cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+        # CAST: the ODBC driver sends the float as text, and PostgreSQL otherwise
+        # infers "integer" from "1 + ?" and rejects values like 0.1.
+        cur.execute("UPDATE airport.employee SET salary = salary * (1 + CAST(? AS NUMERIC)) "
+                    "WHERE salary IS NOT NULL",
+                    (percentage / 100,))
+        count = cur.rowcount
+        cnxn.commit()
+        cnxn.close()
+
+        noun = "salary" if count == 1 else "salaries"
+        flash(f"Raised {count} {noun} by {percentage:g}%")
+        # Redirect so that a refresh can't apply the raise twice
+        return redirect(url_for('update_salaries'))
 
     return render_template('salary.html')
 
