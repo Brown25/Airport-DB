@@ -179,6 +179,37 @@ def model_dependents(model_number):
     return found
 
 
+def validate_faa_test(form, action):
+    errors = []
+    test_number = form.get('test_number', '').strip()
+    if not test_number:
+        errors.append("Test number is required")
+    elif not test_number.isdecimal() or int(test_number) > MAX_INTEGER:
+        errors.append("Test number must be a whole number")
+    # The Delete form has only the test number
+    if action == 'Delete':
+        return errors
+
+    if action == 'Add' and not form.get('name', '').strip():
+        errors.append("Name is required")
+
+    max_score = form.get('max_score', '').strip()
+    if not max_score:
+        if action == 'Add':
+            errors.append("Max score is required")
+    elif not max_score.isdecimal() or not 0 < int(max_score) <= MAX_INTEGER:
+        errors.append("Max score must be a whole number above 0")
+    return errors
+
+
+def faa_test_exists(test_number):
+    return row_exists("SELECT 1 FROM airport.faa_test WHERE test_number=?", (test_number,))
+
+
+def count_faa_results(test_number):
+    return count_rows("SELECT COUNT(*) FROM airport.test_event WHERE test_number=?", (test_number,))
+
+
 def get_employees():
     # 1. Connect to the database using pyodbc and DSN.
     # 2. Retrieve employees with their roles (Manager, Technician, ATC) or blank.
@@ -689,34 +720,52 @@ def airplane_delete():
     return airplanes_page('Delete')
 
 
+def faa_tests_page(action, errors=None):
+    return render_template('faa_tests.html',
+                           faa_tests=get_faa_tests(),
+                           action=action,
+                           errors=errors)
+
+
 @app.route('/faa_tests/add', methods=['GET', 'POST'])
 @login_required
 def faa_test_add():
     if request.method == 'POST':
-        test_number = request.form['test_number'].strip()
-        name = request.form['name'].strip()
-        max_score = parse_float(request.form['max_score'].strip())
+        test_number = request.form.get('test_number', '').strip()
 
+        errors = validate_faa_test(request.form, 'Add')
+        if not errors and faa_test_exists(test_number):
+            errors.append(f"Test {test_number} already exists")
+        if errors:
+            return faa_tests_page('Add', errors)
+
+        name = request.form['name'].strip()
+        max_score = parse_int(request.form['max_score'].strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("INSERT INTO airport.faa_test(test_number,name,max_score) VALUES(?,?,?)",
                     (test_number, name, max_score))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('faa_test_add'))
 
-    return render_template('faa_tests.html',
-                           faa_tests=get_faa_tests(),
-                           action="Add")
+    return faa_tests_page('Add')
 
 
 @app.route('/faa_tests/update', methods=['GET', 'POST'])
 @login_required
 def faa_test_update():
     if request.method == 'POST':
-        test_number = request.form['test_number'].strip()
-        name = request.form['name'].strip() or None
-        max_score = request.form['max_score'].strip() or None
-        max_score = parse_float(max_score) if max_score else None
+        test_number = request.form.get('test_number', '').strip()
 
+        errors = validate_faa_test(request.form, 'Update')
+        if not errors and not faa_test_exists(test_number):
+            errors.append(f"Test {test_number} not found")
+        if errors:
+            return faa_tests_page('Update', errors)
+
+        # A blank box means "leave this value as it is"
+        name = request.form.get('name', '').strip()
+        max_score = parse_int(request.form.get('max_score', '').strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         if name:
             cur.execute("UPDATE airport.faa_test SET name=? WHERE test_number=?",
@@ -726,27 +775,38 @@ def faa_test_update():
                         (max_score, test_number))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('faa_test_update'))
 
-    return render_template('faa_tests.html',
-                           faa_tests=get_faa_tests(),
-                           action="Update")
+    return faa_tests_page('Update')
 
 
 @app.route('/faa_tests/delete', methods=['GET', 'POST'])
 @login_required
 def faa_test_delete():
     if request.method == 'POST':
-        test_number = request.form['test_number'].strip()
+        test_number = request.form.get('test_number', '').strip()
+
+        errors = validate_faa_test(request.form, 'Delete')
+        if not errors:
+            if not faa_test_exists(test_number):
+                errors.append(f"Test {test_number} not found")
+            else:
+                results = count_faa_results(test_number)
+                if results:
+                    noun = "result" if results == 1 else "results"
+                    errors.append(f"Cannot delete test {test_number}: it has {results} {noun}")
+        if errors:
+            return faa_tests_page('Delete', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("DELETE FROM airport.faa_test WHERE test_number=?",
                     (test_number,))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('faa_test_delete'))
 
-    return render_template('faa_tests.html',
-                           faa_tests=get_faa_tests(),
-                           action="Delete")
+    return faa_tests_page('Delete')
+
 
 @app.route('/tests')
 @login_required

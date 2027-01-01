@@ -9,7 +9,8 @@ import pyodbc
 import manager_app
 from manager_app import (hash_password, parse_float, validate_airplane,
                          validate_employee, validate_model,
-                         verify_password)
+                         verify_password,
+                         validate_faa_test)
 
 __all__ = [
     "DatabaseTestCase",
@@ -20,6 +21,7 @@ __all__ = [
     "validate_employee",
     "validate_model",
     "verify_password",
+    "validate_faa_test",
 ]
 
 SCHEMA_FILE = Path(__file__).resolve().parents[1] / "create_database.sql"
