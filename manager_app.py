@@ -223,6 +223,28 @@ def validate_salary_raise(form):
     return []
 
 
+def validate_expertise(form):
+    errors = []
+    ssn = form.get('ssn', '').strip()
+    if not ssn.isdecimal() or len(ssn) != 9:
+        errors.append("SSN must be exactly 9 digits")
+    if not form.get('model_number', '').strip():
+        errors.append("Model is required")
+    # Anything other than "add" used to remove expertise
+    if form.get('action') not in ('add', 'remove'):
+        errors.append("Choose Add or Remove")
+    return errors
+
+
+def technician_exists(ssn):
+    return row_exists("SELECT 1 FROM airport.technician WHERE ssn=?", (ssn,))
+
+
+def expertise_exists(ssn, model_number):
+    return row_exists("SELECT 1 FROM airport.expert WHERE ssn=? AND model_number=?",
+                      (ssn, model_number))
+
+
 def get_employees():
     # 1. Connect to the database using pyodbc and DSN.
     # 2. Retrieve employees with their roles (Manager, Technician, ATC) or blank.
@@ -499,21 +521,8 @@ def employee_delete():
     return render_template('employees.html', employees=employees, action='Delete')
 
 
-@app.route('/expertise', methods=['GET', 'POST'])
-@login_required
-def expertise():
+def expertise_page(errors=None):
     cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-    if request.method == 'POST':
-        ssn = request.form['ssn'].strip()
-        model_number = request.form['model_number'].strip()
-        action = request.form['action']
-        if action == "add":
-            cur.execute("INSERT INTO airport.expert(ssn,model_number) VALUES(?,?)",
-                        (ssn, model_number))
-        else:
-            cur.execute("DELETE FROM airport.expert WHERE ssn=? AND model_number=?",
-                        (ssn, model_number))
-        cnxn.commit()
     # Fetch technicians + existing expertise
     cur.execute('''
       SELECT t.ssn, e.name,
@@ -522,19 +531,49 @@ def expertise():
       FROM airport.technician t
       JOIN airport.employee e ON e.ssn=t.ssn
     ''')
-    technicians = cur.fetchall()
-    # Fetch models for dropdown
-    cur.execute("SELECT model_number, capacity, weight FROM airport.airplane_model")
-    models = cur.fetchall()
+    technicians = [(t[0], t[1], t[2] or '') for t in cur.fetchall()]
     cnxn.close()
-    # Format for template
-    formatted_technicians = [
-        (t[0], t[1], t[2] or '') for t in technicians
-    ]
-
     return render_template('expertise.html',
-                           technicians=formatted_technicians,
-                           models=models)
+                           technicians=technicians,
+                           models=get_airplane_models(),
+                           errors=errors)
+
+
+@app.route('/expertise', methods=['GET', 'POST'])
+@login_required
+def expertise():
+    if request.method == 'POST':
+        ssn = request.form.get('ssn', '').strip()
+        model_number = request.form.get('model_number', '').strip()
+        action = request.form.get('action')
+
+        errors = validate_expertise(request.form)
+        if not errors:
+            exists = expertise_exists(ssn, model_number)
+            # A record saved for a non-technician can still be removed
+            if not technician_exists(ssn) and not (action == 'remove' and exists):
+                errors.append(f"Employee {ssn} is not a technician")
+            elif not model_exists(model_number):
+                errors.append(f"Model {model_number} does not exist")
+            elif action == 'add' and exists:
+                errors.append(f"{ssn} already has expertise in {model_number}")
+            elif action == 'remove' and not exists:
+                errors.append(f"{ssn} has no expertise in {model_number}")
+        if errors:
+            return expertise_page(errors)
+
+        cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+        if action == 'add':
+            cur.execute("INSERT INTO airport.expert(ssn,model_number) VALUES(?,?)",
+                        (ssn, model_number))
+        else:
+            cur.execute("DELETE FROM airport.expert WHERE ssn=? AND model_number=?",
+                        (ssn, model_number))
+        cnxn.commit()
+        cnxn.close()
+        return redirect(url_for('expertise'))
+
+    return expertise_page()
 
 
 @app.route('/update_salaries', methods=['GET', 'POST'])
