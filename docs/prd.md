@@ -30,6 +30,8 @@ A second goal sits beside the product one: the owner is building AirportDB to **
 - Native mobile apps.
 
 ## 5. Scope by epic
+Epics are not built in number order. The sprint table in [ROADMAP_EPICS.md](ROADMAP_EPICS.md) sets the order, and Spring Boot comes before JavaScript.
+
 | Epic | Outcome | Value to a user |
 |---|---|---|
 | 1. HTML + CSS | Shared layout, nav, consistent forms and tables, dashboard cards, phone layout | Easier to find and enter data |
@@ -57,7 +59,7 @@ One small feature per branch (GitFlow, ADR-0011). Each story is planned, approve
 | Risk | Mitigation |
 |---|---|
 | Scope is large for a solo learner | Small stories, each independently shippable; Epics 4 and 5 may shrink |
-| Epic 2 API mistakes are costly later (ADR-0009) | Write the contract down and test it with `curl` before Epic 3 |
+| Epic 2 API mistakes are costly later (ADR-0009) | Write the contract down at the start of Sprint 2 and check it with `curl` and Postman |
 | Two backends and two languages in production | Flask listens on localhost only; Spring Boot is the sole public API |
 | Secrets in code today | Move to environment variables; Epic 5 secret handling |
 | Open: token storage in the browser (memory vs cookie) | Decide in Epic 3 (see TSD section 5) |

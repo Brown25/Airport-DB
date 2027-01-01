@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 2: API contract and REST endpoints</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--text:#1f2937;--muted:#6b7280;--accent:#2563eb;--border:#d1d5db;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#60a5fa;--border:#374151;--warn:#fbbf24}}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);max-width:900px;margin:0 auto;padding:24px 16px;line-height:1.5}
+h1{font-size:1.5rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:28px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}
+p.sub,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:1rem}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.new{border:2px solid var(--accent)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+pre{overflow-x:auto;margin:0;font-size:.85em}
+a{color:var(--accent)}
+code{font-family:ui-monospace,monospace;font-size:.9em}
+ul{padding-left:20px;margin:6px 0}
+ul.check{list-style:none;padding-left:0}
+.q{border-left:4px solid var(--warn);border-radius:0}
+</style>
+</head>
+<body>
+
+<h1>Sprint 2: API contract and REST endpoints</h1>
+<p class="sub">AirportDB &middot; Stories 3.1 to 3.3 &middot; 29 points, not counting tests &middot; Needs the Sprint 1 business rules (<a href="sprint1-plan.html">Sprint 1</a>)</p>
+
+<h2>Goal</h2>
+<p>Every area of the app is available as a JSON API in Java, protected by login and roles. The Flask pages keep working the whole time.</p>
+
+<h2>How it fits together</h2>
+<div class="flow">
+  <div class="box">Browser<br><span class="muted">Flask pages, as today</span></div>&rarr;
+  <div class="box">Flask</div>&rarr;
+  <div class="box">PostgreSQL<br><span class="muted">airport schema</span></div>
+</div>
+<div class="flow" style="margin-top:8px">
+  <div class="box">curl, Postman<br><span class="muted">JS pages in Sprint 3</span></div>&rarr;
+  <div class="box new">Spring Boot<br><span class="muted">new: /api/...</span></div>&rarr;
+  <div class="box">PostgreSQL<br><span class="muted">same database</span></div>
+</div>
+
+<h2>Architecture</h2>
+<p>REST is the style of API: URLs for things, HTTP methods for actions, JSON for data. <b>Spring Boot</b> is the Java framework that receives the requests and sends the responses, so you don't build that part yourself.</p>
+<div class="card"><pre>
+HTTP request (JSON)
+   |
+Security filter   who are you, and may you do this?     401 / 403
+   |
+Controller        maps URL + method, reads the JSON     400
+   |
+Service           business rules from Sprint 1          400 / 404 / 409
+   |
+Repository        database reads and writes
+   |
+PostgreSQL
+
+The response travels back up: object -> JSON + status code
+</pre></div>
+
+<h2>Validating JSON</h2>
+<div class="wrap"><table>
+  <tr><th>Check</th><th>Where</th><th>Example</th></tr>
+  <tr><td>Is it readable JSON with the right types?</td><td>Spring, automatically</td><td><code>"capacity": "abc"</code> gives 400</td></tr>
+  <tr><td>Are required fields present?</td><td><code>@Valid</code> on the request class</td><td>no <code>regNumber</code> gives 400</td></tr>
+  <tr><td>Is the value allowed?</td><td>Service, using the Sprint 1 rules</td><td>SSN not 9 digits gives 400</td></tr>
+  <tr><td>Does it clash with stored data?</td><td>Service and database</td><td>duplicate gives 409</td></tr>
+</table></div>
+<div class="card" style="margin-top:12px"><pre>
+POST /api/airplanes
+{ "regNumber": "N123AB", "modelNumber": "737" }
+
+201 Created
+{ "regNumber": "N123AB", "modelNumber": "737" }
+
+409 Conflict
+{ "error": "Airplane N123AB is already registered" }
+</pre></div>
+
+<h2>How endpoint code is organised</h2>
+<div class="card"><pre>
+backend/src/main/java/.../airport/
+  employee/
+    EmployeeController     routes
+    EmployeeService        rules (Sprint 1)
+    EmployeeRepository     database
+    Employee               table mapping
+    EmployeeRequest        JSON in
+    EmployeeResponse       JSON out (no password)
+  airplane/  model/  faatest/  expertise/     same shape
+  security/                login, JWT, roles
+  common/                  one error handler, error shape
+</pre></div>
+
+<h2>Testing</h2>
+<div class="flow">
+  <div class="box new">JUnit<br><span class="muted">unit: rules, no server</span></div>&rarr;
+  <div class="box new">curl<br><span class="muted">try one route by hand</span></div>&rarr;
+  <div class="box new">Postman<br><span class="muted">functional: real requests</span></div>&rarr;
+  <div class="box new">Regression run<br><span class="muted">all of it, after every change</span></div>
+</div>
+<div class="wrap" style="margin-top:12px">
+<table>
+  <tr><th>Layer</th><th>What it checks</th><th>Runs with</th></tr>
+  <tr><td>Unit (JUnit)</td><td>Validation and business rules in each service</td><td><code>./mvnw test</code></td></tr>
+  <tr><td>Functional (Postman)</td><td>Every route: success, 400, 404, 409, 401, 403</td><td>Postman, or <code>newman run</code> from the terminal</td></tr>
+  <tr><td>Regression</td><td>Both of the above together</td><td>GitHub Actions, on every pull request</td></tr>
+</table>
+</div>
+<div class="card" style="margin-top:12px">
+  <ul>
+    <li>Save the Postman collection and environment in <code>backend/postman/</code>, with no real passwords or tokens in them</li>
+    <li>Run functional tests against a separate test database with fake data, never your real one</li>
+    <li>Each test creates the records it needs and removes them, so a second run also passes</li>
+    <li>GitHub Actions runs the same two commands on every pull request, starting with the first one</li>
+  </ul>
+</div>
+
+<h2>What happens to the existing apps</h2>
+<div class="wrap"><table>
+  <tr><th></th><th><code>manager_app.py</code> (Flask)</th><th><code>AirplaneTestApp.java</code> (desktop)</th></tr>
+  <tr><td><b>This sprint</b></td><td>Keeps running and serving its pages. It does not call the API.</td><td>Keeps running. It still writes to the database directly, skipping the API rules.</td></tr>
+  <tr><td><b>Shared</b></td><td>Same <code>airport</code> database as Spring Boot</td><td>Same <code>airport</code> database as Spring Boot</td></tr>
+  <tr><td><b>Watch out</b></td><td>Login expects SHA-256; BCrypt or a new employee ID would break it</td><td>Login expects SHA-256; BCrypt or a new employee ID would break it</td></tr>
+  <tr><td><b>Later</b></td><td>Sprint 3: JS pages call Spring Boot. Sprint 4: React replaces them. Any Flask left is the ATC and reports service.</td><td>Sprint 4: React technician page replaces it, then it is deleted (Story 4.3)</td></tr>
+</table></div>
+<p class="muted">Do not delete either one in this sprint. Each goes only after its replacement works.</p>
+
+<h2>Order of work</h2>
+
+<div class="card">
+  <h3>Step 0: write the API contract (<code>docs/API.md</code>)</h3>
+  <ul class="check">
+    <li><input type="checkbox"> Routes, JSON fields and an example request and response for each</li>
+    <li><input type="checkbox"> Errors: 400 invalid input, 404 not found, 409 duplicate or in use, shaped <code>{"error": "..."}</code></li>
+    <li><input type="checkbox"> Passwords are never returned; dates and durations are ISO strings</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Story 3.1: project and employees API (8 points)</h3>
+  <ul class="check">
+    <li><input type="checkbox"> Add Web, Data JPA, PostgreSQL, Validation and Actuator to the Sprint 1 project</li>
+    <li><input type="checkbox"> Connect to the <code>airport</code> database with <code>ddl-auto=validate</code></li>
+    <li><input type="checkbox"> <code>Employee</code> entity, repository and controller</li>
+    <li><input type="checkbox"> Validation and one error handler for the whole API</li>
+    <li><input type="checkbox"> JUnit tests for the new employee code</li>
+    <li><input type="checkbox"> Postman requests with checks for every employee route</li>
+  </ul>
+  <b>Done when</b>
+  <ul>
+    <li><code>/actuator/health</code> returns <code>UP</code>, including the database</li>
+    <li><code>curl</code> checks return the status codes in the contract</li>
+    <li>Flask still works as before</li>
+    <li>JUnit and the Postman collection pass</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>CI: add the Postman run to the Sprint 1 workflow</h3>
+  <ul class="check">
+    <li><input type="checkbox"> Start a throwaway PostgreSQL, loaded with <code>create_database.sql</code> and fake test data</li>
+    <li><input type="checkbox"> Start Spring Boot, then run the Postman collection with Newman</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Grow <code>bin/run.sh</code></h3>
+  <ul class="check">
+    <li><input type="checkbox"> Start a separate test database, build and run JUnit</li>
+    <li><input type="checkbox"> Start Spring Boot, wait for <code>/actuator/health</code>, run Postman with Newman</li>
+    <li><input type="checkbox"> Always stop the server on exit; a test-only mode for GitHub Actions</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Story 3.2: the other resources (13 points, one branch each)</h3>
+  <ul class="check">
+    <li><input type="checkbox"> 3.2a airplane models</li>
+    <li><input type="checkbox"> 3.2b airplanes</li>
+    <li><input type="checkbox"> 3.2c FAA tests</li>
+    <li><input type="checkbox"> 3.2d expertise and salary raise</li>
+    <li><input type="checkbox"> 3.2e airworthiness tests</li>
+    <li><input type="checkbox"> Each branch adds its own JUnit tests and Postman folder</li>
+  </ul>
+  <b>Done when</b>
+  <ul>
+    <li>Every route in the contract passes its Postman checks, and earlier ones still pass</li>
+    <li>Deleting a model that airplanes use returns 409 with a clear message</li>
+    <li>Stored procedures are called from Spring where they match the rule</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Story 3.3: JWT login and roles (8 points)</h3>
+  <ul class="check">
+    <li><input type="checkbox"> Spring Security and <code>POST /api/auth/login</code>, token expires after 1 hour</li>
+    <li><input type="checkbox"> Roles from the <code>manager</code>, <code>technician</code> and <code>atc</code> tables</li>
+    <li><input type="checkbox"> Move to BCrypt, re-hashing each password at next login</li>
+    <li><input type="checkbox"> Signing key from an environment variable, never committed</li>
+    <li><input type="checkbox"> JUnit tests for password checking and role rules</li>
+    <li><input type="checkbox"> Postman logs in as each role and checks 401 and 403</li>
+  </ul>
+  <b>Done when</b>
+  <ul>
+    <li>No token, an expired token or a changed token returns 401</li>
+    <li>A technician gets 403 on employees but can record a test</li>
+    <li>A password hash starts with <code>$2</code> after that user logs in</li>
+  </ul>
+  <p class="muted">Watch out: Flask and the Swing app read the same password column and expect SHA-256. Once a hash becomes BCrypt, that user can't log in to either, unless they learn BCrypt too.</p>
+</div>
+
+<h2>Routes</h2>
+<div class="wrap">
+<table>
+  <tr><th>Route</th><th>Methods</th><th>Who</th></tr>
+  <tr><td><code>/api/auth/login</code></td><td>POST</td><td>anyone</td></tr>
+  <tr><td><code>/api/employees</code></td><td>GET, POST, PUT, DELETE</td><td>manager</td></tr>
+  <tr><td><code>/api/models</code></td><td>GET, POST, PUT, DELETE</td><td>manager</td></tr>
+  <tr><td><code>/api/airplanes</code></td><td>GET, POST, PUT, DELETE</td><td>manager</td></tr>
+  <tr><td><code>/api/faa-tests</code></td><td>GET, POST, PUT, DELETE</td><td>manager</td></tr>
+  <tr><td><code>/api/expertise</code></td><td>GET, POST, DELETE</td><td>manager</td></tr>
+  <tr><td><code>/api/salaries/raise</code></td><td>POST</td><td>manager</td></tr>
+  <tr><td><code>/api/airworthiness-tests</code></td><td>GET</td><td>manager</td></tr>
+  <tr><td><code>/api/airworthiness-tests</code></td><td>POST (needed by 3.3)</td><td>technician</td></tr>
+</table>
+</div>
+
+<h2>Decide before you code</h2>
+<div class="card q">
+  <ul>
+    <li><b>Employee ID or SSN in the API?</b> <code>/api/employees/&lt;ssn&gt;</code> puts SSNs in URLs. Changing it later is harder.</li>
+    <li><b>Salary raise:</b> the app raises everyone by a percentage, but <code>raise_salary</code> adds an amount to one person.</li>
+    <li><b>ATC scheduler:</b> it lives on the <code>atc-feature</code> branch. Bring it in now, or leave it for later?</li>
+    <li><b>Passwords:</b> move to BCrypt in this sprint, or after Flask and Swing are retired?</li>
+  </ul>
+</div>
+
+<h2>What you can claim when it's done</h2>
+<ul>
+  <li>Built a REST API in Java and Spring Boot on PostgreSQL</li>
+  <li>Added role-based access control with JWT and BCrypt password hashing</li>
+  <li>Wrote a Postman functional regression suite covering [N] API routes</li>
+</ul>
+
+</body>
+</html>
