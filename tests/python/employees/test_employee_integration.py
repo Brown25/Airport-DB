@@ -1,64 +1,15 @@
-"""Integration tests: the employee routes against a real PostgreSQL database.
-
-Each run creates its own database, loads create_database.sql and drops it at the
-end, so your data is never touched. Needs psql, and a DB_USER allowed to create
-databases. DB_HOST, DB_PORT, DB_USER and DB_PASSWORD work as they do in the app.
-"""
-import os
-import subprocess
+"""Integration tests: the employee routes against a real PostgreSQL database."""
 import unittest
-from pathlib import Path
 
-import pyodbc
+from tests import DatabaseTestCase, manager_app as app_module
 
-from tests import manager_app as app_module
-
-SCHEMA_FILE = Path(__file__).resolve().parents[3] / "create_database.sql"
-TEST_DB = f"airport_test_{os.getpid()}"
 SSN = "123456789"
 
 
-def psql(database, *args, search_path=None):
-    env = {**os.environ, "PGPASSWORD": app_module.DB_PASSWORD}
-    if search_path:
-        env["PGOPTIONS"] = f"-c search_path={search_path}"
-    subprocess.run(
-        ["psql", "-q", "-v", "ON_ERROR_STOP=1", "-h", app_module.DB_HOST,
-         "-p", app_module.DB_PORT, "-U", app_module.DB_USER, "-d", database, *args],
-        env=env, check=True, capture_output=True,
-    )
-
-
-class EmployeeRoutesTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        psql("postgres", "-c", f"CREATE DATABASE {TEST_DB}")
-        cls.addClassCleanup(psql, "postgres", "-c", f"DROP DATABASE {TEST_DB} WITH (FORCE)")
-        psql(TEST_DB, "-c", "CREATE SCHEMA airport")
-        psql(TEST_DB, "-f", str(SCHEMA_FILE), search_path="airport")
-
-        original_dsn = app_module.DSN
-        app_module.DSN = original_dsn.replace(
-            f"DATABASE={app_module.DB_NAME};", f"DATABASE={TEST_DB};")
-        cls.addClassCleanup(setattr, app_module, "DSN", original_dsn)
-        app_module.app.config["TESTING"] = True
-
+class EmployeeRoutesTest(DatabaseTestCase):
     def setUp(self):
+        super().setUp()
         self.query("DELETE FROM airport.employee")
-        self.client = app_module.app.test_client()
-        with self.client.session_transaction() as session:
-            session["username"] = "999999999"
-
-    def query(self, sql):
-        cnxn = pyodbc.connect(app_module.DSN)
-        try:
-            cur = cnxn.cursor()
-            cur.execute(sql)
-            rows = [tuple(row) for row in cur.fetchall()] if cur.description else []
-            cnxn.commit()
-            return rows
-        finally:
-            cnxn.close()
 
     def post(self, action, **fields):
         form = {"ssn": SSN, "name": "", "password": "", "address": "",
