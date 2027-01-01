@@ -133,12 +133,50 @@ def model_exists(model_number):
     return row_exists("SELECT 1 FROM airport.airplane_model WHERE model_number=?", (model_number,))
 
 
-def count_test_results(reg_number):
+def count_rows(sql, params):
     cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-    cur.execute("SELECT COUNT(*) FROM airport.test_event WHERE reg_number=?", (reg_number,))
+    cur.execute(sql, params)
     count = cur.fetchone()[0]
     cnxn.close()
     return count
+
+
+def count_test_results(reg_number):
+    return count_rows("SELECT COUNT(*) FROM airport.test_event WHERE reg_number=?", (reg_number,))
+
+
+MAX_INTEGER = 2147483647  # the largest value a PostgreSQL INTEGER column holds
+
+
+def validate_model(form, action):
+    errors = []
+    if not form.get('model_number', '').strip():
+        errors.append("Model number is required")
+    # The Delete form has only the model number
+    if action == 'Delete':
+        return errors
+
+    for field, label in [('capacity', 'Capacity'), ('weight', 'Weight')]:
+        value = form.get(field, '').strip()
+        if not value:
+            if action == 'Add':
+                errors.append(f"{label} is required")
+        elif not value.isdecimal():
+            errors.append(f"{label} must be a whole number, 0 or more")
+        elif int(value) > MAX_INTEGER:
+            errors.append(f"{label} is too large")
+    return errors
+
+
+def model_dependents(model_number):
+    """Describe the records that block deleting a model, such as ['2 airplanes']."""
+    found = []
+    for table, noun in [('airplane', 'airplane'), ('expert', 'expert')]:
+        count = count_rows(f"SELECT COUNT(*) FROM airport.{table} WHERE model_number=?",
+                           (model_number,))
+        if count:
+            found.append(f"{count} {noun}" if count == 1 else f"{count} {noun}s")
+    return found
 
 
 def get_employees():
@@ -474,14 +512,27 @@ def update_salaries():
     return render_template('salary.html')
 
 
+def models_page(action, errors=None):
+    return render_template('models.html',
+                           models=get_airplane_models(),
+                           action=action,
+                           errors=errors)
+
+
 @app.route('/models/add', methods=['GET', 'POST'])
 @login_required
 def model_add():
     if request.method == 'POST':
-        model_number = request.form['model_number'].strip()
-        capacity = parse_int(request.form['capacity'].strip())
-        weight = parse_float(request.form['weight'].strip())
+        model_number = request.form.get('model_number', '').strip()
 
+        errors = validate_model(request.form, 'Add')
+        if not errors and model_exists(model_number):
+            errors.append(f"Model {model_number} already exists")
+        if errors:
+            return models_page('Add', errors)
+
+        capacity = parse_int(request.form['capacity'].strip())
+        weight = parse_int(request.form['weight'].strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute(
             "INSERT INTO airport.airplane_model(model_number,capacity,weight) VALUES(?,?,?)",
@@ -489,22 +540,26 @@ def model_add():
         )
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('model_add'))
 
-    return render_template('models.html',
-                           models=get_airplane_models(),
-                           action="Add")
+    return models_page('Add')
 
 
 @app.route('/models/update', methods=['GET', 'POST'])
 @login_required
 def model_update():
     if request.method == 'POST':
-        model_number = request.form['model_number'].strip()
-        capacity = request.form['capacity'].strip() or None
-        weight = request.form['weight'].strip() or None
-        capacity = parse_int(capacity) if capacity else None
-        weight = parse_float(weight) if weight else None
+        model_number = request.form.get('model_number', '').strip()
 
+        errors = validate_model(request.form, 'Update')
+        if not errors and not model_exists(model_number):
+            errors.append(f"Model {model_number} not found")
+        if errors:
+            return models_page('Update', errors)
+
+        # A blank box means "leave this value as it is"
+        capacity = parse_int(request.form.get('capacity', '').strip())
+        weight = parse_int(request.form.get('weight', '').strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         if capacity is not None:
             cur.execute("UPDATE airport.airplane_model SET capacity=? WHERE model_number=?",
@@ -514,26 +569,36 @@ def model_update():
                         (weight, model_number))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('model_update'))
 
-    return render_template('models.html',
-                           models=get_airplane_models(),
-                           action="Update")
+    return models_page('Update')
+
 
 @app.route('/models/delete', methods=['GET', 'POST'])
 @login_required
 def model_delete():
     if request.method == 'POST':
-        model_number = request.form['model_number'].strip()
+        model_number = request.form.get('model_number', '').strip()
+
+        errors = validate_model(request.form, 'Delete')
+        if not errors:
+            if not model_exists(model_number):
+                errors.append(f"Model {model_number} not found")
+            else:
+                dependents = model_dependents(model_number)
+                if dependents:
+                    errors.append(f"Cannot delete {model_number}: it has {' and '.join(dependents)}")
+        if errors:
+            return models_page('Delete', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("DELETE FROM airport.airplane_model WHERE model_number=?",
                     (model_number,))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('model_delete'))
 
-    return render_template('models.html',
-                           models=get_airplane_models(),
-                           action="Delete")
+    return models_page('Delete')
 
 
 def airplanes_page(action, errors=None):
