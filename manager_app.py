@@ -105,6 +105,42 @@ def employee_exists(ssn):
     # 4. Return True or False
     return row_returned
 
+def validate_airplane(form, action):
+    errors = []
+    if not form.get('reg_number', '').strip():
+        errors.append("Registration number is required")
+    # The Delete form has no model field
+    if action != 'Delete' and not form.get('model_number', '').strip():
+        errors.append("Model is required")
+    return errors
+
+
+def row_exists(sql, params):
+    # connects to the db using the settings in DSN,
+    #then creates a cursor an object used to send SQL commands the DSN db
+    cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+    cur.execute(sql, params)
+    found = cur.fetchone() is not None
+    cnxn.close()
+    return found
+
+
+def airplane_exists(reg_number):
+    return row_exists("SELECT 1 FROM airport.airplane WHERE reg_number=?", (reg_number,))
+
+
+def model_exists(model_number):
+    return row_exists("SELECT 1 FROM airport.airplane_model WHERE model_number=?", (model_number,))
+
+
+def count_test_results(reg_number):
+    cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+    cur.execute("SELECT COUNT(*) FROM airport.test_event WHERE reg_number=?", (reg_number,))
+    count = cur.fetchone()[0]
+    cnxn.close()
+    return count
+
+
 def get_employees():
     # 1. Connect to the database using pyodbc and DSN.
     # 2. Retrieve employees with their roles (Manager, Technician, ATC) or blank.
@@ -500,64 +536,92 @@ def model_delete():
                            action="Delete")
 
 
+def airplanes_page(action, errors=None):
+    return render_template('airplanes.html',
+                           airplanes=get_airplanes(),
+                           models=get_airplane_models(),
+                           action=action,
+                           errors=errors)
+
+
 @app.route('/airplanes/add', methods=['GET', 'POST'])
 @login_required
 def airplane_add():
     if request.method == 'POST':
-        reg_number = request.form['reg_number'].strip()
-        model_number = request.form['model_number'].strip()
-        cnxn = pyodbc.connect(DSN)
-        cur = cnxn.cursor()
-        # Check if reg_number already exists
-        cur.execute("SELECT 1 FROM airport.airplane WHERE reg_number=?", (reg_number,))
-        if not cur.fetchone():
-            cur.execute("INSERT INTO airport.airplane(reg_number,model_number) VALUES(?,?)",
-                        (reg_number, model_number))
-            cnxn.commit()
-        else:
-            print(f"Registration number {reg_number} already exists. Skipping insert.")
-        cnxn.close()
+        reg_number = request.form.get('reg_number', '').strip()
+        model_number = request.form.get('model_number', '').strip()
 
-    return render_template('airplanes.html',
-                           airplanes=get_airplanes(),
-                           models=get_airplane_models(),
-                           action="Add")
+        errors = validate_airplane(request.form, 'Add')
+        if not errors:
+            if airplane_exists(reg_number):
+                errors.append(f"Airplane {reg_number} already exists")
+            if not model_exists(model_number):
+                errors.append(f"Model {model_number} does not exist")
+        if errors:
+            return airplanes_page('Add', errors)
+
+        cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+        cur.execute("INSERT INTO airport.airplane(reg_number,model_number) VALUES(?,?)",
+                    (reg_number, model_number))
+        cnxn.commit()
+        cnxn.close()
+        return redirect(url_for('airplane_add'))
+
+    return airplanes_page('Add')
 
 
 @app.route('/airplanes/update', methods=['GET', 'POST'])
 @login_required
 def airplane_update():
     if request.method == 'POST':
-        reg_number = request.form['reg_number'].strip()
-        model_number = request.form['model_number'].strip()
+        reg_number = request.form.get('reg_number', '').strip()
+        model_number = request.form.get('model_number', '').strip()
+
+        errors = validate_airplane(request.form, 'Update')
+        if not errors:
+            if not airplane_exists(reg_number):
+                errors.append(f"Airplane {reg_number} not found")
+            if not model_exists(model_number):
+                errors.append(f"Model {model_number} does not exist")
+        if errors:
+            return airplanes_page('Update', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("UPDATE airport.airplane SET model_number=? WHERE reg_number=?",
                     (model_number, reg_number))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('airplane_update'))
 
-    return render_template('airplanes.html',
-                           airplanes=get_airplanes(),
-                           models=get_airplane_models(),
-                           action="Update")
+    return airplanes_page('Update')
 
 
 @app.route('/airplanes/delete', methods=['GET', 'POST'])
 @login_required
 def airplane_delete():
     if request.method == 'POST':
-        reg_number = request.form['reg_number'].strip()
+        reg_number = request.form.get('reg_number', '').strip()
+
+        errors = validate_airplane(request.form, 'Delete')
+        if not errors:
+            if not airplane_exists(reg_number):
+                errors.append(f"Airplane {reg_number} not found")
+            else:
+                results = count_test_results(reg_number)
+                if results:
+                    noun = "test result" if results == 1 else "test results"
+                    errors.append(f"Cannot delete {reg_number}: it has {results} {noun}")
+        if errors:
+            return airplanes_page('Delete', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("DELETE FROM airport.airplane WHERE reg_number=?",
                     (reg_number,))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('airplane_delete'))
 
-    return render_template('airplanes.html',
-                           airplanes=get_airplanes(),
-                           action="Delete")
+    return airplanes_page('Delete')
 
 
 @app.route('/faa_tests/add', methods=['GET', 'POST'])
