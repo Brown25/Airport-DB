@@ -22,14 +22,19 @@
         </table>
     </div>
 
+    {% if errors %}
+    <ul class="errors">
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+    {% endif %}
     <form method="POST">
         <label for="test_number">Test Number *</label>
-        <input type="text" id="test_number" name="test_number" required>
+        <input type="text" id="test_number" name="test_number" required value="{{ request.form.get('test_number', '') }}">
         {% if action != 'Delete' %}
         <label for="name">Name</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" value="{{ request.form.get('name', '') }}">
         <label for="max_score">Max Score</label>
-        <input type="text" id="max_score" name="max_score">
+        <input type="text" id="max_score" name="max_score" value="{{ request.form.get('max_score', '') }}">
         {% endif %}
 
         <input type="submit" value="{{ action }}" class="{{ 'btn-danger' if action == 'Delete' else '' }}">

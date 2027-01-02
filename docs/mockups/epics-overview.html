@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirportDB: next epics and resume</title>
+<style>
+:root {
+  --bg: #f3f5f9; --card: #fff; --text: #1f2937; --muted: #5b6472; --border: #d1d5db;
+  --accent: #1d4ed8; --soft: #e8effc;
+  --ok: #166534; --ok-bg: #dcfce7; --warn: #854d0e; --warn-bg: #fef3c7; --bad: #b91c1c; --bad-bg: #fee2e2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; background: var(--bg); color: var(--text); }
+header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 24px; position: sticky; top: 0; z-index: 2; }
+header strong { display: block; margin-bottom: 8px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { padding: 6px 12px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: .92rem; }
+nav a:hover { background: var(--bg); }
+nav a[aria-current] { background: var(--accent); color: #fff; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 24px 60px; }
+.page[hidden] { display: none; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 32px 0 10px; }
+h3 { font-size: 1rem; margin: 0 0 6px; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 68ch; margin: 0 0 20px; }
+p, li { max-width: 72ch; }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.grid a.box { color: inherit; text-decoration: none; }
+.grid a.box:hover { border-color: var(--accent); }
+.grid p { margin: 0; color: var(--muted); }
+.wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: .88rem; color: var(--muted); }
+.tag { display: inline-block; padding: 1px 9px; border-radius: 6px; font-size: .88rem; white-space: nowrap; }
+.ok { background: var(--ok-bg); color: var(--ok); } .warn { background: var(--warn-bg); color: var(--warn); }
+.bad { background: var(--bad-bg); color: var(--bad); } .info { background: var(--soft); color: var(--accent); }
+button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.quiet { background: var(--card); color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #93b4f8; outline-offset: 2px; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flow span:not(.arrow) { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; }
+.arrow { color: var(--muted); }
+.lane { display: grid; grid-template-columns: 84px repeat(12, minmax(34px, 1fr)); gap: 4px; margin-bottom: 6px; align-items: center; min-width: 560px; font-size: .9rem; }
+.lane .tag { border-radius: 4px; padding: 5px 8px; overflow: hidden; text-overflow: ellipsis; }
+.scroll { overflow-x: auto; }
+input[type=range] { width: 100%; }
+svg text { font: 13px system-ui, sans-serif; fill: var(--text); }
+.resume li { margin-bottom: 10px; }
+.x { color: #166534; font-weight: 600; } .y { color: #1d4ed8; font-weight: 600; } .z { color: #7c2d12; }
+.blank { background: #fde68a; color: #1f2937; padding: 0 5px; border-radius: 4px; font-weight: 600; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 14px; }
+.role { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; }
+@media (max-width: 700px) { header { position: static; padding: 12px 16px; } main { padding: 20px 16px 48px; } }
+@media print { header { display: none; } .page[hidden] { display: block; } .page { break-after: page; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>AirportDB: mission planning and fleet readiness</strong>
+  <nav aria-label="Pages">
+    <a href="#overview">Overview</a>
+    <a href="#readiness">6. Readiness</a>
+    <a href="#maintenance">7. Maintenance</a>
+    <a href="#planner">8. Planner</a>
+    <a href="#approval">9. Go/no-go</a>
+    <a href="#audit">10. Audit and access</a>
+    <a href="#resume">Resume</a>
+  </nav>
+</header>
+<main>
+
+<section class="page" id="overview">
+  <h1>Can this mission go, and who approved it?</h1>
+  <p class="lead">Five proposed epics turn AirportDB from a records app into a system that enforces real rules. They are numbered 6 to 10 and start in Sprint 6, after the Java, API, JavaScript, React and shipping work.</p>
+
+  <div class="grid">
+    <a class="box" href="#readiness"><h3>6. Fleet readiness</h3><p>See which planes can fly, and why the others can't.</p></a>
+    <a class="box" href="#maintenance"><h3>7. Maintenance work orders</h3><p>Turn a failed test into a tracked repair and inspection.</p></a>
+    <a class="box" href="#planner"><h3>8. Mission planner</h3><p>Schedule planes, crews and runways without conflicts. The flagship.</p></a>
+    <a class="box" href="#approval"><h3>9. Go/no-go approval</h3><p>Three people sign off, and a grounded plane cancels it.</p></a>
+    <a class="box" href="#audit"><h3>10. Audit and access control</h3><p>Know who changed what, and limit what each role can do.</p></a>
+    <a class="box" href="#resume"><h3>Resume: now and after</h3><p>How your project entry changes when this is built.</p></a>
+  </div>
+
+  <h2>The demo that connects them</h2>
+  <div class="flow">
+    <span>Plane fails a test</span><b class="arrow">→</b>
+    <span>It is grounded</span><b class="arrow">→</b>
+    <span>Mission loses approval</span><b class="arrow">→</b>
+    <span>Planner swaps the plane</span><b class="arrow">→</b>
+    <span>Mission is re-approved</span>
+  </div>
+
+  <h2>Sprint order</h2>
+  <div class="wrap"><table>
+    <tr><th>Sprint</th><th>Work</th><th>Stories</th><th>What it gives you</th></tr>
+    <tr><td>Now</td><td>Finish form validation</td><td>1.4</td><td>One agreed set of rules, which Sprint 1 rewrites in Java</td></tr>
+    <tr><td>1</td><td>Core business logic in Java, with JUnit, JaCoCo and GitHub Actions</td><td>3.0, first part of 5.2</td><td>Tested rules, checked on every pull request</td></tr>
+    <tr><td>2</td><td>API contract and Spring Boot endpoints, JWT, Postman</td><td>3.1 to 3.3</td><td>Where the new rules live, plus login and roles</td></tr>
+    <tr><td>3</td><td>JavaScript and AJAX pages on the Spring Boot API</td><td>2.1 to 2.3</td><td>Pages that update without reloading</td></tr>
+    <tr><td>4</td><td>React and Material UI</td><td>4.1 to 4.3</td><td>The base for the board, timeline and approval screens</td></tr>
+    <tr><td>5</td><td>Ship it: packaging, AWS, HTTPS</td><td>rest of 5.2, 5.3</td><td>A live link</td></tr>
+    <tr><td>6</td><td><a href="#readiness">Fleet readiness</a> and <a href="#audit">audit log</a></td><td>6, 10.1</td><td>Plane status, and a record of every change from here on</td></tr>
+    <tr><td>7</td><td><a href="#maintenance">Maintenance work orders</a></td><td>7</td><td>Repairs and inspections</td></tr>
+    <tr><td>8</td><td><a href="#planner">Mission planner</a></td><td>8</td><td>Missions, crews and runways</td></tr>
+    <tr><td>9</td><td><a href="#approval">Go/no-go</a> and <a href="#audit">access control</a></td><td>9, 10.2 to 10.4</td><td>Approvals and security</td></tr>
+  </table></div>
+  <p>Epics keep their numbers because the tickets use them.</p>
+
+  <h2>How it stays separate from OrbitalWatch</h2>
+  <div class="wrap"><table>
+    <tr><th></th><th>AirportDB</th><th>OrbitalWatch</th></tr>
+    <tr><td>Hard part</td><td>Rules, workflows, permissions</td><td>Signals, binary data, streaming</td></tr>
+    <tr><td>Main skills</td><td>Java, React, SQL, security</td><td>C++, Python, Linux, hardware</td></tr>
+  </table></div>
+</section>
+
+<section class="page" id="readiness" hidden>
+  <h1>Epic 6: Fleet readiness</h1>
+  <p class="lead">One board that shows whether each plane can fly, with the reason next to it.</p>
+  <h2>Mockup</h2>
+  <div class="wrap"><table>
+    <tr><th>Plane</th><th>Model</th><th>Status</th><th>Reason</th></tr>
+    <tr><td>N101</td><td>B737</td><td><span class="tag ok">Ready</span></td><td>Scored 92 of 100 on its latest test</td></tr>
+    <tr><td>N202</td><td>A320</td><td><span class="tag warn">At risk</span></td><td>Next test due in 3 days</td></tr>
+    <tr><td>N404</td><td>B737</td><td><span class="tag bad">Grounded</span></td><td>Scored 61 of 100. The pass mark is 70</td></tr>
+  </table></div>
+  <h2>Stories</h2>
+  <ul>
+    <li><b>6.1 Status rule:</b> as a manager, I can see each plane's status so that I never plan around a grounded one.</li>
+    <li><b>6.2 Board:</b> as a manager, I can filter by status and model so that I find problems fast.</li>
+    <li><b>6.3 Due dates:</b> as a manager, I can see tests that are due soon so that planes aren't grounded by surprise.</li>
+  </ul>
+  <h2>Done when</h2>
+  <ul>
+    <li>A score of 70 out of 100 is ready, and 69 is grounded.</li>
+    <li>A plane with no test on record is grounded.</li>
+    <li>Every status shows its reason.</li>
+  </ul>
+  <h2>Builds on</h2>
+  <p>Your <code>test_event</code> table, and the <code>airworthiness_status</code> view on your <code>atc-feature</code> branch. "Due soon" needs a new column for how often each test repeats.</p>
+  <h2>What you learn</h2>
+  <p>SQL views, a Spring service with one clear rule, and a filterable React table.</p>
+</section>
+
+<section class="page" id="maintenance" hidden>
+  <h1>Epic 7: Maintenance work orders</h1>
+  <p class="lead">A failed test opens a job. The plane stays grounded until someone repairs it, a different person inspects it, and it passes a new test.</p>
+  <h2>Mockup</h2>
+  <div class="box">
+    <h3>Work order 88: N404, failed engine test</h3>
+    <div class="flow" style="margin:12px 0">
+      <span>Open</span><b class="arrow">→</b><span>Assigned</span><b class="arrow">→</b><span>Repaired</span><b class="arrow">→</b>
+      <span style="border-color:var(--accent);color:var(--accent)">Awaiting inspection</span><b class="arrow">→</b><span>Closed</span>
+    </div>
+    <p>Repaired by: Tom Tech</p>
+    <p><span class="tag bad">Blocked</span> Tom Tech can't inspect their own repair. Choose another technician.</p>
+  </div>
+  <h2>Stories</h2>
+  <ul>
+    <li><b>7.1 Open automatically:</b> as a manager, I get a work order when a plane fails so that no failure is missed.</li>
+    <li><b>7.2 Assign:</b> as a manager, I can only assign technicians who are experts on that model.</li>
+    <li><b>7.3 Inspect and close:</b> as an inspector, I can approve someone else's repair so that mistakes are caught.</li>
+  </ul>
+  <h2>Done when</h2>
+  <ul>
+    <li>A failed test creates exactly one work order.</li>
+    <li>Steps can't be skipped, such as Open straight to Closed.</li>
+    <li>Inspecting your own repair is rejected with a clear message.</li>
+  </ul>
+  <h2>Builds on</h2>
+  <p>Your <code>expert</code> table already links technicians to models.</p>
+  <h2>What you learn</h2>
+  <p>State machines (fixed steps with allowed moves), database transactions, and permission rules in Java.</p>
+</section>
+
+<section class="page" id="planner" hidden>
+  <h1>Epic 8: Mission planner</h1>
+  <p class="lead">A timeline for planes, crews and runways. The server checks every change and explains what is wrong.</p>
+  <h2>Mockup: timeline</h2>
+  <div class="box scroll">
+    <div class="lane"><span></span><span style="grid-column:2/5">08:00</span><span style="grid-column:5/8">10:00</span><span style="grid-column:8/11">12:00</span><span style="grid-column:11/14">14:00</span></div>
+    <div class="lane"><b>Plane</b><span class="tag info" style="grid-column:2/7">Mission 12: N101</span><span class="tag bad" style="grid-column:8/13">Mission 15: N404 grounded</span></div>
+    <div class="lane"><b>Crew</b><span class="tag info" style="grid-column:2/7">Lee</span><span class="tag bad" style="grid-column:8/13">Park: not qualified</span></div>
+    <div class="lane"><b>Runway 1</b><span class="tag info" style="grid-column:2/4">Mission 12</span><span class="tag info" style="grid-column:8/10">Mission 15</span></div>
+  </div>
+  <h2>Mockup: map of the schedule</h2>
+  <div class="box">
+    <svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Mission 12 flying from Denver to Chicago">
+      <rect width="640" height="220" rx="6" fill="#e8effc"/>
+      <line x1="110" y1="150" x2="520" y2="70" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="110" cy="150" r="6" fill="#1f2937"/><text x="70" y="180">Denver</text>
+      <circle cx="520" cy="70" r="6" fill="#1f2937"/><text x="500" y="50">Chicago</text>
+      <circle id="plane" cx="110" cy="150" r="9" fill="#b91c1c"/>
+    </svg>
+    <label for="time">Time: <b id="clock">08:00</b>, <span id="where">at Denver</span></label>
+    <input id="time" type="range" min="0" max="180" step="5" value="0">
+    <p style="margin-bottom:0">Move the slider. The position comes from the planned route and the time, so there's no live tracking.</p>
+  </div>
+  <h2>Stories</h2>
+  <ul>
+    <li><b>8.1 Missions:</b> as a planner, I can create a mission with a plane, crew, route and times.</li>
+    <li><b>8.2 Conflict checks:</b> as a planner, I see every problem at once so that I can fix them together.</li>
+    <li><b>8.3 Timeline:</b> as a planner, I can drag a mission to a new time and see whether it still works.</li>
+    <li><b>8.4 Safe editing:</b> as a planner, I'm warned if someone changed the mission while I was editing.</li>
+    <li><b>8.5 Map:</b> as a planner, I can scrub through the day and see where each plane should be.</li>
+  </ul>
+  <h2>Done when</h2>
+  <ul>
+    <li>Overlapping bookings are rejected, but back-to-back ones are allowed.</li>
+    <li>Grounded planes and unqualified crew are rejected with a reason.</li>
+    <li>Two people saving the same mission never silently overwrite each other.</li>
+  </ul>
+  <h2>Builds on</h2>
+  <p>The runway scheduling on <code>atc-feature</code>. It blocks two bookings at the same moment. This epic extends that to time ranges that overlap. Crew and crew qualifications need new tables.</p>
+  <h2>What you learn</h2>
+  <p>Business rules in Spring, overlap checks in PostgreSQL, optimistic locking (the "someone else changed this" warning), and complex React state.</p>
+</section>
+
+<section class="page" id="approval" hidden>
+  <h1>Epic 9: Go/no-go approval</h1>
+  <p class="lead">A mission launches only when three roles agree. If the plane's status changes, the approval no longer counts.</p>
+  <h2>Mockup: try it</h2>
+  <div class="box">
+    <div class="role"><h3>Mission 15: plane <span id="mPlane">N303</span></h3><span id="mState" class="tag ok" aria-live="polite">Go</span></div>
+    <div class="wrap"><table>
+      <tr><th>Sign-off</th><th>Decision</th></tr>
+      <tr><td>Maintenance</td><td><span class="tag ok sign">Go</span></td></tr>
+      <tr><td>Operations</td><td><span class="tag ok sign">Go</span></td></tr>
+      <tr><td>Mission commander</td><td><span class="tag ok sign">Go</span></td></tr>
+    </table></div>
+    <p id="mWhy">All three roles approved.</p>
+    <button id="mBtn" type="button">Fail this plane's test</button>
+  </div>
+  <h2>Stories</h2>
+  <ul>
+    <li><b>9.1 Sign off:</b> as an approver, I can mark go or no-go with a comment for my own role only.</li>
+    <li><b>9.2 Cancel automatically:</b> as a commander, I know an approval is always based on the plane's current status.</li>
+    <li><b>9.3 Launch check:</b> as operations, I can't launch a mission that isn't fully approved.</li>
+  </ul>
+  <h2>Done when</h2>
+  <ul>
+    <li>Two approvals out of three still means no-go.</li>
+    <li>One person can't sign for two roles.</li>
+    <li>Grounding a plane cancels approval on all of its future missions.</li>
+  </ul>
+  <h2>Builds on</h2>
+  <p>Readiness from Epic 6, missions from Epic 8, and roles from your JWT login in Story 3.3.</p>
+  <h2>What you learn</h2>
+  <p>Events between parts of a system, role-based rules, and tests that follow a whole workflow.</p>
+</section>
+
+<section class="page" id="audit" hidden>
+  <h1>Epic 10: Audit and access control</h1>
+  <p class="lead">Every change leaves a record, and each role sees only what it needs.</p>
+  <h2>Mockup</h2>
+  <div class="wrap"><table>
+    <tr><th>Time</th><th>Who</th><th>What</th><th>Before</th><th>After</th></tr>
+    <tr><td>10:42</td><td>Tom Tech</td><td>N404 status</td><td>Ready</td><td>Grounded</td></tr>
+    <tr><td>10:42</td><td>System</td><td>Mission 15 approval</td><td>Go</td><td>Cancelled</td></tr>
+    <tr><td>10:51</td><td>Ana Planner</td><td>Mission 15 plane</td><td>N404</td><td>N101</td></tr>
+  </table></div>
+  <h2>Stories</h2>
+  <ul>
+    <li><b>10.1 Audit log:</b> as a manager, I can see who changed a record, when, and what it was before.</li>
+    <li><b>10.2 Permissions:</b> as an admin, I can trust that each role is limited by the server, not just by hidden buttons.</li>
+    <li><b>10.3 Safer identity:</b> as an employee, I log in with an employee ID, not a Social Security number.</li>
+    <li><b>10.4 Security checks:</b> as a developer, I see vulnerable libraries flagged on every pull request.</li>
+  </ul>
+  <h2>Done when</h2>
+  <ul>
+    <li>Every create, update and delete adds one audit row.</li>
+    <li>The app has no way to edit or delete audit rows.</li>
+    <li>Calling the API with the wrong role returns 403.</li>
+  </ul>
+  <h2>Builds on</h2>
+  <p>JWT login and BCrypt from Story 3.3. Add the audit log before Epics 7 to 9, so that they use it from the start.</p>
+  <h2>What you learn</h2>
+  <p>Spring Security, audit design and dependency scanning.</p>
+</section>
+
+<section class="page" id="resume" hidden>
+  <h1>Your resume entry: now and after</h1>
+  <p class="lead">Both versions use the formula from your screenshot: accomplished X, as measured by Y, by doing Z.</p>
+  <div class="key"><span class="x">X: what you achieved</span><span class="y">Y: how it was measured</span><span class="z">Z: how you did it</span><span><span class="blank">[N]</span> a number you must measure</span></div>
+
+  <div class="box" style="border-color:var(--bad)">
+    <h3>Fix before you send your current resume</h3>
+    <ul style="margin-bottom:0">
+      <li><b>The 19 pytest tests aren't in this repo.</b> No branch or past commit has a test file, and <code>docs/swebok/05-testing.md</code> says no automated tests exist. Add them, or remove the bullet and "pytest" from the skills line.</li>
+      <li><b>The apps don't call the three stored procedures.</b> They exist in <code>create_database.sql</code>, but the Java app inserts test results directly, so the maximum score isn't enforced there. Say you "wrote" them, not that they enforce the app's rules.</li>
+    </ul>
+  </div>
+
+  <h2>Now: your work today, rewritten</h2>
+  <div class="box resume">
+    <div class="role"><b>AirportDB: Airport Management System</b><span>Apr 2025</span></div>
+    <p>Python, Flask, Java, Swing, JDBC, PostgreSQL, PL/pgSQL, Docker</p>
+    <ul>
+      <li><span class="x">Gave managers and technicians one shared source of airport records</span>, <span class="y">as measured by 14 data-changing routes and 2 client apps on one database</span>, <span class="z">by building a Flask web app and a Java Swing desktop app.</span></li>
+      <li><span class="x">Protected records from invalid data</span>, <span class="y">as measured by 9 foreign keys and 5 CHECK constraints across 9 tables</span>, <span class="z">by designing a relational PostgreSQL schema with composite keys and 5 indexes.</span></li>
+      <li><span class="x">Stopped bad employee entries from being saved or crashing the app</span>, <span class="y">as measured by 3 fixed bugs (short ID, duplicate ID, blank fields)</span>, <span class="z">by adding server-side validation with clear error messages.</span></li>
+      <li><span class="x">Prevented employees from losing their role during routine edits</span>, <span class="y">as measured by all 3 role types surviving an update to another field</span>, <span class="z">by updating only the fields a user changed.</span></li>
+      <li><span class="x">Reduced SQL injection risk</span>, <span class="y">as measured by 2 of 2 clients binding user input as parameters</span>, <span class="z">by using pyodbc parameters and JDBC PreparedStatement.</span></li>
+    </ul>
+  </div>
+
+  <h2>After: Epics 1 to 10 complete</h2>
+  <div class="box resume">
+    <div class="role"><b>AirportDB: Mission Planning and Fleet Readiness System</b><span>Apr 2025 – <span class="blank">[month year]</span></span></div>
+    <p>Java 17, Spring Boot, Spring Security, React, PostgreSQL, Python, JUnit, JaCoCo, Postman, Docker, GitHub Actions, AWS EC2</p>
+    <ul>
+      <li><span class="x">Prevented unsafe missions from being scheduled</span>, <span class="y">as measured by <span class="blank">[N]</span> of <span class="blank">[N]</span> conflict scenarios rejected in automated tests</span>, <span class="z">by building Spring Boot checks for overlapping bookings, crew qualifications and grounded aircraft.</span></li>
+      <li><span class="x">Kept launch approvals tied to current aircraft status</span>, <span class="y">as measured by approvals cancelled within <span class="blank">[N]</span> ms of a failed test</span>, <span class="z">by designing a three-role go/no-go workflow driven by readiness events.</span></li>
+      <li><span class="x">Replaced two apps that connected directly to the database with one secure platform</span>, <span class="y">as measured by <span class="blank">[N]</span> REST endpoints and <span class="blank">[N]</span> React pages</span>, <span class="z">by moving Flask and Swing features to Spring Boot and React one resource at a time.</span></li>
+      <li><span class="x">Made every change traceable to a person</span>, <span class="y">as measured by audit records on <span class="blank">[N]</span> of <span class="blank">[N]</span> write endpoints</span>, <span class="z">by adding an append-only audit log, JWT login and role-based access.</span></li>
+      <li><span class="x">Caught regressions before merge</span>, <span class="y">as measured by <span class="blank">[N]</span> automated tests run on every pull request</span>, <span class="z">by building a GitHub Actions pipeline with JUnit, JaCoCo coverage and Postman checks.</span></li>
+    </ul>
+  </div>
+
+  <h2>What changes for a recruiter</h2>
+  <div class="wrap"><table>
+    <tr><th></th><th>Now</th><th>After</th></tr>
+    <tr><td>First impression</td><td>A database course project</td><td>Mission software with safety rules</td></tr>
+    <tr><td>Java</td><td>Swing desktop app</td><td>Spring Boot API and security</td></tr>
+    <tr><td>Frontend</td><td>Flask templates</td><td>React timeline, board and map</td></tr>
+    <tr><td>Proof</td><td>No tests in the repo</td><td>Tests on every pull request, plus a live demo</td></tr>
+    <tr><td>Interview story</td><td>"I built create, update and delete pages"</td><td>"A failed test grounds the plane and cancels its mission"</td></tr>
+  </table></div>
+
+  <h2>How to get the missing numbers</h2>
+  <ul>
+    <li><b>Conflict scenarios:</b> count the conflict tests you wrote, and how many pass.</li>
+    <li><b>Cancel time:</b> record the time from saving a failed test to the approval changing, over about 20 runs.</li>
+    <li><b>Endpoints, pages and tests:</b> count them on the day you update your resume.</li>
+  </ul>
+  <p>Use the "after" bullets only once that part is built. You can add each one as its sprint is finished.</p>
+</section>
+</main>
+
+<script>
+// Show the page named in the address bar, for example #planner
+function showPage() {
+  const pages = [...document.querySelectorAll('.page')];
+  const current = pages.find(p => '#' + p.id === location.hash) || pages[0];
+  pages.forEach(p => { p.hidden = p !== current; });
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+
+// Planner map: take off at 08:30, land at 10:30
+const time = document.getElementById('time');
+time.addEventListener('input', () => {
+  const m = Number(time.value);
+  const done = Math.min(1, Math.max(0, (m - 30) / 120));
+  const plane = document.getElementById('plane');
+  plane.setAttribute('cx', 110 + 410 * done);
+  plane.setAttribute('cy', 150 - 80 * done);
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('clock').textContent = pad(8 + Math.floor(m / 60)) + ':' + pad(m % 60);
+  document.getElementById('where').textContent =
+    done === 0 ? 'at Denver' : done === 1 ? 'landed in Chicago' : Math.round(done * 100) + '% of the way';
+});
+
+// Go/no-go demo: approved, then grounded, then swapped, then approved again
+const steps = [
+  { plane: 'N303', go: true,  why: 'All three roles approved.', next: "Fail this plane's test" },
+  { plane: 'N303', go: false, sign: 'Cancelled', why: 'N303 failed its test and is grounded, so all approvals were cancelled.', next: 'Swap in N101' },
+  { plane: 'N101', go: false, sign: 'Waiting', why: 'N101 is ready. All three roles must sign again.', next: 'Approve again' },
+  { plane: 'N101', go: true,  why: 'All three roles approved the new plane.', next: 'Start over' }
+];
+let step = 0;
+document.getElementById('mBtn').addEventListener('click', () => {
+  step = (step + 1) % steps.length;
+  const s = steps[step];
+  document.getElementById('mPlane').textContent = s.plane;
+  document.getElementById('mWhy').textContent = s.why;
+  document.getElementById('mBtn').textContent = s.next;
+  const state = document.getElementById('mState');
+  state.textContent = s.go ? 'Go' : 'No-go';
+  state.className = 'tag ' + (s.go ? 'ok' : 'bad');
+  document.querySelectorAll('.sign').forEach(el => {
+    el.textContent = s.go ? 'Go' : s.sign;
+    el.className = 'tag sign ' + (s.go ? 'ok' : s.sign === 'Waiting' ? 'warn' : 'bad');
+  });
+});
+</script>
+</body>
+</html>

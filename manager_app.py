@@ -3,7 +3,7 @@ import pyodbc
 import hashlib
 import re
 from functools import wraps
-from flask import Flask, session, request, render_template, redirect, url_for
+from flask import Flask, session, request, render_template, redirect, url_for, flash
 
 # Define the DSN for the ODBC connection to the PostgreSQL database.
 # Each setting can be overridden with an environment variable (used by Docker and CLI).
@@ -104,6 +104,146 @@ def employee_exists(ssn):
     cnxn.close()
     # 4. Return True or False
     return row_returned
+
+def validate_airplane(form, action):
+    errors = []
+    if not form.get('reg_number', '').strip():
+        errors.append("Registration number is required")
+    # The Delete form has no model field
+    if action != 'Delete' and not form.get('model_number', '').strip():
+        errors.append("Model is required")
+    return errors
+
+
+def row_exists(sql, params):
+    # connects to the db using the settings in DSN,
+    #then creates a cursor an object used to send SQL commands the DSN db
+    cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+    cur.execute(sql, params)
+    found = cur.fetchone() is not None
+    cnxn.close()
+    return found
+
+
+def airplane_exists(reg_number):
+    return row_exists("SELECT 1 FROM airport.airplane WHERE reg_number=?", (reg_number,))
+
+
+def model_exists(model_number):
+    return row_exists("SELECT 1 FROM airport.airplane_model WHERE model_number=?", (model_number,))
+
+
+def count_rows(sql, params):
+    cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+    cur.execute(sql, params)
+    count = cur.fetchone()[0]
+    cnxn.close()
+    return count
+
+
+def count_test_results(reg_number):
+    return count_rows("SELECT COUNT(*) FROM airport.test_event WHERE reg_number=?", (reg_number,))
+
+
+MAX_INTEGER = 2147483647  # the largest value a PostgreSQL INTEGER column holds
+
+
+def validate_model(form, action):
+    errors = []
+    if not form.get('model_number', '').strip():
+        errors.append("Model number is required")
+    # The Delete form has only the model number
+    if action == 'Delete':
+        return errors
+
+    for field, label in [('capacity', 'Capacity'), ('weight', 'Weight')]:
+        value = form.get(field, '').strip()
+        if not value:
+            if action == 'Add':
+                errors.append(f"{label} is required")
+        elif not value.isdecimal():
+            errors.append(f"{label} must be a whole number, 0 or more")
+        elif int(value) > MAX_INTEGER:
+            errors.append(f"{label} is too large")
+    return errors
+
+
+def model_dependents(model_number):
+    """Describe the records that block deleting a model, such as ['2 airplanes']."""
+    found = []
+    for table, noun in [('airplane', 'airplane'), ('expert', 'expert')]:
+        count = count_rows(f"SELECT COUNT(*) FROM airport.{table} WHERE model_number=?",
+                           (model_number,))
+        if count:
+            found.append(f"{count} {noun}" if count == 1 else f"{count} {noun}s")
+    return found
+
+
+def validate_faa_test(form, action):
+    errors = []
+    test_number = form.get('test_number', '').strip()
+    if not test_number:
+        errors.append("Test number is required")
+    elif not test_number.isdecimal() or int(test_number) > MAX_INTEGER:
+        errors.append("Test number must be a whole number")
+    # The Delete form has only the test number
+    if action == 'Delete':
+        return errors
+
+    if action == 'Add' and not form.get('name', '').strip():
+        errors.append("Name is required")
+
+    max_score = form.get('max_score', '').strip()
+    if not max_score:
+        if action == 'Add':
+            errors.append("Max score is required")
+    elif not max_score.isdecimal() or not 0 < int(max_score) <= MAX_INTEGER:
+        errors.append("Max score must be a whole number above 0")
+    return errors
+
+
+def faa_test_exists(test_number):
+    return row_exists("SELECT 1 FROM airport.faa_test WHERE test_number=?", (test_number,))
+
+
+def count_faa_results(test_number):
+    return count_rows("SELECT COUNT(*) FROM airport.test_event WHERE test_number=?", (test_number,))
+
+
+MAX_RAISE_PERCENT = 25
+
+
+def validate_salary_raise(form):
+    value = form.get('percentage', '').strip()
+    # Digits with an optional decimal point: rejects blank, negative, text, "nan" and "1e3"
+    if not re.fullmatch(r"\d+(\.\d*)?|\.\d+", value) or round(float(value), 2) <= 0:
+        return ["Percentage must be a number above 0"]
+    if float(value) > MAX_RAISE_PERCENT:
+        return [f"Percentage cannot be more than {MAX_RAISE_PERCENT}"]
+    return []
+
+
+def validate_expertise(form):
+    errors = []
+    ssn = form.get('ssn', '').strip()
+    if not ssn.isdecimal() or len(ssn) != 9:
+        errors.append("SSN must be exactly 9 digits")
+    if not form.get('model_number', '').strip():
+        errors.append("Model is required")
+    # Anything other than "add" used to remove expertise
+    if form.get('action') not in ('add', 'remove'):
+        errors.append("Choose Add or Remove")
+    return errors
+
+
+def technician_exists(ssn):
+    return row_exists("SELECT 1 FROM airport.technician WHERE ssn=?", (ssn,))
+
+
+def expertise_exists(ssn, model_number):
+    return row_exists("SELECT 1 FROM airport.expert WHERE ssn=? AND model_number=?",
+                      (ssn, model_number))
+
 
 def get_employees():
     # 1. Connect to the database using pyodbc and DSN.
@@ -381,21 +521,8 @@ def employee_delete():
     return render_template('employees.html', employees=employees, action='Delete')
 
 
-@app.route('/expertise', methods=['GET', 'POST'])
-@login_required
-def expertise():
+def expertise_page(errors=None):
     cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-    if request.method == 'POST':
-        ssn = request.form['ssn'].strip()
-        model_number = request.form['model_number'].strip()
-        action = request.form['action']
-        if action == "add":
-            cur.execute("INSERT INTO airport.expert(ssn,model_number) VALUES(?,?)",
-                        (ssn, model_number))
-        else:
-            cur.execute("DELETE FROM airport.expert WHERE ssn=? AND model_number=?",
-                        (ssn, model_number))
-        cnxn.commit()
     # Fetch technicians + existing expertise
     cur.execute('''
       SELECT t.ssn, e.name,
@@ -404,48 +531,99 @@ def expertise():
       FROM airport.technician t
       JOIN airport.employee e ON e.ssn=t.ssn
     ''')
-    technicians = cur.fetchall()
-    # Fetch models for dropdown
-    cur.execute("SELECT model_number, capacity, weight FROM airport.airplane_model")
-    models = cur.fetchall()
+    technicians = [(t[0], t[1], t[2] or '') for t in cur.fetchall()]
     cnxn.close()
-    # Format for template
-    formatted_technicians = [
-        (t[0], t[1], t[2] or '') for t in technicians
-    ]
-
     return render_template('expertise.html',
-                           technicians=formatted_technicians,
-                           models=models)
+                           technicians=technicians,
+                           models=get_airplane_models(),
+                           errors=errors)
+
+
+@app.route('/expertise', methods=['GET', 'POST'])
+@login_required
+def expertise():
+    if request.method == 'POST':
+        ssn = request.form.get('ssn', '').strip()
+        model_number = request.form.get('model_number', '').strip()
+        action = request.form.get('action')
+
+        errors = validate_expertise(request.form)
+        if not errors:
+            exists = expertise_exists(ssn, model_number)
+            # A record saved for a non-technician can still be removed
+            if not technician_exists(ssn) and not (action == 'remove' and exists):
+                errors.append(f"Employee {ssn} is not a technician")
+            elif not model_exists(model_number):
+                errors.append(f"Model {model_number} does not exist")
+            elif action == 'add' and exists:
+                errors.append(f"{ssn} already has expertise in {model_number}")
+            elif action == 'remove' and not exists:
+                errors.append(f"{ssn} has no expertise in {model_number}")
+        if errors:
+            return expertise_page(errors)
+
+        cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+        if action == 'add':
+            cur.execute("INSERT INTO airport.expert(ssn,model_number) VALUES(?,?)",
+                        (ssn, model_number))
+        else:
+            cur.execute("DELETE FROM airport.expert WHERE ssn=? AND model_number=?",
+                        (ssn, model_number))
+        cnxn.commit()
+        cnxn.close()
+        return redirect(url_for('expertise'))
+
+    return expertise_page()
 
 
 @app.route('/update_salaries', methods=['GET', 'POST'])
 @login_required
 def update_salaries():
     if request.method == 'POST':
-        percentage = parse_float(request.form['percentage'].strip())
-        if percentage is not None:
-            percentage = round(percentage, 2) / 100
-            cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
-            # CAST: the ODBC driver sends the float as text, and PostgreSQL otherwise
-            # infers "integer" from "1 + ?" and rejects values like 0.1.
-            cur.execute("UPDATE airport.employee SET salary = salary * (1 + CAST(? AS NUMERIC))",
-                        (percentage,))
-            cnxn.commit()
-            cnxn.close()
-        return redirect(url_for('index'))
+        errors = validate_salary_raise(request.form)
+        if errors:
+            return render_template('salary.html', errors=errors)
+
+        percentage = round(float(request.form['percentage'].strip()), 2)
+        cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+        # CAST: the ODBC driver sends the float as text, and PostgreSQL otherwise
+        # infers "integer" from "1 + ?" and rejects values like 0.1.
+        cur.execute("UPDATE airport.employee SET salary = salary * (1 + CAST(? AS NUMERIC)) "
+                    "WHERE salary IS NOT NULL",
+                    (percentage / 100,))
+        count = cur.rowcount
+        cnxn.commit()
+        cnxn.close()
+
+        noun = "salary" if count == 1 else "salaries"
+        flash(f"Raised {count} {noun} by {percentage:g}%")
+        # Redirect so that a refresh can't apply the raise twice
+        return redirect(url_for('update_salaries'))
 
     return render_template('salary.html')
+
+
+def models_page(action, errors=None):
+    return render_template('models.html',
+                           models=get_airplane_models(),
+                           action=action,
+                           errors=errors)
 
 
 @app.route('/models/add', methods=['GET', 'POST'])
 @login_required
 def model_add():
     if request.method == 'POST':
-        model_number = request.form['model_number'].strip()
-        capacity = parse_int(request.form['capacity'].strip())
-        weight = parse_float(request.form['weight'].strip())
+        model_number = request.form.get('model_number', '').strip()
 
+        errors = validate_model(request.form, 'Add')
+        if not errors and model_exists(model_number):
+            errors.append(f"Model {model_number} already exists")
+        if errors:
+            return models_page('Add', errors)
+
+        capacity = parse_int(request.form['capacity'].strip())
+        weight = parse_int(request.form['weight'].strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute(
             "INSERT INTO airport.airplane_model(model_number,capacity,weight) VALUES(?,?,?)",
@@ -453,22 +631,26 @@ def model_add():
         )
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('model_add'))
 
-    return render_template('models.html',
-                           models=get_airplane_models(),
-                           action="Add")
+    return models_page('Add')
 
 
 @app.route('/models/update', methods=['GET', 'POST'])
 @login_required
 def model_update():
     if request.method == 'POST':
-        model_number = request.form['model_number'].strip()
-        capacity = request.form['capacity'].strip() or None
-        weight = request.form['weight'].strip() or None
-        capacity = parse_int(capacity) if capacity else None
-        weight = parse_float(weight) if weight else None
+        model_number = request.form.get('model_number', '').strip()
 
+        errors = validate_model(request.form, 'Update')
+        if not errors and not model_exists(model_number):
+            errors.append(f"Model {model_number} not found")
+        if errors:
+            return models_page('Update', errors)
+
+        # A blank box means "leave this value as it is"
+        capacity = parse_int(request.form.get('capacity', '').strip())
+        weight = parse_int(request.form.get('weight', '').strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         if capacity is not None:
             cur.execute("UPDATE airport.airplane_model SET capacity=? WHERE model_number=?",
@@ -478,116 +660,172 @@ def model_update():
                         (weight, model_number))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('model_update'))
 
-    return render_template('models.html',
-                           models=get_airplane_models(),
-                           action="Update")
+    return models_page('Update')
+
 
 @app.route('/models/delete', methods=['GET', 'POST'])
 @login_required
 def model_delete():
     if request.method == 'POST':
-        model_number = request.form['model_number'].strip()
+        model_number = request.form.get('model_number', '').strip()
+
+        errors = validate_model(request.form, 'Delete')
+        if not errors:
+            if not model_exists(model_number):
+                errors.append(f"Model {model_number} not found")
+            else:
+                dependents = model_dependents(model_number)
+                if dependents:
+                    errors.append(f"Cannot delete {model_number}: it has {' and '.join(dependents)}")
+        if errors:
+            return models_page('Delete', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("DELETE FROM airport.airplane_model WHERE model_number=?",
                     (model_number,))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('model_delete'))
 
-    return render_template('models.html',
+    return models_page('Delete')
+
+
+def airplanes_page(action, errors=None):
+    return render_template('airplanes.html',
+                           airplanes=get_airplanes(),
                            models=get_airplane_models(),
-                           action="Delete")
+                           action=action,
+                           errors=errors)
 
 
 @app.route('/airplanes/add', methods=['GET', 'POST'])
 @login_required
 def airplane_add():
     if request.method == 'POST':
-        reg_number = request.form['reg_number'].strip()
-        model_number = request.form['model_number'].strip()
-        cnxn = pyodbc.connect(DSN)
-        cur = cnxn.cursor()
-        # Check if reg_number already exists
-        cur.execute("SELECT 1 FROM airport.airplane WHERE reg_number=?", (reg_number,))
-        if not cur.fetchone():
-            cur.execute("INSERT INTO airport.airplane(reg_number,model_number) VALUES(?,?)",
-                        (reg_number, model_number))
-            cnxn.commit()
-        else:
-            print(f"Registration number {reg_number} already exists. Skipping insert.")
-        cnxn.close()
+        reg_number = request.form.get('reg_number', '').strip()
+        model_number = request.form.get('model_number', '').strip()
 
-    return render_template('airplanes.html',
-                           airplanes=get_airplanes(),
-                           models=get_airplane_models(),
-                           action="Add")
+        errors = validate_airplane(request.form, 'Add')
+        if not errors:
+            if airplane_exists(reg_number):
+                errors.append(f"Airplane {reg_number} already exists")
+            if not model_exists(model_number):
+                errors.append(f"Model {model_number} does not exist")
+        if errors:
+            return airplanes_page('Add', errors)
+
+        cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
+        cur.execute("INSERT INTO airport.airplane(reg_number,model_number) VALUES(?,?)",
+                    (reg_number, model_number))
+        cnxn.commit()
+        cnxn.close()
+        return redirect(url_for('airplane_add'))
+
+    return airplanes_page('Add')
 
 
 @app.route('/airplanes/update', methods=['GET', 'POST'])
 @login_required
 def airplane_update():
     if request.method == 'POST':
-        reg_number = request.form['reg_number'].strip()
-        model_number = request.form['model_number'].strip()
+        reg_number = request.form.get('reg_number', '').strip()
+        model_number = request.form.get('model_number', '').strip()
+
+        errors = validate_airplane(request.form, 'Update')
+        if not errors:
+            if not airplane_exists(reg_number):
+                errors.append(f"Airplane {reg_number} not found")
+            if not model_exists(model_number):
+                errors.append(f"Model {model_number} does not exist")
+        if errors:
+            return airplanes_page('Update', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("UPDATE airport.airplane SET model_number=? WHERE reg_number=?",
                     (model_number, reg_number))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('airplane_update'))
 
-    return render_template('airplanes.html',
-                           airplanes=get_airplanes(),
-                           models=get_airplane_models(),
-                           action="Update")
+    return airplanes_page('Update')
 
 
 @app.route('/airplanes/delete', methods=['GET', 'POST'])
 @login_required
 def airplane_delete():
     if request.method == 'POST':
-        reg_number = request.form['reg_number'].strip()
+        reg_number = request.form.get('reg_number', '').strip()
+
+        errors = validate_airplane(request.form, 'Delete')
+        if not errors:
+            if not airplane_exists(reg_number):
+                errors.append(f"Airplane {reg_number} not found")
+            else:
+                results = count_test_results(reg_number)
+                if results:
+                    noun = "test result" if results == 1 else "test results"
+                    errors.append(f"Cannot delete {reg_number}: it has {results} {noun}")
+        if errors:
+            return airplanes_page('Delete', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("DELETE FROM airport.airplane WHERE reg_number=?",
                     (reg_number,))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('airplane_delete'))
 
-    return render_template('airplanes.html',
-                           airplanes=get_airplanes(),
-                           action="Delete")
+    return airplanes_page('Delete')
+
+
+def faa_tests_page(action, errors=None):
+    return render_template('faa_tests.html',
+                           faa_tests=get_faa_tests(),
+                           action=action,
+                           errors=errors)
 
 
 @app.route('/faa_tests/add', methods=['GET', 'POST'])
 @login_required
 def faa_test_add():
     if request.method == 'POST':
-        test_number = request.form['test_number'].strip()
-        name = request.form['name'].strip()
-        max_score = parse_float(request.form['max_score'].strip())
+        test_number = request.form.get('test_number', '').strip()
 
+        errors = validate_faa_test(request.form, 'Add')
+        if not errors and faa_test_exists(test_number):
+            errors.append(f"Test {test_number} already exists")
+        if errors:
+            return faa_tests_page('Add', errors)
+
+        name = request.form['name'].strip()
+        max_score = parse_int(request.form['max_score'].strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("INSERT INTO airport.faa_test(test_number,name,max_score) VALUES(?,?,?)",
                     (test_number, name, max_score))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('faa_test_add'))
 
-    return render_template('faa_tests.html',
-                           faa_tests=get_faa_tests(),
-                           action="Add")
+    return faa_tests_page('Add')
 
 
 @app.route('/faa_tests/update', methods=['GET', 'POST'])
 @login_required
 def faa_test_update():
     if request.method == 'POST':
-        test_number = request.form['test_number'].strip()
-        name = request.form['name'].strip() or None
-        max_score = request.form['max_score'].strip() or None
-        max_score = parse_float(max_score) if max_score else None
+        test_number = request.form.get('test_number', '').strip()
 
+        errors = validate_faa_test(request.form, 'Update')
+        if not errors and not faa_test_exists(test_number):
+            errors.append(f"Test {test_number} not found")
+        if errors:
+            return faa_tests_page('Update', errors)
+
+        # A blank box means "leave this value as it is"
+        name = request.form.get('name', '').strip()
+        max_score = parse_int(request.form.get('max_score', '').strip())
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         if name:
             cur.execute("UPDATE airport.faa_test SET name=? WHERE test_number=?",
@@ -597,27 +835,38 @@ def faa_test_update():
                         (max_score, test_number))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('faa_test_update'))
 
-    return render_template('faa_tests.html',
-                           faa_tests=get_faa_tests(),
-                           action="Update")
+    return faa_tests_page('Update')
 
 
 @app.route('/faa_tests/delete', methods=['GET', 'POST'])
 @login_required
 def faa_test_delete():
     if request.method == 'POST':
-        test_number = request.form['test_number'].strip()
+        test_number = request.form.get('test_number', '').strip()
+
+        errors = validate_faa_test(request.form, 'Delete')
+        if not errors:
+            if not faa_test_exists(test_number):
+                errors.append(f"Test {test_number} not found")
+            else:
+                results = count_faa_results(test_number)
+                if results:
+                    noun = "result" if results == 1 else "results"
+                    errors.append(f"Cannot delete test {test_number}: it has {results} {noun}")
+        if errors:
+            return faa_tests_page('Delete', errors)
 
         cnxn = pyodbc.connect(DSN); cur = cnxn.cursor()
         cur.execute("DELETE FROM airport.faa_test WHERE test_number=?",
                     (test_number,))
         cnxn.commit()
         cnxn.close()
+        return redirect(url_for('faa_test_delete'))
 
-    return render_template('faa_tests.html',
-                           faa_tests=get_faa_tests(),
-                           action="Delete")
+    return faa_tests_page('Delete')
+
 
 @app.route('/tests')
 @login_required

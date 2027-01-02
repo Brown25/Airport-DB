@@ -23,3 +23,6 @@ The URLs and JSON shapes defined in Epic 2 are kept exactly by Spring Boot and r
 
 ## Links
 [tsd.md](../tsd.md), [swebok/03-design.md](../swebok/03-design.md)
+
+## Update, 2026-12-31
+The order changed, and the decision stands. The contract is written in `docs/API.md` at the start of Sprint 2 and built directly in Spring Boot, with no Flask JSON API first. Plain JavaScript (Sprint 3) and React (Sprint 4) then use the same URLs and JSON. Where this record says "Epic 2" for the contract, read "Sprint 2".
