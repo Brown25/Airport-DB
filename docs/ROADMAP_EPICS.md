@@ -15,8 +15,6 @@ The goal is backend and full-stack work for defense and space roles, so Java com
 | 8 | Mission planner | 8 |
 | 9 | Go/no-go approval and access control | 9, 10.2 to 10.4 |
 
-Plan pages: [Sprint 1](mockups/sprint1-plan.html) and [Sprint 2](mockups/sprint2-api-plan.html).
-
 Design background (requirements, architecture and ADRs, design, testing, operations, maintenance backlog) is in [swebok/README.md](swebok/README.md). This file is the backlog.
 
 ## Story format
