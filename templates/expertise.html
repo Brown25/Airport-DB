@@ -21,20 +21,25 @@
         </table>
     </div>
 
+    {% if errors %}
+    <ul class="errors">
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+    {% endif %}
     <form method="POST">
         <label for="ssn">Technician SSN *</label>
-        <input type="text" id="ssn" name="ssn" required>
+        <input type="text" id="ssn" name="ssn" required value="{{ request.form.get('ssn', '') }}">
         <label for="model_number">Model *</label>
         <select id="model_number" name="model_number" required>
             <option value="">Select Model</option>
             {% for model in models %}
-            <option value="{{ model[0] }}">{{ model[0] }}</option>
+            <option value="{{ model[0] }}" {% if request.form.get('model_number') == model[0] %}selected{% endif %}>{{ model[0] }}</option>
             {% endfor %}
         </select>
         <label for="action">Action</label>
         <select id="action" name="action">
             <option value="add">Add Expertise</option>
-            <option value="remove">Remove Expertise</option>
+            <option value="remove" {% if request.form.get('action') == 'remove' %}selected{% endif %}>Remove Expertise</option>
         </select>
         <button type="submit">Apply</button>
     </form>

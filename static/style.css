@@ -242,6 +242,14 @@ nav a.logout {
     border-radius: 6px;
 }
 
+.success {
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+}
+
 input[type="submit"].btn-danger {
     background: var(--danger);
 }
